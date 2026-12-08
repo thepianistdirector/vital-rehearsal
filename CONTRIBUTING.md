@@ -1,27 +1,50 @@
 # Contributing to Vital Rehearsal
 
-Read [README.md](README.md), [STATUS.md](STATUS.md), the relevant [task](TASKS.md), [architecture](ARCHITECTURE.md) and [experiment contract](EXPERIMENTS.md). Project artifacts are in English. Lucas Santana is the maintainer and decides scope and source integration.
+Welcome! Vital Rehearsal is an AGPL-3.0 open-source research workbench aimed at computational biology / physiological modeling researchers and scientific Python developers (`NumPy` / `SciPy` / `CellML`).
 
-Run `python3 tools/validate_plan.py` after editing the roadmap, tasks, task JSON, status or navigation links. The validator checks structural plan consistency; it does not prove scientific correctness. `plan/tasks.json` is the canonical task ledger; TASKS/ROADMAP and publication exports are generated views. STATUS records narrative evidence and unresolved gates. Historical acceptance is retained in the lineage records.
+Before starting work, read [README.md](README.md), [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [EXPERIMENTS.md](EXPERIMENTS.md). Project code, docs, and commits are in English. Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)) is the project owner and decides scope, releases, and source admission.
 
-Choose one bounded task whose prerequisites are accepted. Before implementation, agree the actual base branch/commit, owned files, acceptance evidence, available commands and resource/permission limits. One primary owner handles a coherent change. Preserve other contributors' files and avoid speculative shared infrastructure.
+## Ways to contribute
 
-The three foundation tasks are accepted. The [VR-001 benchmark-selection packet](plan/NEXT_WORK.md) remains the original scientific milestone. Current owner authorization also permits the separately mapped [software-control packet](plan/CONTROL_PACKET.md), which does not satisfy physiology or broader historical acceptance. Referenced engines remain candidates; do not install a numerical dependency, acquire a model/data artifact, or start paid experiments without the corresponding task authority and exact dependency/data review.
+1. **Via [Tanduna](https://tanduna.com/projects/vital-rehearsal)**: Pick a well-scoped quest on [tanduna.com](https://tanduna.com), verify the acceptance criteria, and submit your PR.
+2. **Via GitHub PR**: Pick an open [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) or [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue, branch from `main`, implement a small vertical slice with tests, and open a pull request.
 
-The local CLI uses CPython 3.12 on Linux with no third-party production dependency. Run `python3 -m unittest discover -s tests -v` for contract, independent evaluation, real worker failure/recovery, packaging and plan falsifiers. Scratch belongs under ignored `runs/` or `.cache/`, never a shared parent or sibling. The development zipapp is built with `python3 tools/package_cli.py`; run it from a fresh project-scoped directory to test packaged behavior. Keep original unsuccessful attempts and the exact matching build.
+## Local setup & verification
 
-Report verification may use an existing Chromium and `tools/verify_report.mjs` as optional development tools; Node/Chromium are not production dependencies. Browser output establishes only the observed layout/keyboard behavior. A qualified human's physiology review and an independent researcher's reproduction remain separate evidence.
+Supported environment: Linux x86_64, CPython 3.12, pinned `requirements.txt` (`numpy==2.2.6`, `scipy==1.15.3`). Note that the legacy software-control CLI uses the Python standard library only, while the `research` workbench requires the pinned NumPy/SciPy environment.
 
-A contribution should contain a focused change, why it addresses the task, actual checks and failures, reproduction inputs, source/license notices and honest limitations. Unit checks prove local behavior; benchmark agreement and independent scientific interpretation require their own evidence. Never weaken a metric, tolerance, holdout or privacy boundary to make a result pass.
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -v
+python3 tools/validate_plan.py
+python3 tools/render_plan.py --check
+.venv/bin/python tools/package_cli.py /tmp/vital-rehearsal-dev.pyz
+```
 
-Reject real patient records and identifiers, controlled-access clinical datasets, unsupported parameter ranges and unreviewed intervention recommendations. Synthetic patients are not de-identified patients. No diagnosis, dosing guidance, surgical instructions, pathogen enhancement, infectious sequence design or wet-lab automation. Qualified reviewers must approve the clinical interpretation of a scenario; software tests do not substitute for them.
+Keep scratch outputs under ignored `runs/` or `.cache/`, never in a parent directory or tracked path. Optional HTML report browser checks use `tools/verify_report.mjs` / `tools/verify_research_report.mjs` with an existing Chromium; Node/Chromium are not production dependencies.
 
-Use ordinary GitHub changes for code and documentation, and the [Tanduna project](https://tanduna.com/p/vital-rehearsal) for project discussion and task coordination. Submitting a contribution does not authorize automatic merge, release, deployment or real-world action. Do not post sensitive vulnerabilities, personal data or credentials publicly; contact the maintainer through an appropriate private route if needed.
+## Working with the canonical plan
 
-Contributions of original material must be compatible with [AGPL-3.0-only](LICENSE). Keep third-party licensing and attribution intact. Cite research precisely and avoid copying paper text or datasets into the repository without the applicable rights.
+[plan/tasks.json](plan/tasks.json) is the canonical task ledger. [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md), and [plan/roadmap-export.json](plan/roadmap-export.json) are generated views — edit `plan/tasks.json`, regenerate with `python3 tools/render_plan.py`, and verify with `python3 tools/validate_plan.py`. Never modify the frozen lineage snapshot under `plan/lineage/foundation-2026-09-07/`. [STATUS.md](STATUS.md) records the detailed historical evidence and release gates; [PROGRESS.md](PROGRESS.md) tracks ongoing milestone progress; [BLOCKERS.md](BLOCKERS.md) records owner-only decisions and external gates.
 
-## Current v1.0 candidate contributions
+## Standards and hard boundaries
 
-Start with [the current contract](docs/v1/CONTRACT.md) and [offline first-run guide](docs/v1/FIRST_RUN.md). Project-local numerical dependencies are authorized by the September 8 owner mandate; old dependency-permission holds are historical. Keep source model code unchanged unless a separately reviewed model revision is explicitly admitted. Preserve every prior experiment and distinguish numerical output from physiological validity.
+- **Test-first and minimal diffs**: Include a reproducing test that fails before your fix/contract change and passes after. Keep PRs focused and well-scoped.
+- **Honest evidence**: Report exact commands, actual passes/failures, source/license notices, and explicit limitations. Never weaken tolerances, contracts, or privacy/safety guards to make a test pass.
+- **Strict exclusions**:
+  - Reject real patient records, identifiers, and controlled-access clinical datasets. Synthetic data is not de-identified patient data.
+  - No diagnosis, clinical guidance, dosing recommendations, whole-body engines, surgical instructions, pathogen enhancement, or wet-lab automation.
+  - No physiology-queue coupling without explicit qualified domain review.
+  - Keep admitted source model code (`src/vital_rehearsal/bental_source.py`, `src/vital_rehearsal/bental_model.cellml`) unchanged unless a separately reviewed model revision is explicitly admitted.
+- **Licensing**: Original contributions must be compatible with [AGPL-3.0](LICENSE). Keep third-party licensing and attribution intact (including **CC BY 3.0** in [BENTAL_NOTICE.txt](src/vital_rehearsal/BENTAL_NOTICE.txt)). Cite research precisely without copying non-permitted paper text or datasets.
 
-Concrete needs: a qualified cardio-respiratory modeling reviewer for the pressure-derivative/source-normalization audit; an external researcher to follow the packaged first-run guide; independent evaluator improvements; rights-cleared empirical/model reference evidence; and assistive-technology testing. Do not contact people or post publicly without owner authorization. New failed studies belong in fresh attempt/campaign directories with exact source/build, immutable settings, expected/actual behavior and raw logs.
+## High-priority contribution areas (toward stable v1.0)
+
+- **Versioned model applicability cards (Wave 106)**: Immutable card revisions, explicit represented vs omitted mechanisms, separated evidence categories, partial applicability handling, and unsupported transition rejection.
+- **Semantic units & quantities (Wave 108)**: Reviewed dimensional conversions, reference-frame separation (e.g., absolute vs gauge pressure), quantity-kind preservation, and error-budget accounting.
+- **Standalone care-process scheduler (Wave 109)**: Deterministic event tie-breaking, STRESS-DES metrics, warm-up/observation windows, and known-answer benchmarks.
+- **Source & data intake hygiene (Wave 107)**: Quarantine checks for unsafe archives, provenance records, and patient-derived rejection checks.
+- **Qualified review & external reproduction**: Cardio-respiratory modeling review of the Ben-Tal pressure-derivative / normalization audit, independent external runs of [FIRST_RUN.md](docs/v1/FIRST_RUN.md), and accessibility audits of offline HTML reports.
+
+Do not post sensitive vulnerabilities, personal data, or credentials publicly; contact the maintainer privately when needed.

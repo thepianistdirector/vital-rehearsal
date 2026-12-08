@@ -1,0 +1,23 @@
+# Vital Rehearsal — Progress
+
+Current operational progress log. For the detailed historical release and scientific-gate ledger (required by `tools/validate_plan.py`), see [STATUS.md](STATUS.md). For owner-only gates, see [BLOCKERS.md](BLOCKERS.md).
+
+## 2026-12-08 — Contributor readiness & v1.0 direction
+
+- **Owner direction recorded** (`owner-model`, scope `project:vital-rehearsal`):
+  - **12-month north star**: Multi-model reproducible physiology workbench (CellML/Pulse, sensitivity, calibration vs confirmation) combined with synthetic care-process queues, versioned model applicability cards, and audited one-way coupling (`2026-12-08-vital-rehearsal-vital-rehearsal-north-star-8c01c0`).
+  - **Primary users & contributors**: Computational biology / physiological modeling researchers and scientific Python developers (NumPy/SciPy/CellML) (`2026-12-08-vital-rehearsal-vital-rehearsal-first-users-5db3a0`).
+  - **First stable v1.0 proof bar**: Clean end-to-end reproduction in CI, versioned model cards, and strict semantic unit/quantity contracts, keeping explicit limits and zero clinical claims (`2026-12-08-vital-rehearsal-vital-rehearsal-first-release-22ca10`).
+  - **Hard out-of-scope boundaries**: Zero real patient data, zero clinical advice/dosing, no whole-body engines, and no physiology-queue coupling without qualified domain review (`2026-12-08-vital-rehearsal-vital-rehearsal-out-of-scope-e39527`).
+- **License verification**: Verified `gh api repos/thepianistdirector/vital-rehearsal/license --jq .license.spdx_id` returns `AGPL-3.0` on `main`. Verbatim FSF [LICENSE](LICENSE) text preserved without modification.
+- **Baseline verification (InstaBox `t3-lab`, Linux x86_64 CPython 3.12.15, NumPy 2.2.6, SciPy 1.15.3)**: 65 baseline unit tests PASS; `tools/validate_plan.py` PASS (244 canonical records, 28 waves).
+- **In-flight contributor-readiness PRs** (tracked in [Issue #1](https://github.com/thepianistdirector/vital-rehearsal/issues/1)):
+  - T1 (`PR #2`): GitHub Actions Linux Python 3.12 CI workflow + `.github/review-models.json` + `tests/test_ci_config.py`.
+  - T2 (this PR): Updated [ROADMAP.md](ROADMAP.md) (regenerated from [plan/tasks.json](plan/tasks.json)), [AGENTS.md](AGENTS.md), [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PROGRESS.md](PROGRESS.md), and [BLOCKERS.md](BLOCKERS.md).
+  - T3 (next): Scoped Tanduna contributor quests (`tanduna/quests.json`), validator/tests in CI, and matching GitHub `quest` / `good first issue` issues.
+
+## Next Roadmap Milestones (toward stable v1.0)
+
+1. **Wave 106 (Model cards delimit scientific use)**: Implement versioned model applicability cards (`VR-W06-01`..`VR-W06-05`) with explicit represented/omitted mechanisms, separated evidence categories, `PARTIAL` applicability gating, and unsupported transition rejection.
+2. **Wave 108 (Units and semantic quantities survive interfaces)**: Implement dependency-free reviewed unit conversion, reference-frame separation, and quantity-kind enforcement (`VR-W08-01`..`VR-W08-03`).
+3. **Wave 109 & Wave 107**: Standalone scheduler STRESS-DES metrics and safe intake quarantine checks.

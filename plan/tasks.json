@@ -4,12 +4,12 @@
   "contractVersion": "tanduna-v1-research-20260908-vital-rehearsal",
   "stateAuthority": "tasks.json",
   "evidenceAuthority": "../STATUS.md",
-  "objective": "Build Vital Rehearsal v1.0 as an externally usable, carefully bounded physiology/care-process research workbench, and produce three reproducible methodological or benchmark findings with appropriate review and limitations.",
+  "objective": "12-month north star: build Vital Rehearsal into a reproducible multi-model physiology and synthetic care-process workbench combining CellML/Pulse physiological models (sensitivity, calibration vs confirmation) with synthetic care-process queues, versioned model applicability cards, and audited one-way coupling for computational biology researchers and scientific Python (NumPy/SciPy/CellML) contributors. First stable v1.0 proof bar: clean end-to-end reproduction in CI, versioned model cards, and strict semantic unit/quantity contracts, preserving explicit limits and zero clinical claims.",
   "limits": [
     "Numerical research and synthetic process engineering only; not diagnosis, treatment, clinical validity or benefit.",
-    "No patient-level data, clinical care guidance, dosing or biological engineering.",
+    "Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.",
     "Ben-Tal combination exposure admission is bounded numerical reproduction; its derivative inconsistency remains visible.",
-    "Care scheduling remains independent; no scientifically reviewed coupling is admitted.",
+    "Care scheduling remains independent; no physiology-queue coupling is admitted without qualified domain review.",
     "Human-qualified interpretation, external human reproduction, public release approval and Tanduna publication are separate pending gates."
   ],
   "accessInstructions": {

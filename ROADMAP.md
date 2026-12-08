@@ -2,7 +2,7 @@
 
 Generated from [plan/tasks.json](plan/tasks.json); [TASKS.md](TASKS.md) contains the complete contracts. [STATUS.md](STATUS.md) separates implementation, automated results, scientific evidence, human review and public release.
 
-Build Vital Rehearsal v1.0 as an externally usable, carefully bounded physiology/care-process research workbench, and produce three reproducible methodological or benchmark findings with appropriate review and limitations.
+12-month north star: build Vital Rehearsal into a reproducible multi-model physiology and synthetic care-process workbench combining CellML/Pulse physiological models (sensitivity, calibration vs confirmation) with synthetic care-process queues, versioned model applicability cards, and audited one-way coupling for computational biology researchers and scientific Python (NumPy/SciPy/CellML) contributors. First stable v1.0 proof bar: clean end-to-end reproduction in CI, versioned model cards, and strict semantic unit/quantity contracts, preserving explicit limits and zero clinical claims.
 
 **217 successor outcomes; 220 native-publication outcomes; 28 waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.
 
@@ -13,9 +13,9 @@ Wave order expresses integration and release horizon, not dates or promised thro
 ## Limits
 
 - Numerical research and synthetic process engineering only; not diagnosis, treatment, clinical validity or benefit.
-- No patient-level data, clinical care guidance, dosing or biological engineering.
+- Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.
 - Ben-Tal combination exposure admission is bounded numerical reproduction; its derivative inconsistency remains visible.
-- Care scheduling remains independent; no scientifically reviewed coupling is admitted.
+- Care scheduling remains independent; no physiology-queue coupling is admitted without qualified domain review.
 - Human-qualified interpretation, external human reproduction, public release approval and Tanduna publication are separate pending gates.
 
 ## Wave 0: Accepted architecture and planning foundation
