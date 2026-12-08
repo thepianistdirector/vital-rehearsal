@@ -4,8 +4,8 @@ Owner-only decisions and external gates. Entries are listed newest first and rem
 
 ## 2026-12-08 — Quarter plan review came back CHANGES_REQUESTED; a third review needs approval
 Task/PR: Tanduna publication `tpub_3047f1e2f665f4ce9e93f30cb8e48bf8` (proposal `prp_005bb76577bd538a01881c143c8440be`, 54 quests `VR-Q11`..`VR-Q64`)   Branch: n/a
-Blocked on: The paid plan review found one blocking conflict: `VR-Q59` adds a `NOTICE.txt` to exported zips without saying where, while `VR-Q15`/`VR-Q32` fail inspection on extra files and `VR-Q61` needs an unpacked export to inspect as VERIFIED. Submitted tasks are immutable, so the fix needs new task versions, a new proposal and a third review, beyond the two reviews the brief allowed.
-Options: (a) Approve one more review: recreate the 54 quests with the fix (bundle under `bundle/` and `NOTICE.txt` at the archive root, plus an unpack-and-inspect acceptance check) and the ten advisory clarifications, then resubmit; (b) Publish a smaller plan without `VR-Q59`/`VR-Q61` first.   Recommendation: (a), so the whole quarter appears on the roadmap at once.
+Blocked on: The paid plan review found one blocking conflict: `VR-Q59` adds a `NOTICE.txt` to exported zips without saying where, while `VR-Q15`/`VR-Q32` fail inspection on extra files and `VR-Q61` needs an unpacked export to inspect as VERIFIED. Submitted tasks are immutable, and the owner asked not to duplicate quests while Tanduna adds quest editing and re-plan.
+Options: (a) Wait for quest editing or re-plan, then fix `VR-Q59` (bundle under `bundle/`, `NOTICE.txt` at the archive root, plus an unpack-and-inspect acceptance check) and the ten advisory clarifications, and approve one more plan review; (b) Approve recreating the 54 quests now with the fix and a third review.   Recommendation: (a); the grouping is ready in [tanduna/quarter-plan.json](tanduna/quarter-plan.json).
 Evidence: Tanduna review `tpr_e17cd9fa8c98cd1144e939972349288a`; [PROGRESS.md](PROGRESS.md)
 
 ## 2026-12-08 — Clarify Pulse scope vs "no whole-body engines" boundary
