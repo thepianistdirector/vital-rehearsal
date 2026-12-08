@@ -65,13 +65,16 @@ class RoadmapJsonTests(unittest.TestCase):
         for quarter in self.data["quarters"]:
             self.assertIn(quarter["theme"].lower(), prose, f"{quarter['label']} theme missing from ROADMAP.md")
 
-    def test_current_quarter_names_every_published_wave(self):
-        prose = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+    def test_current_quarter_lists_the_planned_waves_in_order(self):
+        plan = json.loads((ROOT / "plan" / "tasks.json").read_text(encoding="utf-8"))
+        planned = [
+            wave["name"]
+            for month in plan["vision"]["horizons"]["nextThreeMonths"]
+            for wave in month["waves"]
+        ]
+        self.assertEqual(len(planned), 6)
         goals = self.data["quarters"][0]["goals"]
-        self.assertEqual(len(goals), 6, "Q1 lists one goal per two-week wave")
-        for goal in goals:
-            wave = goal.split(":", 1)[0]
-            self.assertIn(wave, prose, f"wave '{wave}' missing from ROADMAP.md")
+        self.assertEqual([goal.split(". ", 1)[0] for goal in goals], planned)
 
     def test_no_clinical_or_patient_data_promises(self):
         blob = json.dumps(self.data).lower()

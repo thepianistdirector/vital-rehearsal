@@ -18,7 +18,7 @@ Maintained by Lucas Santana ([thepianistdirector](https://github.com/thepianistd
 - A simple, fully synthetic care queue (first come, first served) runs on its own.
 - Every study is sealed before it runs; every attempt, including failed and interrupted ones, is kept; every result is a checksummed offline folder with raw data and an accessible `report.html`.
 - Versioned model cards say what each model covers and leaves out, and are bound into each sealed study.
-- `1.0.0rc4` prerelease for Linux x86_64 and CPython 3.12; GitHub Actions CI checks every change.
+- `1.0.0rc4` prerelease for Linux x86_64 and CPython 3.12; GitHub Actions CI checks every non-draft pull request.
 
 ## What does not exist yet
 

@@ -40,7 +40,7 @@ class QuarterPlanTests(unittest.TestCase):
                 self.assertNotIn(quest["taskId"], seen_ids)
                 seen_keys.add(quest["key"])
                 seen_ids.add(quest["taskId"])
-        self.assertTrue(50 <= len(seen_keys) <= 70, len(seen_keys))
+        self.assertEqual(seen_keys, {f"VR-Q{number}" for number in range(11, 65)})
 
     def test_dependencies_point_inside_the_plan_and_backwards(self):
         order = {}
