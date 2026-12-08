@@ -603,6 +603,42 @@ def check_expansion(root: Path, plan: dict, tasks: dict, errors: list[str]) -> N
         errors.append('missing or duplicate original source mappings')
 
 
+def check_horizons(plan: dict, errors: list[str]) -> None:
+    """Require the plain-language roadmap horizons shown first in ROADMAP.md."""
+    vision = plan.get("vision")
+    horizons = vision.get("horizons") if isinstance(vision, dict) else None
+    if not isinstance(horizons, dict):
+        errors.append("plan/tasks.json: vision.horizons must be an object")
+        return
+
+    def text(value) -> bool:
+        return isinstance(value, str) and bool(value.strip())
+
+    if not text(horizons.get("summary")):
+        errors.append("vision.horizons.summary must be non-empty text")
+    months = horizons.get("nextThreeMonths")
+    if not isinstance(months, list) or len(months) != 3:
+        errors.append("vision.horizons.nextThreeMonths must list exactly three months")
+        months = []
+    for month in months:
+        if not isinstance(month, dict) or not text(month.get("month")) or not text(month.get("paragraph")):
+            errors.append("vision.horizons.nextThreeMonths entries need month and paragraph text")
+            continue
+        waves = month.get("waves")
+        if not isinstance(waves, list) or not waves or not all(
+            isinstance(w, dict) and text(w.get("name")) and text(w.get("outcome")) for w in waves
+        ):
+            errors.append(f"vision.horizons {month['month']}: waves need a name and an outcome sentence")
+    quarters = horizons.get("twelveMonths")
+    if not isinstance(quarters, list) or len(quarters) != 4 or not all(
+        isinstance(q, dict) and text(q.get("quarter")) and text(q.get("paragraph")) for q in quarters
+    ):
+        errors.append("vision.horizons.twelveMonths must list four quarters with quarter and paragraph text")
+    for key in ("threeYears", "fiveYears"):
+        if not text(horizons.get(key)):
+            errors.append(f"vision.horizons.{key} must be non-empty text")
+
+
 def validate(root: Path) -> tuple[list[str], int]:
     root=root.resolve(); errors: list[str]=[]
     plan=load_json(root/'plan/tasks.json', errors)
@@ -611,6 +647,8 @@ def validate(root: Path) -> tuple[list[str], int]:
         errors.append('canonical stateAuthority must be tasks.json and evidenceAuthority ../STATUS.md')
     markdown=parse_task_markdown(root/'TASKS.md', errors)
     statuses=parse_status_table(root/'STATUS.md', errors)
+    if plan:
+        check_horizons(plan,errors)
     if tasks and valid:
         check_dependencies(tasks,errors)
         check_projection(tasks,markdown,statuses,errors)

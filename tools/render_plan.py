@@ -49,6 +49,16 @@ def render(plan: dict) -> dict[str, str]:
        'Generated from [plan/tasks.json](plan/tasks.json); [TASKS.md](TASKS.md) contains the complete contracts. [STATUS.md](STATUS.md) separates implementation, automated results, scientific evidence, human review and public release.','',
        plan['objective'],'',f"**{len(successors)} successor outcomes; {len(native_ids)} native-publication outcomes; {len(plan['waves'])} waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.",'']
     vision=plan.get('vision')
+    horizons=(vision or {}).get('horizons')
+    if horizons:
+        road += ['## Roadmap at a glance','',horizons['summary'],'','### Next 3 months','']
+        for month in horizons['nextThreeMonths']:
+            road += [f"#### {month['month']}",'',month['paragraph'],'']
+            road += [f"- **{wave['name']}** — {wave['outcome']}" for wave in month['waves']]+['']
+        road += ['### 12 months','']
+        for quarter in horizons['twelveMonths']:
+            road += [f"**{quarter['quarter']}.** {quarter['paragraph']}",'']
+        road += ['### 3 years','',horizons['threeYears'],'','### 5 years','',horizons['fiveYears'],'']
     if vision:
         road += ['## 12-Month Vision & Purpose','',vision['purpose'],'',vision['twelveMonthNorthStar'],'']
         road += ['### What Must Be True to Hit This Target','']+[f'- {item}' for item in vision['whatMustBeTrue']]+['']
