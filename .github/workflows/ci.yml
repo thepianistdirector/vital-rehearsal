@@ -34,10 +34,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Validate canonical plan and generated views
+      - name: Validate canonical plan, generated views, and quests catalog
         run: |
           python tools/validate_plan.py
           python tools/render_plan.py --check
+          python tools/validate_quests.py
 
       - name: Run unit test suite
         run: python -m unittest discover -s tests -v
