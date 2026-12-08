@@ -20,16 +20,19 @@ class CiConfigTests(unittest.TestCase):
         self.assertEqual(models.get("claude-opus-5-5"), "anthropic")
         self.assertEqual(models.get("gpt-6.2-astra"), "openai")
         self.assertEqual(models.get("gemini-4-neon"), "google")
-        self.assertTrue(
-            all(isinstance(k, str) and k and isinstance(v, str) and v for k, v in models.items())
-        )
+        self.assertEqual(models.get("gemini-4-neon-high"), "google")
+        self.assertEqual(models.get("gemini-4-neon-medium"), "google")
+        self.assertTrue(set(models.values()) <= {"anthropic", "openai", "google"})
 
-    def test_ci_workflow_runs_required_verification_gates(self):
+    def test_ci_workflow_runs_required_verification_gates_without_duplicate_main_push(self):
         path = ROOT / ".github" / "workflows" / "ci.yml"
         self.assertTrue(path.is_file(), f"missing {path}")
         text = path.read_text(encoding="utf-8")
+        self.assertNotIn("\n  push:\n", text, "avoid duplicate main push trigger")
         for required in (
             "contents: read",
+            "ready_for_review",
+            "!github.event.pull_request.draft",
             "ubuntu-latest",
             'python-version: "3.12"',
             "requirements.txt",
