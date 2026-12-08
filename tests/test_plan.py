@@ -154,6 +154,35 @@ class PlanTests(unittest.TestCase):
         ):
             self.assertIn(heading,rendered)
 
+    def test_roadmap_renders_readable_horizons_first(self):
+        rendered=render_plan.render(self.source)['ROADMAP.md']
+        headings=('## Roadmap at a glance','### Next 3 months','### 12 months','### 3 years','### 5 years')
+        for heading in headings:
+            self.assertIn(heading,rendered)
+        self.assertLess(rendered.index('## Roadmap at a glance'),rendered.index('## 12-Month Vision & Purpose'))
+        horizons=self.source['vision']['horizons']
+        for month in horizons['nextThreeMonths']:
+            self.assertIn(f"#### {month['month']}",rendered)
+            for wave in month['waves']:
+                self.assertIn(f"**{wave['name']}**",rendered)
+        for quarter in horizons['twelveMonths']:
+            self.assertIn(quarter['paragraph'],rendered)
+        self.assertIn(horizons['threeYears'],rendered)
+        self.assertIn(horizons['fiveYears'],rendered)
+
+    def test_horizons_shape_is_enforced(self):
+        def check(mutate,expected):
+            plan=self.plan(); mutate(plan)
+            found=[]; validator.check_horizons(plan,found)
+            self.assertTrue(any(expected in e for e in found),found)
+        found=[]; validator.check_horizons(self.plan(),found); self.assertEqual(found,[])
+        check(lambda p:p['vision'].pop('horizons'),'vision.horizons')
+        check(lambda p:p['vision']['horizons']['nextThreeMonths'].pop(),'three months')
+        check(lambda p:p['vision']['horizons']['twelveMonths'].pop(),'four quarters')
+        check(lambda p:p['vision']['horizons']['nextThreeMonths'][0].update(waves=[]),'waves')
+        check(lambda p:p['vision']['horizons'].update(fiveYears=' '),'fiveYears')
+        check(lambda p:p['vision']['horizons'].update(threeYears=3),'threeYears')
+
 
 if __name__=='__main__':
     unittest.main()

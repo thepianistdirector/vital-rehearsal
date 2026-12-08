@@ -1,0 +1,323 @@
+{
+  "note": "Six-wave grouping of the Dec 8, 2026 - Mar 1, 2027 quarter. Task ids point to the submitted (not yet published) Tanduna plan tpub_3047f1e2f665f4ce9e93f30cb8e48bf8; apply with Tanduna re-plan once it ships.",
+  "waves": [
+    {
+      "name": "Wave 1 · Dec 8–21: Anyone can install and check it",
+      "start": "2026-12-08",
+      "end": "2026-12-21",
+      "quests": [
+        {
+          "key": "VR-Q11",
+          "taskId": "tsk_e72445d0790c3676fe5858205f8a658e"
+        },
+        {
+          "key": "VR-Q12",
+          "taskId": "tsk_8b070d2e3dffc53875449a46e5985648"
+        },
+        {
+          "key": "VR-Q13",
+          "taskId": "tsk_354ac9d5293e27060008269e3d3bfdb6"
+        },
+        {
+          "key": "VR-Q14",
+          "taskId": "tsk_f25f78a5e4b496a71cd1618e425cf6c9"
+        },
+        {
+          "key": "VR-Q15",
+          "taskId": "tsk_a2cd1320b44f373b0717ac6ce149bd49"
+        },
+        {
+          "key": "VR-Q16",
+          "taskId": "tsk_291e3ac87ed4f1e87ee9d38c5d32a440"
+        },
+        {
+          "key": "VR-Q17",
+          "taskId": "tsk_55096654b45634c96f00ae84f6389620"
+        },
+        {
+          "key": "VR-Q51",
+          "taskId": "tsk_85281c5c005365ed63a1f5ce12ad4c20"
+        },
+        {
+          "key": "VR-Q52",
+          "taskId": "tsk_fc4e34c6a2dc888f53fabcf92d3f2e1e"
+        }
+      ]
+    },
+    {
+      "name": "Wave 2 · Dec 22–Jan 4: Model cards guard every run",
+      "start": "2026-12-22",
+      "end": "2027-01-04",
+      "quests": [
+        {
+          "key": "VR-Q18",
+          "taskId": "tsk_9ac361fab54b0f2b98253346495f7f65"
+        },
+        {
+          "key": "VR-Q19",
+          "taskId": "tsk_66afea21b485f3de720cae9b1edbf442"
+        },
+        {
+          "key": "VR-Q20",
+          "taskId": "tsk_2a55670ad6fa367990c54215f89b7e40"
+        },
+        {
+          "key": "VR-Q21",
+          "taskId": "tsk_6e700b0f62e7310c8772e64a0ef4d302"
+        },
+        {
+          "key": "VR-Q22",
+          "taskId": "tsk_6724b4db1b65e8825278208a35045e17"
+        },
+        {
+          "key": "VR-Q23",
+          "taskId": "tsk_391aebb155b244016f71a1149b4f10e6"
+        },
+        {
+          "key": "VR-Q53",
+          "taskId": "tsk_b672f3ef01ec5b9e680ac00bf813f60d"
+        },
+        {
+          "key": "VR-Q54",
+          "taskId": "tsk_1a521405287be0804b4ee228d0485737"
+        },
+        {
+          "key": "VR-Q55",
+          "taskId": "tsk_adbcb7acb2f7719b2dc6f5a219106c9a"
+        }
+      ]
+    },
+    {
+      "name": "Wave 3 · Jan 5–18: Units are checked at every boundary",
+      "start": "2027-01-05",
+      "end": "2027-01-18",
+      "quests": [
+        {
+          "key": "VR-Q24",
+          "taskId": "tsk_9daaab23c75cf837c1a0627664c12e8e"
+        },
+        {
+          "key": "VR-Q25",
+          "taskId": "tsk_d3e65c34b8679ccfcf6d21ca035c126e"
+        },
+        {
+          "key": "VR-Q26",
+          "taskId": "tsk_7fbd860317e3d402b08dd9ac28fe7a67"
+        },
+        {
+          "key": "VR-Q27",
+          "taskId": "tsk_42a6c9ae0b687f284d0f4a8a92deb8a9"
+        },
+        {
+          "key": "VR-Q28",
+          "taskId": "tsk_114efb53da0652a16b004e2a1853dafc"
+        },
+        {
+          "key": "VR-Q29",
+          "taskId": "tsk_cd6255c13d73f724c689d68b558a3939"
+        },
+        {
+          "key": "VR-Q30",
+          "taskId": "tsk_33e5292044c5144ef03043aa880f5293"
+        },
+        {
+          "key": "VR-Q56",
+          "taskId": "tsk_95ef415803aa4a452373c2ab3030a7c7"
+        },
+        {
+          "key": "VR-Q57",
+          "taskId": "tsk_46614a6f7f814bf0797deb7880fc5957"
+        }
+      ]
+    },
+    {
+      "name": "Wave 4 · Jan 19–Feb 1: Every model file has a paper trail",
+      "start": "2027-01-19",
+      "end": "2027-02-01",
+      "quests": [
+        {
+          "key": "VR-Q31",
+          "taskId": "tsk_61a67c033c1ab63c30218d45856f775d"
+        },
+        {
+          "key": "VR-Q32",
+          "taskId": "tsk_c9d0bcb7891eb6fbd8afbc65a1107318"
+        },
+        {
+          "key": "VR-Q33",
+          "taskId": "tsk_2d1c11bb65ca4b7ebec52675db38e9ee"
+        },
+        {
+          "key": "VR-Q34",
+          "taskId": "tsk_3fd4c7698876ef94cf0a1312b78cd223"
+        },
+        {
+          "key": "VR-Q35",
+          "taskId": "tsk_df0b51d7106bb93d8911645bbfc7e0aa"
+        },
+        {
+          "key": "VR-Q36",
+          "taskId": "tsk_84f68e2ce23793d07335dce462c2f8aa"
+        },
+        {
+          "key": "VR-Q37",
+          "taskId": "tsk_f658ea291e735f91e837463b622b09e4"
+        },
+        {
+          "key": "VR-Q58",
+          "taskId": "tsk_23c8e9795268da2d10b6c313fdece4f7"
+        },
+        {
+          "key": "VR-Q59",
+          "taskId": "tsk_ca82192c584ad26bb563fe879de85ccf"
+        }
+      ]
+    },
+    {
+      "name": "Wave 5 · Feb 2–15: Failures and drift cannot hide",
+      "start": "2027-02-02",
+      "end": "2027-02-15",
+      "quests": [
+        {
+          "key": "VR-Q38",
+          "taskId": "tsk_3f7493e9bfe0fe48d5a4a3a95772f2f9"
+        },
+        {
+          "key": "VR-Q39",
+          "taskId": "tsk_7f0023fbc0e98c4a7b7d040ad7e8e3a5"
+        },
+        {
+          "key": "VR-Q40",
+          "taskId": "tsk_c43972f24af204763c9800edbf42f618"
+        },
+        {
+          "key": "VR-Q41",
+          "taskId": "tsk_73020b8a0d96c087f0239474ba7e21ae"
+        },
+        {
+          "key": "VR-Q42",
+          "taskId": "tsk_b287f0a9d27a5c5e0a7e0db1fe758e1e"
+        },
+        {
+          "key": "VR-Q43",
+          "taskId": "tsk_c358d8cc729998caa3b12fd3adc9cfc3"
+        },
+        {
+          "key": "VR-Q60",
+          "taskId": "tsk_95c762498ad6fc4da4dba343a912c980"
+        },
+        {
+          "key": "VR-Q61",
+          "taskId": "tsk_079149a5b32830fba616cafd2bcce366"
+        },
+        {
+          "key": "VR-Q62",
+          "taskId": "tsk_b255aef6dacd0d48fc63cdda52662a46"
+        }
+      ]
+    },
+    {
+      "name": "Wave 6 · Feb 16–Mar 1: Care queues match hand-worked answers",
+      "start": "2027-02-16",
+      "end": "2027-03-01",
+      "quests": [
+        {
+          "key": "VR-Q44",
+          "taskId": "tsk_e114fd9e579e81eeb67e3b13da1b5393"
+        },
+        {
+          "key": "VR-Q45",
+          "taskId": "tsk_ddccd46e32998df5b201be9af850d985"
+        },
+        {
+          "key": "VR-Q46",
+          "taskId": "tsk_0f0c8fad985ee61deb7c96697fe5e554"
+        },
+        {
+          "key": "VR-Q47",
+          "taskId": "tsk_d60c141643708f60e6932317030323e0"
+        },
+        {
+          "key": "VR-Q48",
+          "taskId": "tsk_07274e1b61b786023f15838c0c12f23f"
+        },
+        {
+          "key": "VR-Q49",
+          "taskId": "tsk_bc683e9dabbc1943c21ab6adcc5df3a9"
+        },
+        {
+          "key": "VR-Q50",
+          "taskId": "tsk_511f6f2932afb855c69bd92eccd79458"
+        },
+        {
+          "key": "VR-Q63",
+          "taskId": "tsk_bab66090bb5de07c2ad6153f11316948"
+        },
+        {
+          "key": "VR-Q64",
+          "taskId": "tsk_3988490d890b7c4aa9e612061271c488"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "VR-Q23": [
+      "VR-Q18",
+      "VR-Q19"
+    ],
+    "VR-Q29": [
+      "VR-Q24"
+    ],
+    "VR-Q30": [
+      "VR-Q24",
+      "VR-Q26",
+      "VR-Q27",
+      "VR-Q28"
+    ],
+    "VR-Q32": [
+      "VR-Q31"
+    ],
+    "VR-Q33": [
+      "VR-Q31"
+    ],
+    "VR-Q34": [
+      "VR-Q31"
+    ],
+    "VR-Q35": [
+      "VR-Q31"
+    ],
+    "VR-Q36": [
+      "VR-Q31",
+      "VR-Q32",
+      "VR-Q33"
+    ],
+    "VR-Q37": [
+      "VR-Q31",
+      "VR-Q32",
+      "VR-Q33",
+      "VR-Q34",
+      "VR-Q35",
+      "VR-Q36"
+    ],
+    "VR-Q38": [
+      "VR-Q27"
+    ],
+    "VR-Q48": [
+      "VR-Q44",
+      "VR-Q46"
+    ],
+    "VR-Q50": [
+      "VR-Q44",
+      "VR-Q45",
+      "VR-Q46",
+      "VR-Q47",
+      "VR-Q48"
+    ],
+    "VR-Q59": [
+      "VR-Q32"
+    ],
+    "VR-Q63": [
+      "VR-Q44"
+    ]
+  }
+}

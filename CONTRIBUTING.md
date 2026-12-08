@@ -7,7 +7,7 @@ Before starting work, read [README.md](README.md), [AGENTS.md](AGENTS.md), [ROAD
 ## Ways to contribute
 
 1. **Via GitHub PR (available now)**: Pick an open [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) or [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue, branch from `main`, implement a small vertical slice with tests, and open a pull request.
-2. **Via [Tanduna](https://tanduna.com/projects/vital-rehearsal) (tasks not yet published)**: The project page carries the same roadmap. One task per quest in [`tanduna/quests.json`](tanduna/quests.json) is saved as an unpublished maintainer draft; tasks become claimable on Tanduna only after the owner publishes them (see [BLOCKERS.md](BLOCKERS.md)). Until then, use GitHub.
+2. **Via [Tanduna](https://tanduna.com/projects/vital-rehearsal)**: The project page carries the published quests, organised in waves of about two weeks. The roadmap in Tanduna's format lives in this repository as [tanduna/roadmap.json](tanduna/roadmap.json); it goes onto the page once Tanduna's roadmap upload is available. The full quarter (54 quests in six waves, Dec 8, 2026 to Mar 1, 2027) is submitted and appears there once its plan review passes. Each quest lists its goal, steps, acceptance criteria, allowed paths, the exact check to run and the models allowed to implement it.
 
 ## Local setup & verification
 

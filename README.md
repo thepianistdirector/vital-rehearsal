@@ -1,16 +1,61 @@
 # Vital Rehearsal
 
-**The open, tamper-evident flight recorder and verification harness for computational physiology and synthetic care-process modeling.** Public physiological model encodings can harbor undetected equation discrepancies (for example, our first admitted CellML combination exposure carries a measured source pressure-derivative inconsistency: a −6.25 mmHg/s mean signed offset, |residual| 5.09–7.41 mmHg/s over the cycle), implicit unit assumptions, dropped solver failures, and unverified extrapolations, while care-timing models stay disconnected or coupled via opaque scripts. Vital Rehearsal is built to replace weeks of fragile notebook archaeology with a 5-minute offline workflow: inspect a rights-admitted source model, seal an immutable experiment specification, enforce versioned applicability and unit contracts, run pinned numerical solvers and independent synthetic queues, and export a checksummed offline evidence bundle (`source.pyz` + raw trajectories + `report.html`) that researchers and reviewers can rerun offline and verify against checksummed manifests.
+![Stylised heart and lung circulation loops sending a pressure waveform into a sealed glass evidence cube](docs/assets/cover.png)
 
-Maintained by Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)). [Repository](https://github.com/thepianistdirector/vital-rehearsal) · [Tanduna project](https://tanduna.com/projects/vital-rehearsal) · [12-Month Roadmap](ROADMAP.md) · [Progress](PROGRESS.md).
+**Vital Rehearsal lets researchers rerun a published computer model of the heart and lungs, or a simulated care queue, and lets anyone else check whether the same inputs reproduce the reported outputs.** Every run is sealed, every failure is kept, and everything needed to check it fits in one offline folder; the goal is that a stranger can rerun it on their own laptop in about five minutes.
 
-## 12-Month Direction & Current Status
+Maintained by Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)). [Repository](https://github.com/thepianistdirector/vital-rehearsal) · [Tanduna project](https://tanduna.com/projects/vital-rehearsal) · [Roadmap](ROADMAP.md) · [Progress](PROGRESS.md).
 
-- **Today (`1.0.0rc4` public prerelease):** [Download release and checksums](https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4). Anonymous downloads, Linux x86_64 CPython 3.12 (`numpy==2.2.6`, `scipy==1.15.3`) execution, packaged offline reproduction, and GitHub Actions CI are verified.
-- **Q1 (v1.0 foundation, in progress):** Versioned model applicability cards are merged (Wave 106, `VR-W06-01`..`03`); next come `PARTIAL` extrapolation gating and unsupported-transition rejection (Wave 106), dependency-free semantic unit/reference-frame/quantity-kind contracts (Wave 108), and adversarial archive/non-patient intake quarantine (Wave 107).
-- **Q2–Q4 (full 12-month arc — see [ROADMAP.md](ROADMAP.md)):** Multi-model CellML/Pulse subsystem benchmarks, full STRESS-DES synthetic care queues (Wave 109), reproducible sensitivity & leakage-proof calibration-vs-confirmation splits (Waves 113–114), qualified-review-gated one-way coupled rehearsals over correlated synthetic cohorts (Waves 110–112), and verified-subset COMBINE/OMEX/SED-ML open-review workflows.
+## Who it is for
 
-**Hard limits (out of scope):**
+- **Researchers** who build or reuse physiology models and want their results to be checkable by others.
+- **Scientific Python developers** (NumPy, SciPy, CellML) who like careful numerical tooling.
+- **Reviewers, editors and students** who need to check a computational claim without trusting the author's notebook.
+
+## What works today
+
+- One published heart-lung model (Ben-Tal 2006, from the CellML model repository) reruns with two independent numerical solvers. A hidden inconsistency in its published encoding is measured and shown in every report: a −6.25 mmHg/s mean signed offset in a pressure derivative, |residual| 5.09–7.41 mmHg/s over the cycle.
+- A simple, fully synthetic care queue (first come, first served) runs on its own.
+- Every study is sealed before it runs; every attempt, including failed and interrupted ones, is kept; every result is a checksummed offline folder with raw data and an accessible `report.html`.
+- Versioned model cards say what each model covers and leaves out, and are bound into each sealed study.
+- `1.0.0rc4` prerelease for Linux x86_64 and CPython 3.12; GitHub Actions CI checks every non-draft pull request.
+
+## What does not exist yet
+
+Only one physiology model is admitted. Units are not yet checked at every boundary, model files have no machine-checked paper trail, and the care queue cannot be linked to physiology (that needs a qualified domain reviewer first). No outside lab has reproduced a release yet.
+
+## How you can help
+
+Pick a quest on the [Tanduna project page](https://tanduna.com/projects/vital-rehearsal) or a [`quest` issue on GitHub](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest): each one is small, test-first and fits in one pull request. You can also rerun a bundle on your machine and report any difference, or, if you are a physiology modeller, review a model card. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Roadmap at a glance
+
+The full plan, generated from [plan/tasks.json](plan/tasks.json), is in [ROADMAP.md](ROADMAP.md).
+
+**Next 3 months (planned as 54 quests in six two-week waves; the same roadmap is in [tanduna/roadmap.json](tanduna/roadmap.json)).**
+- *December 2026* — **Anyone can install and check it** (Dec 8–21) and **Model cards guard every run** (Dec 22–Jan 4): a setup check, a quickstart CI keeps honest, stable error codes, and each report shows what its model covers and leaves out.
+- *January 2027* — **Units are checked at every boundary** (Jan 5–18) and **Every model file has a paper trail** (Jan 19–Feb 1): wrong units, reference points or quantity kinds are refused before a run; every model file shows its origin, licence and transformations.
+- *February 2027* — **Failures and drift cannot hide** (Feb 2–15) and **Care queues match hand-worked answers** (Feb 16–Mar 1): failures end with named reasons and raw diagnostics, bundles can be compared number by number, and the care queue is checked against hand-worked answers.
+
+**12 months.** Q1 builds the trustworthy foundation above. Q2 (Mar–May 2027) admits two more heart, lung or circulation models and makes sensitivity and calibration honest. Q3 (Jun–Aug 2027), after qualified review, links synthetic care timing to physiology across synthetic cohorts. Q4 (Sep–Nov 2027) makes one archive reproduce everything offline, exports community formats (COMBINE/OMEX, SED-ML) and adds outside-lab reproduction receipts.
+
+**3 years.** Model repositories and journals accept a Vital Rehearsal bundle as the reproducibility artefact; dozens of models carry versioned cards and machine-checked units; a public registry lists independent reproductions. Checking a model claim takes minutes instead of weeks.
+
+**5 years.** A community-run open standard for credible computational physiology and synthetic care-process rehearsal, with linked subsystem models, qualified-review records and automatically produced credibility evidence. Trust in a computational physiology result becomes something anyone can verify.
+
+## What it looks like
+
+| | |
+|---|---|
+| ![From model source to sealed experiment, two solvers, a sealed bundle and an independent laptop reproducing the same waveform](docs/assets/how-it-works.png) | ![Illustrative mock of the offline report with overlapping trajectories, a tolerance band and status badges](docs/assets/report-mock.png) |
+| How a run travels: model source → sealed study → two solvers → sealed bundle → independent rerun. | Illustrative mock of the offline report. |
+| ![Synthetic care queues with a delayed lane lined up against a pressure waveform](docs/assets/care-queue.png) | |
+| The synthetic queue runs independently. Linking its timing to physiology requires qualified domain review. | |
+
+Images are illustrative and were generated with Codex; see [docs/assets/IMAGES.md](docs/assets/IMAGES.md).
+
+## Hard limits
+
 - Numerical reproduction and synthetic process engineering only — **no real patient data**, **no clinical advice or dosing**, and **no whole-body engines**.
 - The admitted Ben-Tal 2006 CellML combination exposure is licensed for reuse (CC BY 3.0) and executable, with a documented source pressure-derivative inconsistency preserved, measured, and visible. It does not equal any single model from the original paper.
 - The comparator uses the same model equations with a different numerical algorithm; no independent empirical reference data was obtained. Source-default R±10% cases are a numerical sensitivity neighbourhood, not a patient population or calibrated uncertainty distribution.
@@ -54,13 +99,13 @@ python3 tools/render_plan.py --check
 
 ## How to contribute
 
-Contribute today via **GitHub pull requests** on the open quest issues. The [Tanduna project page](https://tanduna.com/projects/vital-rehearsal) shows the same roadmap; its tasks (one per quest in [`tanduna/quests.json`](tanduna/quests.json)) are saved as unpublished drafts awaiting the owner's publication review (see [BLOCKERS.md](BLOCKERS.md)):
+Quests live on the [Tanduna project page](https://tanduna.com/projects/vital-rehearsal). The next three months are planned as 54 small, test-first quests in six two-week waves, each with acceptance criteria, allowed paths and the exact check to run; that quarter plan is submitted and becomes visible there once its plan review passes, while the first wave-1 quests (`VR-Q03`, `VR-Q04`, `VR-Q06`..`VR-Q10`) are already published. The earlier quests are also open as [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) and [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issues on GitHub ([`tanduna/quests.json`](tanduna/quests.json) mirrors them).
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and [ROADMAP.md](ROADMAP.md).
-2. Browse open **[`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)** and **[`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)** issues on GitHub — each is a small, well-scoped slice that ladders directly into our Q1–Q4 roadmap.
-3. Open a focused PR with tests proving the change (failing test first for fixes/contracts) and honest reporting of checks and limitations.
+2. Pick one quest, branch from `main`, and write a failing test first.
+3. Open a focused PR with the test output and honest reporting of checks and limitations.
 
-High-impact contributions include versioned model applicability cards (Wave 106), semantic unit/reference-frame/quantity-kind contracts (Wave 108), standalone scheduler STRESS-DES metrics (Wave 109), safe intake quarantine (Wave 107), sensitivity & leakage-proof calibration (Waves 113–114), independent first-run reproduction reports, and qualified review of the Ben-Tal source semantics. Never submit patient records or clinical recommendations.
+Independent first-run reproduction reports and qualified review of the Ben-Tal source semantics are especially valuable. Never submit patient records or clinical recommendations.
 
 ## Evidence, research drafts, and licensing
 

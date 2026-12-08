@@ -6,6 +6,51 @@ Become the open, tamper-evident verification harness and flight recorder for com
 
 **217 successor outcomes; 220 native-publication outcomes; 28 waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.
 
+## Roadmap at a glance
+
+Vital Rehearsal lets researchers rerun a published computer model of the heart and lungs, or a simulated care queue, and lets anyone else check whether the same inputs reproduce the reported outputs. Every run is sealed, every failure is kept, and everything needed to check it fits in one offline folder; the goal is that a stranger can rerun it on their own laptop in about five minutes.
+
+### Next 3 months
+
+#### December 2026
+
+First, make the tool easy to pick up and make each model's limits impossible to miss. A newcomer gets a setup check, a quickstart that CI runs on every change, stable error codes and a glossary. Then every report shows what its model covers and leaves out, retired model card versions point old studies to a replay route, and contradicting evidence stays visible.
+
+- **Dec 8-21: Anyone can install and check it** — A newcomer installs Vital Rehearsal from a clean checkout, checks their setup with one command, follows a quickstart that CI keeps honest, and gets a stable, documented code for each way a study or bundle can be rejected today.
+- **Dec 22-Jan 4: Model cards guard every run** — Every study is checked against its model's card before it runs, and each report shows what the model covers, what it leaves out, which card revisions are retired and any evidence against it.
+
+#### January 2027
+
+Next, make numbers and model files trustworthy at every boundary. Every value that moves between parts of the tool carries its unit, reference point and kind, and a mismatch is refused before anything runs. Every model file gets a paper trail: where it came from, who may reuse it, how it was transformed and whether the original was later corrected.
+
+- **Jan 5-18: Units are checked at every boundary** — Every number that crosses between parts of the tool carries its unit, reference point and kind, and a wrong one is stopped before anything runs.
+- **Jan 19-Feb 1: Every model file has a paper trail** — For each model file you can see where it came from, who may reuse it, how it was transformed and whether the original was later corrected, and nothing runs without those records.
+
+#### February 2027
+
+Finally, make failure loud and the care-queue model honest. A changed output, a broken worker reply or a solver failure ends as a named failure with its raw diagnostics, and two bundles can be compared number by number. The synthetic care queue gains tie rules, capacity proofs, abandonment, seeded replications and an independent checker, all matched against hand-worked answers. In early March a 1.0 release candidate that meets the v1.0 proof bar (clean CI reproduction, versioned model cards, strict unit contracts) goes to the maintainer for a release decision.
+
+- **Feb 2-15: Failures and drift cannot hide** — A changed output, a broken worker reply or a solver failure ends as a named failure with its raw diagnostics kept, and two bundles can be compared number by number.
+- **Feb 16-Mar 1: Care queues match hand-worked answers** — The synthetic care-queue model handles ties, shared capacity, abandonment and seeded replications, and every behaviour is checked against answers worked out by hand.
+
+### 12 months
+
+**Q1 (Dec 2026 - Feb 2027): a trustworthy foundation.** At the end of the quarter someone can install the tool in minutes, check their setup, rerun the Ben-Tal heart-lung model and a synthetic care queue, see each model's limits inside every report, have wrong units refused before a run, and trace where every model file came from. Today they can rerun the model, but the limits, unit checks and paper trail are not enforced.
+
+**Q2 (Mar - May 2027): more models, honest sensitivity.** At the end of the quarter someone can audit three rights-cleared heart, lung or circulation models side by side under the same rules, see which conclusions flip under small parameter changes, and tune a model without ever touching the data kept back to confirm it. Today only one physiology model is admitted and none of this is automatic.
+
+**Q3 (Jun - Aug 2027): care timing meets physiology, under review.** At the end of the quarter, once a qualified domain reviewer has approved the mapping, someone can rehearse how a synthetic delay in care shifts a model's physiology across a whole synthetic cohort, with every failed or impossible cohort member still counted. Today the queue and the physiology run separately and cannot be linked.
+
+**Q4 (Sep - Nov 2027): an open-review standard.** At the end of the quarter someone can hand a reviewer one archive that reproduces every model, cohort and linked run offline in minutes, export it to the COMBINE/OMEX and SED-ML community formats, and show reproduction receipts from an outside lab. Today there is a prerelease and no outside reproduction yet.
+
+### 3 years
+
+By the end of 2029, Vital Rehearsal is how physiology modelling work ships its evidence. Model repositories and journals accept a Vital Rehearsal bundle as the reproducibility artefact; dozens of admitted models carry versioned cards and machine-checked units and conservation rules; a public registry lists reproduction receipts from independent labs; and courses use it to teach credible modelling. For users, checking a model claim drops from weeks of notebook archaeology to minutes, and silent equation errors are caught before publication rather than years after.
+
+### 5 years
+
+By the end of 2031, Vital Rehearsal is a community-run open standard and harness for credible computational physiology and synthetic care-process rehearsal. Libraries of linked subsystem models (heart, lungs, circulation, kidney, metabolism) come with qualified-review records, and the credibility evidence that model assessment frameworks ask for is produced automatically as a by-product of every run. Teams rehearse care-process changes against physiology on synthetic populations before designing any real-world study, still with no patient data in the tool. For users, trust in a computational physiology result becomes something anyone can verify, not something they take on faith.
+
 ## 12-Month Vision & Purpose
 
 Computational physiology and healthcare operations modeling face a serious reproducibility and trust gap: public model encodings can carry undetected equation inconsistencies (as Vital Rehearsal measured numerically in its first admitted Ben-Tal 2006 CellML combination exposure — a source encoding discrepancy, not an empirical claim about the original paper), implicit unit assumptions, cherry-picked calibration fits, dropped solver failures, and unverified extrapolations, while care-process models remain disconnected from physiological dynamics or coupled through opaque scripts. Vital Rehearsal aims to change this for computational biology researchers, biomedical engineers, scientific Python developers, and skeptical reviewers by making every physiological and synthetic care-timing claim inspectable, contract-enforced, failure-retaining, and independently reproducible offline from a single checksummed bundle.

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "cover.webp",
+    "cover": true,
+    "altText": "Glowing illustration of lungs and a heart joined by circulation loops, sending a waveform into a sealed glass box that holds stacked layers of data.",
+    "caption": "A heart-lung model rerun and sealed into one checkable offline folder."
+  },
+  {
+    "file": "how-it-works.webp",
+    "altText": "Left-to-right flow: a sheet with model curves, a sealed vial, two parallel solver panels with matching waves, a sealed layered glass box, and a laptop showing the same wave.",
+    "caption": "How it works: a published model is sealed, rerun by two independent solvers, packed into one checksummed folder and rerun on any laptop."
+  },
+  {
+    "file": "report-mock.webp",
+    "altText": "Laptop showing an abstract report screen: two overlapping curves inside a shaded tolerance band, a small table and blank sidebar blocks, with no readable text.",
+    "caption": "Every bundle includes a readable report: both solvers' curves, the agreement band and the model's stated limits."
+  },
+  {
+    "file": "care-queue.webp",
+    "altText": "Abstract synthetic care queue: a clock feeds three lanes of pill-shaped jobs toward three service stations; one lane has a highlighted backlog, and a line chart below shows the waiting-time peak it causes.",
+    "caption": "A fully synthetic care queue: jobs, servers and waiting times, checked against answers worked out by hand. No patient data."
+  }
+]
