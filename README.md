@@ -2,7 +2,7 @@
 
 ![Stylised heart and lung circulation loops sending a pressure waveform into a sealed glass evidence cube](docs/assets/cover.png)
 
-**Vital Rehearsal lets researchers rerun a published computer model of the heart and lungs, or a simulated care queue, and prove to anyone else that the result is real.** Every run is sealed, every failure is kept, and everything needed to check it fits in one offline folder that a stranger can rerun on their own laptop in about five minutes.
+**Vital Rehearsal lets researchers rerun a published computer model of the heart and lungs, or a simulated care queue, and lets anyone else check whether the same inputs reproduce the reported outputs.** Every run is sealed, every failure is kept, and everything needed to check it fits in one offline folder; the goal is that a stranger can rerun it on their own laptop in about five minutes.
 
 Maintained by Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)). [Repository](https://github.com/thepianistdirector/vital-rehearsal) · [Tanduna project](https://tanduna.com/projects/vital-rehearsal) · [Roadmap](ROADMAP.md) · [Progress](PROGRESS.md).
 
@@ -50,7 +50,7 @@ The full plan, generated from [plan/tasks.json](plan/tasks.json), is in [ROADMAP
 | ![From model source to sealed experiment, two solvers, a sealed bundle and an independent laptop reproducing the same waveform](docs/assets/how-it-works.png) | ![Illustrative mock of the offline report with overlapping trajectories, a tolerance band and status badges](docs/assets/report-mock.png) |
 | How a run travels: model source → sealed study → two solvers → sealed bundle → independent rerun. | Illustrative mock of the offline report. |
 | ![Synthetic care queues with a delayed lane lined up against a pressure waveform](docs/assets/care-queue.png) | |
-| Synthetic care queues; linking their timing to physiology is a reviewed, later step. | |
+| The synthetic queue runs independently. Linking its timing to physiology requires qualified domain review. | |
 
 Images are illustrative and were generated with Codex; see [docs/assets/IMAGES.md](docs/assets/IMAGES.md).
 
