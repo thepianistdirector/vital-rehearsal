@@ -54,7 +54,7 @@ python3 tools/render_plan.py --check
 
 ## How to contribute
 
-Contribute via the [Tanduna project page](https://tanduna.com/projects/vital-rehearsal) (same roadmap and the 7 tasks from [`tanduna/quests.json`](tanduna/quests.json)) or directly with **GitHub pull requests**:
+Contribute today via **GitHub pull requests** on the open quest issues. The [Tanduna project page](https://tanduna.com/projects/vital-rehearsal) shows the same roadmap; its tasks (one per quest in [`tanduna/quests.json`](tanduna/quests.json)) are saved as unpublished drafts awaiting the owner's publication review (see [BLOCKERS.md](BLOCKERS.md)):
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and [ROADMAP.md](ROADMAP.md).
 2. Browse open **[`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)** and **[`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)** issues on GitHub — each is a small, well-scoped slice that ladders directly into our Q1–Q4 roadmap.

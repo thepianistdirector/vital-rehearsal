@@ -7,7 +7,7 @@ Before starting work, read [README.md](README.md), [AGENTS.md](AGENTS.md), [ROAD
 ## Ways to contribute
 
 1. **Via GitHub PR (available now)**: Pick an open [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) or [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue, branch from `main`, implement a small vertical slice with tests, and open a pull request.
-2. **Via [Tanduna](https://tanduna.com/projects/vital-rehearsal)**: The project page carries the same roadmap and one task per quest in [`tanduna/quests.json`](tanduna/quests.json). Each Tanduna task's repository link and model settings are still pending (see [BLOCKERS.md](BLOCKERS.md)); until they are set, open your PR on GitHub.
+2. **Via [Tanduna](https://tanduna.com/projects/vital-rehearsal) (tasks not yet published)**: The project page carries the same roadmap. One task per quest in [`tanduna/quests.json`](tanduna/quests.json) is saved as an unpublished maintainer draft; tasks become claimable on Tanduna only after the owner publishes them (see [BLOCKERS.md](BLOCKERS.md)). Until then, use GitHub.
 
 ## Local setup & verification
 
