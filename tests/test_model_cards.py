@@ -40,6 +40,17 @@ class ModelCardVersioningTests(unittest.TestCase):
             digest = body.pop("card_sha256")
             self.assertEqual(digest, sha(canonical_json(body)))
 
+    def test_changing_card_content_without_new_revision_is_rejected(self):
+        from vital_rehearsal import research_model
+
+        enriched = {"card_schema_version", "card_revision", "compatibility_consequence", "represented_mechanisms",
+                    "omitted_mechanisms", "evidence_categories", "supported_transitions", "card_sha256"}
+        base = {k: v for k, v in model_cards.card_for(MODEL).items() if k not in enriched}
+        self.assertEqual(model_cards.bental_card(base), research_model.card())
+        widened = dict(base, supported_domain=base["supported_domain"].replace("0..10 seconds", "0..60 seconds"))
+        with self.assertRaisesRegex(ContractError, "card_revision"):
+            model_cards.bental_card(widened)
+
     def test_cards_distinguish_represented_and_omitted_mechanisms(self):
         bental = model_cards.card_for(MODEL)
         self.assertTrue(bental["represented_mechanisms"])

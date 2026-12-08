@@ -13,11 +13,22 @@ from .contracts import ContractError, canonical_json, digest
 
 CARD_SCHEMA_VERSION = "vital-model-card/1"
 
+# Each published card_revision is pinned to its content digest. Any change to a
+# card's content must add a new revision here; it can never re-use an old one.
+REVISION_DIGESTS = {
+    "bental-2006-combination@1": "1813ed90286f57b2830ce67d4842d6df63cb3a43fbfd6339bac6a4b65d020d48",
+    "synthetic-fcfs@1": "966ff92bc67ff32f118cd0b22cc1c8c76407eb4f63b0a798a8af633a06f07c97",
+}
+
 
 def _with_digest(card: dict) -> dict:
     body = copy.deepcopy(card)
     body.pop("card_sha256", None)
     body["card_sha256"] = digest(canonical_json(body))
+    if REVISION_DIGESTS.get(body["card_revision"]) != body["card_sha256"]:
+        raise ContractError(
+            f"model card content changed without a new card_revision: {body['card_revision']}"
+        )
     return body
 
 
