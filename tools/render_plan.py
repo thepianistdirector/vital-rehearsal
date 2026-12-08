@@ -47,7 +47,18 @@ def render(plan: dict) -> dict[str, str]:
           '- Evidence: '+('; '.join(task.get('evidence',[])) or 'not yet recorded')+'.','']
     road=['# Vital Rehearsal outcome roadmap','',
        'Generated from [plan/tasks.json](plan/tasks.json); [TASKS.md](TASKS.md) contains the complete contracts. [STATUS.md](STATUS.md) separates implementation, automated results, scientific evidence, human review and public release.','',
-       plan['objective'],'',f"**{len(successors)} successor outcomes; {len(native_ids)} native-publication outcomes; {len(plan['waves'])} waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.",'',
+       plan['objective'],'',f"**{len(successors)} successor outcomes; {len(native_ids)} native-publication outcomes; {len(plan['waves'])} waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.",'']
+    vision=plan.get('vision')
+    if vision:
+        road += ['## 12-Month Vision & Purpose','',vision['purpose'],'',vision['twelveMonthNorthStar'],'']
+        road += ['### What Must Be True to Hit This Target','']+[f'- {item}' for item in vision['whatMustBeTrue']]+['']
+        road += ['## 12-Month Quarterly Arc (Q1–Q4)','']
+        for q in vision['quarters']:
+            road += [f"### {q['id']}: {q['title']} ({q['waves']})",'',
+                f"**What ships:** {q['ships']}",'',
+                f"**What a user can do:** {q['userCapability']}",'',
+                '**Observable outcomes:**']+[f'- {o}' for o in q['observableOutcomes']]+['']
+    road += [
        'The preserved original path is admission and rights → immutable study → real admitted adapter → independent source-based evaluation → durable bundles and recovery → qualified review → authorized public release → external public-artifact reproduction → native plan readback. The current finite v1.0 contract is docs/v1/CONTRACT.md; bounded exact-exposure numerical admission now supplements the original software control. Wave entry dependencies are integration prerequisites; each task’s explicit prerequisites govern work that may proceed independently.','',
        'Wave order expresses integration and release horizon, not dates or promised throughput. Later and exploratory scope does not expand the finite current v1.0 contract. Public access: '+plan['accessInstructions']['text'],'',
        '## Limits','']+['- '+x for x in plan['limits']]+['']

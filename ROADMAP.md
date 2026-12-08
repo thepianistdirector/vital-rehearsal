@@ -2,9 +2,70 @@
 
 Generated from [plan/tasks.json](plan/tasks.json); [TASKS.md](TASKS.md) contains the complete contracts. [STATUS.md](STATUS.md) separates implementation, automated results, scientific evidence, human review and public release.
 
-Build Vital Rehearsal v1.0 as an externally usable, carefully bounded physiology/care-process research workbench, and produce three reproducible methodological or benchmark findings with appropriate review and limitations.
+Become the open, tamper-evident verification harness and flight recorder for computational physiology and synthetic care-process modeling: turn weeks of fragile notebook archaeology, hidden calculus defects, and silent parameter extrapolations into a 5-minute offline reproducible evidence bundle across CellML/Pulse physiological models, STRESS-DES care-process queues, versioned model applicability cards, and audited one-way coupling — with zero real patient data and zero clinical claims.
 
 **217 successor outcomes; 220 native-publication outcomes; 28 waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.
+
+## 12-Month Vision & Purpose
+
+Computational physiology and healthcare operations modeling face a serious reproducibility and trust gap: public model encodings can carry undetected equation inconsistencies (as Vital Rehearsal measured numerically in its first admitted Ben-Tal 2006 CellML combination exposure — a source encoding discrepancy, not an empirical claim about the original paper), implicit unit assumptions, cherry-picked calibration fits, dropped solver failures, and unverified extrapolations, while care-process models remain disconnected from physiological dynamics or coupled through opaque scripts. Vital Rehearsal aims to change this for computational biology researchers, biomedical engineers, scientific Python developers, and skeptical reviewers by making every physiological and synthetic care-timing claim inspectable, contract-enforced, failure-retaining, and independently reproducible offline from a single checksummed bundle.
+
+Within 12 months, any researcher or journal reviewer can drop a rights-cleared CellML (or bounded Pulse subsystem) model and synthetic care-process specification into Vital Rehearsal, enforce versioned model applicability cards and dimensional/reference-frame unit contracts, detect upstream equation or conservation defects, run leakage-proof calibration-vs-confirmation and sensitivity campaigns, execute qualified-review-gated one-way coupled rehearsals over correlated synthetic cohorts, and publish a portable offline evidence bundle (source archive, raw trajectories, negative/failed attempts, and accessible HTML report) that an independent lab can reproduce bit-for-bit in under 5 minutes without private credentials.
+
+### What Must Be True to Hit This Target
+
+- Automated verification backbone lands first: clean Linux CPython 3.12 CI reproduction, immutable versioned model applicability cards with PARTIAL extrapolation gating and unsupported-transition rejection (Wave 106), and dependency-free semantic unit, reference-frame, quantity-kind, and conservation-residual contracts (Wave 108).
+- Multi-model physiology breadth is proven beyond one benchmark: safe archive/non-patient intake quarantine (Wave 107) admits at least two additional rights-cleared CellML or bounded Pulse subsystem models alongside Ben-Tal 2006 (pending owner clarification on Pulse subsystem scope in BLOCKERS.md).
+- Leakage-proof methodological rigor becomes automatic: reproducible local/global sensitivity sweeps (Wave 113) and strict separation of calibration search from frozen confirmation splits (Wave 114) reject seeded leakage and keep failed attempts in reported denominators.
+- Care-process and coupled rehearsals clear scientific governance: standalone STRESS-DES queueing with transport delays and warm-up windows (Wave 109) precedes any coupling; at least one qualified domain reviewer approves a bounded one-way event mapping before barrier-checked coupled rehearsals (Wave 110) and correlated synthetic cohorts (Waves 111–112) ship.
+- External open-review adoption becomes real: independent external researchers reproduce public releases on separate machines, COMBINE/OMEX/SED-ML verified-subset export unlocks interoperability with Physiome tooling, and strict non-clinical/no-patient boundaries remain enforced in code and CI.
+
+## 12-Month Quarterly Arc (Q1–Q4)
+
+### Q1: Trustworthy v1.0 Foundation — Verifiable Contracts, Model Cards & Semantic Units (Waves 101–108)
+
+**What ships:** Green Linux x86_64 CPython 3.12 CI end-to-end reproduction; immutable versioned model applicability cards (represented vs omitted mechanisms, separated evidence categories, PARTIAL extrapolation gating, unsupported-transition rejection); dependency-free semantic unit, reference-frame, and quantity-kind contract module; safe archive intake quarantine and patient-derived metadata rejection.
+
+**What a user can do:** A researcher or scientific Python contributor installs Vital Rehearsal in a clean venv, seals and reproduces the Ben-Tal 2006 CellML exposure and synthetic FCFS schedules, inspects versioned applicability cards with explicit mechanism exclusions and separated evidence badges, catches wrong-frame/wrong-kind unit bugs before solver startup, and verifies offline HTML/CSV/JSON bundles against tamper-evident manifests.
+
+**Observable outcomes:**
+- Every PR executes automated plan validation, quest validation, unit tests, and packaged CLI end-to-end reproduction in CI.
+- Changing a model card's supported domain bumps card_revision and invalidates prior study seals; unsupported transitions fail before solver state mutation; declared extrapolations emit PARTIAL and block confirmatory promotion.
+- Dimensional round-trip conversions pass known-answer tests while absolute-vs-gauge pressure and same-unit wrong-kind pairs (e.g. flow vs volume) fail pre-execution negotiation.
+- Adversarial intake archives (traversal, symlinks, zip bombs) and patient-derived metadata are rejected in automated tests.
+
+### Q2: Multi-Model Physiology, STRESS-DES Queues & Leakage-Proof Sensitivity/Calibration (Waves 109, 113–114)
+
+**What ships:** At least two additional rights-cleared CellML (or owner-approved bounded Pulse subsystem) benchmarks with independent source-based evaluators and conservation-residual checks; full standalone STRESS-DES care-process scheduler (transport delays, warm-up/observation windows, abandonment policies, multi-replication seed accounting); reproducible sensitivity sweep runner and strict calibration-vs-confirmation split isolation.
+
+**What a user can do:** A computational biologist audits multiple physiological models side by side under identical sealing and evidence contracts, distinguishes parameter sensitivity from cross-solver width, runs calibration without touching frozen confirmation data (with seeded leakage automatically caught), and benchmarks standalone synthetic hospital/care queues with known-answer STRESS-DES reports.
+
+**Observable outcomes:**
+- Three or more rights-cleared public models execute through the same immutable study, versioned model card, and offline bundle pipeline with documented rights and limitations.
+- Standalone synthetic-fcfs reproduces analytical multi-server wait/turnaround/utilization/transport benchmarks with explicit warm-up windows and zero physiology coupling.
+- Sensitivity reports separate parameter influence, estimability, and solver width; calibration-vs-confirmation proofs detect injected split leakage and retain every rejected candidate in denominators.
+
+### Q3: Audited One-Way Coupling & Correlated Synthetic Cohorts (Waves 110–112)
+
+**What ships:** Qualified-review-gated one-way coupling event schema and capability negotiation between synthetic care timing and admitted physiology models; barrier-checked exchange audit logs and matched uncoupled-vs-coupled trace diffs; deterministic seeded correlated synthetic cohort generator with infeasibility accounting and paired scenario comparison bundles.
+
+**What a user can do:** Once a qualified domain reviewer approves a bounded event mapping, a researcher rehearses exactly how synthetic care-timing delays shift physiological trajectories across a correlated synthetic cohort, compares matched paired scenarios with every infeasible member and solver failure preserved in the denominator, and audits every barrier crossing.
+
+**Observable outcomes:**
+- Uncoupled vs one-way coupled runs share identical seeds/inputs and expose exact barrier-time deltas without claiming treatment efficacy; feedback coupling remains explicitly gated.
+- Correlated synthetic cohort generation replays deterministically from explicit seeds, rejects out-of-domain parameter combinations without silent clipping, and separates Monte Carlo sampling variance from model parameter uncertainty.
+- Paired scenario bundles retain 100% of failed, timed-out, and infeasible attempts alongside completed comparisons.
+
+### Q4: Open-Review Standard — External Multi-Lab Reproduction, Standards Interop & Subsystem Breadth (Waves 115–127)
+
+**What ships:** Verified-subset COMBINE/OMEX and SED-ML export/round-trip adapter; independent disease-response and aggregate-subsystem model admissions (preserving strict no-patient, no-sequence, no-clinical-advice boundaries); reproducible external-lab verification kit and reviewer-signed applicability dossiers for journal/preprint open peer review.
+
+**What a user can do:** An independent lab or journal reviewer downloads a single checksummed Vital Rehearsal archive (or verified COMBINE/OMEX export), reproduces multi-model, cohort, and coupled benchmarks offline in minutes on a fresh machine, audits contradictory evidence links on model cards, and publishes machine-checkable reproduction receipts.
+
+**Observable outcomes:**
+- Independent external researchers reproduce public releases on fresh machines and record verified reproduction receipts.
+- Verified-subset SED-ML/OMEX export round-trips supported studies without admitting unreviewed standard features.
+- Contradictory results link permanently to affected model cards and historical studies remain reproducible without rewriting prior cards.
 
 The preserved original path is admission and rights → immutable study → real admitted adapter → independent source-based evaluation → durable bundles and recovery → qualified review → authorized public release → external public-artifact reproduction → native plan readback. The current finite v1.0 contract is docs/v1/CONTRACT.md; bounded exact-exposure numerical admission now supplements the original software control. Wave entry dependencies are integration prerequisites; each task’s explicit prerequisites govern work that may proceed independently.
 
@@ -13,9 +74,9 @@ Wave order expresses integration and release horizon, not dates or promised thro
 ## Limits
 
 - Numerical research and synthetic process engineering only; not diagnosis, treatment, clinical validity or benefit.
-- No patient-level data, clinical care guidance, dosing or biological engineering.
+- Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.
 - Ben-Tal combination exposure admission is bounded numerical reproduction; its derivative inconsistency remains visible.
-- Care scheduling remains independent; no scientifically reviewed coupling is admitted.
+- Care scheduling remains independent; no physiology-queue coupling is admitted without qualified domain review.
 - Human-qualified interpretation, external human reproduction, public release approval and Tanduna publication are separate pending gates.
 
 ## Wave 0: Accepted architecture and planning foundation
