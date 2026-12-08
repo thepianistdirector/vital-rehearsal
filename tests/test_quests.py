@@ -33,9 +33,16 @@ class QuestCatalogTests(unittest.TestCase):
         bad = copy.deepcopy(self._load())
         bad["quests"][0].pop("github_issue")
         bad["quests"][1]["roadmap_tasks"] = ["VR-W99-99"]
+        bad["quests"][2]["github_issue"] = bad["quests"][2]["github_issue"] + "\n"
         errors = validate_quests.validate_data(bad, ROOT)
         self.assertTrue(any("github_issue" in e for e in errors), errors)
         self.assertTrue(any("unknown roadmap_tasks id" in e for e in errors), errors)
+        self.assertTrue(any(bad["quests"][2]["id"] in e and "github_issue" in e for e in errors), errors)
+
+    def test_validator_fails_closed_when_canonical_plan_is_unavailable(self):
+        data = copy.deepcopy(self._load())
+        errors = validate_quests.validate_data(data, ROOT / "tests")
+        self.assertTrue(any("plan/tasks.json unavailable" in e for e in errors), errors)
 
     def test_validator_rejects_parent_escaping_scope_paths(self):
         bad = copy.deepcopy(self._load())

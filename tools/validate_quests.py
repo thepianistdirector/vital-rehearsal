@@ -9,8 +9,8 @@ import re
 import sys
 from pathlib import Path
 
-QUEST_ID = re.compile(r"^VR-Q[0-9]{2,}$")
-ISSUE_URL = re.compile(r"^https://github\.com/thepianistdirector/vital-rehearsal/issues/[1-9][0-9]*$")
+QUEST_ID = re.compile(r"\AVR-Q[0-9]{2,}\Z")
+ISSUE_URL = re.compile(r"\Ahttps://github\.com/thepianistdirector/vital-rehearsal/issues/[1-9][0-9]*\Z")
 ALLOWED_DIFFICULTIES = {"easy", "medium", "hard"}
 ALLOWED_QUARTERS = {"Q1", "Q2", "Q3", "Q4"}
 REQUIRED_FIELDS = (
@@ -74,6 +74,8 @@ def validate_data(data: object, root: Path) -> list[str]:
         return errors
 
     plan_tasks = _load_plan_tasks(root)
+    if not plan_tasks:
+        errors.append("tanduna/quests.json: canonical plan/tasks.json unavailable or empty; cannot verify roadmap_tasks")
     seen_ids: set[str] = set()
     seen_issues: set[str] = set()
     good_first = 0
@@ -85,7 +87,7 @@ def validate_data(data: object, root: Path) -> list[str]:
             if field not in quest:
                 errors.append(f"quests[{idx}]: missing required field {field}")
         qid = quest.get("id")
-        if not isinstance(qid, str) or not QUEST_ID.match(qid):
+        if not isinstance(qid, str) or not QUEST_ID.fullmatch(qid):
             errors.append(f"quests[{idx}]: invalid quest id {qid!r}")
         elif qid in seen_ids:
             errors.append(f"quests[{idx}]: duplicate quest id {qid}")
@@ -95,7 +97,7 @@ def validate_data(data: object, root: Path) -> list[str]:
             if text_field in quest and not _nonempty_str(quest[text_field]):
                 errors.append(f"{qid or idx}: {text_field} must be a non-empty string")
         issue = quest.get("github_issue")
-        if not isinstance(issue, str) or not ISSUE_URL.match(issue):
+        if not isinstance(issue, str) or not ISSUE_URL.fullmatch(issue):
             errors.append(f"{qid or idx}: github_issue must be a numbered vital-rehearsal GitHub issue URL")
         elif issue in seen_issues:
             errors.append(f"{qid or idx}: duplicate github_issue {issue}")
