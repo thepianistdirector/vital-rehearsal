@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "vital-rehearsal",
   "canonicalSource": "plan/tasks.json",
-  "objective": "12-month north star: build Vital Rehearsal into a reproducible multi-model physiology and synthetic care-process workbench combining CellML/Pulse physiological models (sensitivity, calibration vs confirmation) with synthetic care-process queues, versioned model applicability cards, and audited one-way coupling for computational biology researchers and scientific Python (NumPy/SciPy/CellML) contributors. First stable v1.0 proof bar: clean end-to-end reproduction in CI, versioned model cards, and strict semantic unit/quantity contracts, preserving explicit limits and zero clinical claims.",
+  "objective": "Become the open, tamper-evident verification harness and flight recorder for computational physiology and synthetic care-process modeling: turn weeks of fragile notebook archaeology, hidden calculus defects, and silent parameter extrapolations into a 5-minute offline reproducible evidence bundle across CellML/Pulse physiological models, STRESS-DES care-process queues, versioned model applicability cards, and audited one-way coupling — with zero real patient data and zero clinical claims.",
   "limits": [
     "Numerical research and synthetic process engineering only; not diagnosis, treatment, clinical validity or benefit.",
     "Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.",

@@ -9,11 +9,13 @@ Current operational progress log. For the detailed historical release and scient
   - **Primary users & contributors**: Computational biology / physiological modeling researchers and scientific Python developers (NumPy/SciPy/CellML) (`2026-12-08-vital-rehearsal-vital-rehearsal-first-users-5db3a0`).
   - **First stable v1.0 proof bar**: Clean end-to-end reproduction in CI, versioned model cards, and strict semantic unit/quantity contracts, keeping explicit limits and zero clinical claims (`2026-12-08-vital-rehearsal-vital-rehearsal-first-release-22ca10`).
   - **Hard out-of-scope boundaries**: Zero real patient data, zero clinical advice/dosing, no whole-body engines, and no physiology-queue coupling without qualified domain review (`2026-12-08-vital-rehearsal-vital-rehearsal-out-of-scope-e39527`).
+  - **Ambition & quarterly arc directive**: Upgraded [ROADMAP.md](ROADMAP.md), [README.md](README.md), and [AGENTS.md](AGENTS.md) with a purpose-first 12-month vision, what must be true, and a full Q1–Q4 quarterly roadmap (`2026-12-08-vital-rehearsal-vital-rehearsal-ambition-direc-7da015`).
+  - **Public-repo CI policy**: Confirmed GitHub Actions runs on free GitHub-hosted `ubuntu-latest` runners, not InstaBox (`2026-12-08-vital-rehearsal-vital-rehearsal-ci-github-host-47a437`).
 - **License verification**: Verified `gh api repos/thepianistdirector/vital-rehearsal/license --jq .license.spdx_id` returns `AGPL-3.0` on `main`. Verbatim FSF [LICENSE](LICENSE) text preserved without modification.
 - **Baseline verification (InstaBox `t3-lab`, Linux x86_64 CPython 3.12.15, NumPy 2.2.6, SciPy 1.15.3)**: 65 baseline unit tests PASS; `tools/validate_plan.py` PASS (244 canonical records, 28 waves).
 - **Contributor-readiness PRs** (tracked in [Issue #1](https://github.com/thepianistdirector/vital-rehearsal/issues/1)):
   - T1 (`PR #2`, merged `1399cbb`): GitHub Actions Linux Python 3.12 CI workflow + `.github/review-models.json` + `tests/test_ci_config.py`.
-  - T2 (this PR): Updated [ROADMAP.md](ROADMAP.md) (regenerated from [plan/tasks.json](plan/tasks.json)), [AGENTS.md](AGENTS.md), [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PROGRESS.md](PROGRESS.md), and [BLOCKERS.md](BLOCKERS.md).
+  - T2 (`PR #3`): Updated [ROADMAP.md](ROADMAP.md) (regenerated from [plan/tasks.json](plan/tasks.json)), [AGENTS.md](AGENTS.md), [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PROGRESS.md](PROGRESS.md), and [BLOCKERS.md](BLOCKERS.md).
   - T3 (next): Scoped Tanduna contributor quests (`tanduna/quests.json`), validator/tests in CI, and matching GitHub `quest` / `good first issue` issues.
 
 ## Next Roadmap Milestones (toward stable v1.0)

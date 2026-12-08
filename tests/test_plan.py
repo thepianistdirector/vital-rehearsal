@@ -141,6 +141,19 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(render_plan.render(self.source),render_plan.render(self.source))
         self.assertEqual(self.source,before)
 
+    def test_roadmap_renders_vision_and_quarterly_arc(self):
+        rendered=render_plan.render(self.source)['ROADMAP.md']
+        for heading in (
+            '## 12-Month Vision & Purpose',
+            '### What Must Be True to Hit This Target',
+            '## 12-Month Quarterly Arc (Q1–Q4)',
+            '### Q1:',
+            '### Q2:',
+            '### Q3:',
+            '### Q4:',
+        ):
+            self.assertIn(heading,rendered)
+
 
 if __name__=='__main__':
     unittest.main()

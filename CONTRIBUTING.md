@@ -6,8 +6,8 @@ Before starting work, read [README.md](README.md), [AGENTS.md](AGENTS.md), [ROAD
 
 ## Ways to contribute
 
-1. **Via [Tanduna](https://tanduna.com/projects/vital-rehearsal)**: Pick a well-scoped quest on [tanduna.com](https://tanduna.com), verify the acceptance criteria, and submit your PR.
-2. **Via GitHub PR**: Pick an open [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) or [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue, branch from `main`, implement a small vertical slice with tests, and open a pull request.
+1. **Via GitHub PR (available now)**: Pick an open [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) or [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue, branch from `main`, implement a small vertical slice with tests, and open a pull request.
+2. **Via [Tanduna](https://tanduna.com/projects/vital-rehearsal) (pending publication)**: Native Tanduna quest claiming and roadmap sync are prepared and awaiting authenticated publication (see [BLOCKERS.md](BLOCKERS.md)); once live, quests can also be claimed directly on [tanduna.com](https://tanduna.com).
 
 ## Local setup & verification
 
@@ -47,4 +47,4 @@ Keep scratch outputs under ignored `runs/` or `.cache/`, never in a parent direc
 - **Source & data intake hygiene (Wave 107)**: Quarantine checks for unsafe archives, provenance records, and patient-derived rejection checks.
 - **Qualified review & external reproduction**: Cardio-respiratory modeling review of the Ben-Tal pressure-derivative / normalization audit, independent external runs of [FIRST_RUN.md](docs/v1/FIRST_RUN.md), and accessibility audits of offline HTML reports.
 
-Do not post sensitive vulnerabilities, personal data, or credentials publicly; contact the maintainer privately when needed.
+Submitting a contribution does not authorize automatic merge, release, deployment, or real-world action. Do not contact people or post publicly without owner authorization. Do not post sensitive vulnerabilities, personal data, or credentials publicly; contact the maintainer privately when needed.
