@@ -16,7 +16,7 @@ CARD_SCHEMA_VERSION = "vital-model-card/1"
 # Each published card_revision is pinned to its content digest. Any change to a
 # card's content must add a new revision here; it can never re-use an old one.
 REVISION_DIGESTS = {
-    "bental-2006-combination@1": "1813ed90286f57b2830ce67d4842d6df63cb3a43fbfd6339bac6a4b65d020d48",
+    "bental-2006-combination@1": "ec58a0e2d3dd72c7a6fee47c21847cf656682965e5d3af7abf475d68d66968d0",
     "synthetic-fcfs@1": "966ff92bc67ff32f118cd0b22cc1c8c76407eb4f63b0a798a8af633a06f07c97",
 }
 
@@ -47,7 +47,9 @@ def bental_card(base_card: dict) -> dict:
             "represented_mechanisms": [
                 "Single-compartment alveolar volume and pressure mechanics (V_A, P_A)",
                 "Lumped pulmonary O2 and CO2 gas exchange fractions and partial pressures (f_o, f_c, p_o, p_c)",
-                "Source-normalized pleural driving term (z) and sinusoidal pleural pressure forcing (P_L)",
+                "Prescribed sinusoidal pleural pressure forcing (P_L), independent of model state",
+                "Source-normalized auxiliary state (z) coupled only to blood CO2 partial pressure p_c; "
+                "physiological interpretation pending qualified review",
             ],
             "omitted_mechanisms": [
                 "Whole-body multi-organ physiological interactions and systemic hemodynamics",

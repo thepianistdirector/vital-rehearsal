@@ -20,7 +20,8 @@ from .contracts import canonical_json, read_json, read_regular, ContractError
 from .model_cards import card_for
 from .research_model import card, MODEL, source_hash
 
-SCHEMA='vital-research/1'
+SCHEMA='vital-research/2'
+LEGACY_SCHEMA='vital-research/1'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def write(path,value):
     with path.open('xb') as stream:stream.write(canonical_json(value))
@@ -36,6 +37,7 @@ def validate(spec,sealed=True):
     if not isinstance(spec,dict):raise ContractError('spec must be an object')
     obj=dict(spec);seal=obj.pop('seal',None)
     if sealed and seal!=sha(canonical_json(obj)):raise ContractError('missing or changed immutable seal; seal a new experiment')
+    if obj.get('schema')==LEGACY_SCHEMA:raise ContractError(f'{LEGACY_SCHEMA} study predates versioned model cards; replay it unchanged with the source.pyz retained in its bundle (python -I source.pyz research run study.json --output DIR), or seal a new {SCHEMA} experiment')
     if obj.get('schema')!=SCHEMA or obj.get('time_unit')!='second':raise ContractError('unsupported schema or time unit')
     model=obj.get('model')
     if model not in (MODEL,'synthetic-fcfs'):raise ContractError('unsupported model; arbitrary code and coupling are prohibited')
@@ -80,8 +82,8 @@ def render(directory,result,spec):
     conclusion_label={'NUMERICAL_OUTPUT_WITH_SOURCE_WARNINGS':'Numerical result · source warnings','SYNTHETIC_SCHEDULE_ONLY':'Synthetic schedule · no physiology coupling','NO_SCIENTIFIC_RESULT':'Incomplete attempt · no scientific result'}.get(result['conclusion'],result['conclusion'])
     links=' '.join(f'<a href="{p.name}">{esc(p.name)}</a>' for p in sorted(directory.iterdir()) if p.name in ['trajectory.csv','reference.csv','algebraic.csv','schedule.csv','study.json','result.json','source.pyz','model-card.json','BENTAL_NOTICE.txt'])
     model_card=card_for(spec['model'])
-    evidence_rows=''.join(f'<tr><th scope="row">{esc(k)}</th><td>{esc(v["status"])}</td><td>{esc(v["summary"])}</td></tr>' for k,v in model_card['evidence_categories'].items())
-    evidence_table=f'<h2>Evidence categories</h2><div class="scroll" tabindex="0" role="region" aria-label="Evidence categories table"><table><caption>Separated verification and validation evidence</caption><thead><tr><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Summary</th></tr></thead><tbody>{evidence_rows}</tbody></table></div>'
+    evidence_rows=''.join(f'<tr><th scope="row">{esc(k)}</th><td>{esc(v["status"])}</td><td>{esc(v["summary"])}</td><td>{esc(v["source"])}</td></tr>' for k,v in model_card['evidence_categories'].items())
+    evidence_table=f'<h2>Evidence categories</h2><div class="scroll" tabindex="0" role="region" aria-label="Evidence categories table"><table><caption>Separated verification and validation evidence</caption><thead><tr><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Summary</th><th scope="col">Source</th></tr></thead><tbody>{evidence_rows}</tbody></table></div>'
     doc=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vital Rehearsal · research report</title><style>
     :root{{color-scheme:light}}body{{font:17px/1.6 system-ui,sans-serif;color:#172f36;background:#f3f6f3;margin:0}}main{{max-width:1040px;margin:auto;padding:32px 24px}}header{{border-bottom:2px solid #245e62}}h1{{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1}}h2{{margin-top:2rem}}.label{{font-size:13px;letter-spacing:.12em;text-transform:uppercase}}.notice{{overflow-wrap:anywhere;padding:20px;background:#fff1d2;border-left:5px solid #986400;margin:24px 0}}section{{padding:16px 0}}a{{color:#125465;margin-right:18px;display:inline-block;padding:5px 0}}a:focus-visible,summary:focus-visible,.scroll:focus-visible{{outline:3px solid #a34b00;outline-offset:3px}}table{{border-collapse:collapse;width:100%;background:white}}th,td{{text-align:left;padding:12px;border-bottom:1px solid #ccd7d4}}.scroll{{overflow:auto}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#e3ece7;padding:18px;font-size:13px}}.id{{overflow-wrap:anywhere}}.skip{{position:absolute;left:24px;top:-80px;background:white;padding:8px}}.skip:focus{{top:0}}@media print{{body{{background:white}}main{{max-width:none}}details{{display:block}}}}</style>
     <a class="skip" href="#evidence">Skip to evidence</a><main><header><p class="label">Vital Rehearsal / {esc(__version__)} / research workbench</p><h1>Inspect the evidence.</h1><p>{esc(spec['model'])} · card {esc(model_card['card_revision'])}</p></header><div class="notice"><strong>{esc(conclusion_label)}</strong><p>{esc(result.get('limitation','Incomplete attempt; no scientific conclusion.'))}</p></div>

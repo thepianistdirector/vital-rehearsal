@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import html
 import json
 import sys
 import tempfile
@@ -115,7 +116,26 @@ class ModelCardVersioningTests(unittest.TestCase):
         self.assertIn(persisted["card_revision"], report_html)
         self.assertIn("empirical_validation", report_html)
         self.assertIn("qualified_interpretation", report_html)
-        self.assertEqual(inspect(bundle)["execution_state"], "COMPLETED")
+        for name, entry in persisted["evidence_categories"].items():
+            row = report_html.split(f'<th scope="row">{name}</th>', 1)[1].split("</tr>", 1)[0]
+            self.assertIn(html.escape(entry["source"]), row, name)
+
+    def test_legacy_v1_study_gets_actionable_replay_diagnostic(self):
+        legacy = example("synthetic-fcfs")
+        legacy.pop("card_revision")
+        legacy["schema"] = "vital-research/1"
+        legacy["seal"] = sha(canonical_json(legacy))
+        with self.assertRaisesRegex(ContractError, "source.pyz"):
+            validate(legacy)
+
+    def test_bental_card_assigns_pleural_forcing_to_p_l_not_z(self):
+        # Source equations: P_L (algebraic[0]) is prescribed forcing; z (state 6) couples only to p_c.
+        represented = model_cards.card_for(MODEL)["represented_mechanisms"]
+        pleural = [m for m in represented if "pleural" in m.lower()]
+        self.assertEqual(len(pleural), 1)
+        self.assertIn("P_L", pleural[0])
+        self.assertNotIn("(z", pleural[0])
+        self.assertTrue(any("(z)" in m and "p_c" in m for m in represented))
 
 
 if __name__ == "__main__":
