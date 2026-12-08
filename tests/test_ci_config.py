@@ -39,6 +39,7 @@ class CiConfigTests(unittest.TestCase):
             "unittest discover -s tests",
             "tools/validate_plan.py",
             "tools/render_plan.py --check",
+            "tools/validate_quests.py",
             "tools/package_cli.py",
         ):
             self.assertIn(required, text, f"CI workflow missing required token: {required}")
