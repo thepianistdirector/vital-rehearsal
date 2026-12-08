@@ -2,6 +2,13 @@
 
 Current operational progress log. For the detailed historical release and scientific-gate ledger (required by `tools/validate_plan.py`), see [STATUS.md](STATUS.md). For owner-only gates, see [BLOCKERS.md](BLOCKERS.md).
 
+## 2026-12-08 — Readable roadmap, next quarter planned as quests, project images
+
+- **Owner direction** (`2026-12-08-tanduna-tanduna-oss-roadmap-depth-1ce3a8`, `2026-12-08-tanduna-tanduna-oss-publish-quarter-3dc6f5`): a description a stranger understands, a readable 3-month, 12-month, 3-year and 5-year roadmap, the next three months published as waves of quests, and Codex-made project images.
+- **Roadmap horizons** now live in [plan/tasks.json](plan/tasks.json) (`vision.horizons`), are validated by `tools/validate_plan.py` and render first in [ROADMAP.md](ROADMAP.md); the README opening and the Tanduna project story carry the same text.
+- **Next quarter (Dec 2026 – Feb 2027)**: 40 quests `VR-Q11`..`VR-Q50` (Gauntlet size S or M) in six waves of about two weeks, created on Tanduna with repository, base commit, models and Gauntlet set, and submitted for publication under proposal `prp_1e57e093342df97d7ee5e40f46fae4af`. They extend the seven wave-1 quests already published (`VR-Q03`, `VR-Q04`, `VR-Q06`..`VR-Q10`). [tanduna/quests.json](tanduna/quests.json) keeps mirroring only the quests that also have GitHub issues.
+- **Images**: four illustrative images in [docs/assets/](docs/assets/IMAGES.md), generated with the Codex CLI image tool; upload to the Tanduna page waits for the `tanduna.projects.add_image` tool.
+
 ## 2026-12-08 — Contributor readiness & v1.0 direction
 
 - **Owner direction recorded** (`owner-model`, scope `project:vital-rehearsal`):
