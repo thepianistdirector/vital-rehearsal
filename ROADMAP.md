@@ -199,9 +199,9 @@ Entry dependencies: VR-W05-09.
 
 Exit evidence: every assigned acceptance below must be supported at its specified evidence level; unfulfilled human or scientific gates remain pending.
 
-- **VR-W06-01: Version model applicability records.** Changing supported population, horizon or perturbations creates a new card revision with an explicit compatibility consequence. Status: **PLANNED**.
-- **VR-W06-02: Describe mechanism resolution.** The card distinguishes represented mechanisms from omitted organ or spatial processes; a broad engine name cannot imply unsupported resolution. Status: **PLANNED**.
-- **VR-W06-03: Separate evidence categories on cards.** Code verification, reference agreement, empirical validation and qualified interpretation appear as separate evidence with identifiable sources. Status: **PLANNED**.
+- **VR-W06-01: Version model applicability records.** Changing supported population, horizon or perturbations creates a new card revision with an explicit compatibility consequence. Status: **IMPLEMENTED**.
+- **VR-W06-02: Describe mechanism resolution.** The card distinguishes represented mechanisms from omitted organ or spatial processes; a broad engine name cannot imply unsupported resolution. Status: **IMPLEMENTED**.
+- **VR-W06-03: Separate evidence categories on cards.** Code verification, reference agreement, empirical validation and qualified interpretation appear as separate evidence with identifiable sources. Status: **IMPLEMENTED**.
 - **VR-W06-04: Express partial applicability.** A named extrapolation yields PARTIAL and blocks confirmatory promotion while retaining exploratory output and rationale. Status: **PLANNED**.
 - **VR-W06-05: Reject unsupported model transitions.** An action outside a card's supported transitions is rejected before engine state mutation with the rejected capability recorded. Status: **PLANNED**.
 - **VR-W06-06: Record contradictory model evidence.** A credible contradictory result links to the affected card and claims rather than disappearing from supported-evidence lists. Status: **PLANNED**.

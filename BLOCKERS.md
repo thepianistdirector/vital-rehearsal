@@ -2,6 +2,12 @@
 
 Owner-only decisions and external gates. Entries are listed newest first and removed once resolved.
 
+## 2026-12-08 — Vital Rehearsal is not yet a Tanduna project; Tanduna search returns Cloudflare 1102
+Task/PR: [PR #15](https://github.com/thepianistdirector/vital-rehearsal/pull/15) (sync)   Branch: `main`
+Blocked on: (1) `tanduna_projects_search` for `vital-rehearsal` returns no project, so the roadmap and quests are not on a Tanduna page; creating the project and publishing quests is an outward-facing write that needs Lucas's authorization. (2) Tanduna bug: `tanduna_projects_search` with an empty query fails with Cloudflare error 1102 ("Worker exceeded resource limits", 2026-12-08T14:17Z).
+Options: (a) Authorize creating the Tanduna project from [README.md](README.md) and [ROADMAP.md](ROADMAP.md) and loading the 7 quests in [tanduna/quests.json](tanduna/quests.json) with the `tanduna.*` MCP tools; (b) keep contributions on GitHub `quest` issues until Tanduna's own import exists.   Recommendation: (a); the catalog is validated in CI and ready to load as-is.
+Evidence: [tanduna/quests.json](tanduna/quests.json), [tools/validate_quests.py](tools/validate_quests.py)
+
 ## 2026-12-08 — Clarify Pulse scope vs "no whole-body engines" boundary
 Task/PR: [PR #3](https://github.com/thepianistdirector/vital-rehearsal/pull/3) (`AGENTS.md`, `ROADMAP.md`, `CONTRIBUTING.md`)   Branch: `task/T2-contributor-ready-docs`
 Blocked on: Owner clarification resolving a wording tension between two 2026-12-08 recorded rules: the 12-month north star (`owner: 2026-12-08-vital-rehearsal-vital-rehearsal-north-star-8c01c0`) names "CellML/Pulse physiological models" (and `VR-W01-01` compares a pinned Pulse case), whereas the out-of-scope rule (`owner: 2026-12-08-vital-rehearsal-vital-rehearsal-out-of-scope-e39527`) says "no whole-body engines" (while [ARCHITECTURE.md](ARCHITECTURE.md) only rejects a *bespoke* whole-body simulator).

@@ -14,7 +14,8 @@ def source_hash():
     return hashlib.sha256(resources.files('vital_rehearsal').joinpath('bental_source.py').read_bytes()).hexdigest()
 
 def card():
-    return {'id': MODEL, 'admission': 'BOUNDED_NUMERICAL_REPRODUCTION_ONLY', 'limitation': LIMIT,
+    from .model_cards import bental_card
+    return bental_card({'id': MODEL, 'admission': 'BOUNDED_NUMERICAL_REPRODUCTION_ONLY', 'limitation': LIMIT,
             'exposure': 'b503501533abcf0e70786789f08cb902', 'revision': '2e0e7ccc682bbf326829b3d78e3137ebdf8dbca0',
             'source_sha256': source_hash(), 'license': 'CC-BY-3.0',
             'source_url': 'https://models.physiomeproject.org/exposure/b503501533abcf0e70786789f08cb902/bental_2006.cellml/view',
@@ -22,7 +23,7 @@ def card():
             'reference': 'PMR generated-code solver: scipy.integrate.ode VODE BDF, atol=rtol=1e-6, max_step=1, 500 samples 0..10 s. Same equations; no independent empirical reference.',
             'supported_domain': '0..10 seconds; source initial state; R scale 0.9..1.1 is a numerical perturbation neighbourhood, not physiological uncertainty.',
             'coupling': 'NONE: no reviewed care event or clinical delay semantics',
-            'solver_methods': ['Radau','BDF','RK45','DOP853','source-vode']}
+            'solver_methods': ['Radau','BDF','RK45','DOP853','source-vode']})
 
 def solve(spec, directory):
     import numpy as np

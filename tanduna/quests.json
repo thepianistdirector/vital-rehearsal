@@ -5,52 +5,6 @@
   "license": "AGPL-3.0",
   "quests": [
     {
-      "id": "VR-Q01",
-      "title": "Document represented vs omitted mechanisms on model cards",
-      "quarter": "Q1",
-      "milestone": "W106",
-      "roadmap_tasks": ["VR-W06-02"],
-      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/4",
-      "difficulty": "easy",
-      "good_first_issue": true,
-      "objective": "Q1 Foundation (toward multi-model verification harness): add explicit represented_mechanisms and omitted_mechanisms lists to built-in model cards so researchers immediately see what processes are modeled and what organ or spatial dynamics are excluded.",
-      "acceptance_criteria": [
-        "Both bental-2006-combination and synthetic-fcfs model cards expose non-empty represented_mechanisms and omitted_mechanisms string lists.",
-        "vital-rehearsal research models outputs both fields in JSON and bundle model-card.json persists them.",
-        "Unit tests verify the fields exist, are non-empty, and explicitly state excluded mechanisms (no whole-body or clinical claims)."
-      ],
-      "scope_paths": [
-        "src/vital_rehearsal/research_model.py",
-        "src/vital_rehearsal/research.py",
-        "tests/test_research.py"
-      ],
-      "test_command": ".venv/bin/python -m unittest discover -s tests -v",
-      "expected_deliverable": "Pull request updating model card metadata and unit tests, passing CI on Linux Python 3.12."
-    },
-    {
-      "id": "VR-Q02",
-      "title": "Separate evidence categories on model cards and offline HTML reports",
-      "quarter": "Q1",
-      "milestone": "W106",
-      "roadmap_tasks": ["VR-W06-03"],
-      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/5",
-      "difficulty": "easy",
-      "good_first_issue": true,
-      "objective": "Q1 Foundation (toward executable open peer review): represent code_verification, reference_agreement, empirical_validation, and qualified_interpretation as distinct evidence fields on model cards and surface them in offline report.html so numerical agreement is never conflated with empirical or clinical validation.",
-      "acceptance_criteria": [
-        "Model cards include an evidence_categories object with four separate keys: code_verification, reference_agreement, empirical_validation, and qualified_interpretation.",
-        "Offline report.html renders the four categories clearly with explicit PENDING or NOT_ESTABLISHED states where applicable.",
-        "Unit tests fail if any category is omitted or collapsed into a single score."
-      ],
-      "scope_paths": [
-        "src/vital_rehearsal/research_model.py",
-        "src/vital_rehearsal/research.py",
-        "tests/test_research.py"
-      ],
-      "test_command": ".venv/bin/python -m unittest discover -s tests -v",
-      "expected_deliverable": "Pull request separating evidence categories in model cards, HTML reports, and regression tests."
-    },
-    {
       "id": "VR-Q03",
       "title": "Add hand-checkable turnaround and utilization metrics to synthetic-fcfs",
       "quarter": "Q2",
@@ -94,30 +48,6 @@
       ],
       "test_command": ".venv/bin/python -m unittest discover -s tests -v",
       "expected_deliverable": "Pull request adding offline HTML accessibility and zero-network regression tests."
-    },
-    {
-      "id": "VR-Q05",
-      "title": "Version model applicability cards and bind card_revision into study seals",
-      "quarter": "Q1",
-      "milestone": "W106",
-      "roadmap_tasks": ["VR-W06-01"],
-      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/8",
-      "difficulty": "medium",
-      "good_first_issue": false,
-      "objective": "Q1 Foundation (stopping silent model drift): introduce immutable versioned model applicability cards with card_revision and compatibility_consequence metadata, and bind card_revision into immutable study validation and sealing so changes to supported domains cannot silently reinterpret prior studies.",
-      "acceptance_criteria": [
-        "A dedicated model_cards module defines immutable versioned cards with card_revision and compatibility_consequence.",
-        "Sealing and validating a study binds card_revision and rejects mismatched revisions with a named ContractError.",
-        "Existing unedited v1 example flows remain documented and tested without weakening validation."
-      ],
-      "scope_paths": [
-        "src/vital_rehearsal/model_cards.py",
-        "src/vital_rehearsal/research_model.py",
-        "src/vital_rehearsal/research.py",
-        "tests/test_model_cards.py"
-      ],
-      "test_command": ".venv/bin/python -m unittest discover -s tests -v",
-      "expected_deliverable": "Pull request implementing versioned model cards, seal binding, and failing-first tests."
     },
     {
       "id": "VR-Q06",

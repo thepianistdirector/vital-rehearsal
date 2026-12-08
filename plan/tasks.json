@@ -2061,8 +2061,12 @@
         "Exact outcome evidence; failed and inconclusive checks retained.",
         "Qualified human review is required where acceptance calls for it; agent checks cannot substitute."
       ],
-      "status": "PLANNED",
-      "evidence": [],
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "src/vital_rehearsal/model_cards.py (card_revision, compatibility_consequence, REVISION_DIGESTS)",
+        "src/vital_rehearsal/research.py (vital-research/2 seals bind card_revision)",
+        "tests/test_model_cards.py; PR #15"
+      ],
       "platformId": null
     },
     {
@@ -2091,8 +2095,12 @@
         "Exact outcome evidence; failed and inconclusive checks retained.",
         "Qualified human review is required where acceptance calls for it; agent checks cannot substitute."
       ],
-      "status": "PLANNED",
-      "evidence": [],
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "src/vital_rehearsal/model_cards.py (represented_mechanisms, omitted_mechanisms)",
+        "tests/test_model_cards.py; PR #15",
+        "Mechanism wording awaits qualified review."
+      ],
       "platformId": null
     },
     {
@@ -2121,8 +2129,12 @@
         "Exact outcome evidence; failed and inconclusive checks retained.",
         "Qualified human review is required where acceptance calls for it; agent checks cannot substitute."
       ],
-      "status": "PLANNED",
-      "evidence": [],
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "src/vital_rehearsal/model_cards.py (evidence_categories with sources)",
+        "src/vital_rehearsal/research.py (report evidence table with Source column)",
+        "tests/test_model_cards.py; PR #15"
+      ],
       "platformId": null
     },
     {

@@ -960,7 +960,7 @@ Current delivery: tanduna-v1-research-20260908-vital-rehearsal. See [v1.0 contra
 
 ## VR-W06-01 — Version model applicability records
 
-- Wave: 106; status: **PLANNED**; owner: assign in a bounded execution packet.
+- Wave: 106; status: **IMPLEMENTED**; owner: assign in a bounded execution packet.
 - Dependencies: VR-W05-09.
 - Textual-only prerequisites: none recorded.
 - Owned scope: `adapters/physiology/`, `docs/benchmarks/`.
@@ -970,11 +970,11 @@ Current delivery: tanduna-v1-research-20260908-vital-rehearsal. See [v1.0 contra
 - Acceptance: Changing supported population, horizon or perturbations creates a new card revision with an explicit compatibility consequence.
 - Sources/decisions: owner-launch-2026-09-07, VR-001, VR-004.
 - Risk/evidence needs: Exact outcome evidence; failed and inconclusive checks retained. Qualified human review is required where acceptance calls for it; agent checks cannot substitute.
-- Evidence: not yet recorded.
+- Evidence: src/vital_rehearsal/model_cards.py (card_revision, compatibility_consequence, REVISION_DIGESTS); src/vital_rehearsal/research.py (vital-research/2 seals bind card_revision); tests/test_model_cards.py; PR #15.
 
 ## VR-W06-02 — Describe mechanism resolution
 
-- Wave: 106; status: **PLANNED**; owner: assign in a bounded execution packet.
+- Wave: 106; status: **IMPLEMENTED**; owner: assign in a bounded execution packet.
 - Dependencies: VR-W05-09.
 - Textual-only prerequisites: none recorded.
 - Owned scope: `adapters/physiology/`, `docs/benchmarks/`.
@@ -984,11 +984,11 @@ Current delivery: tanduna-v1-research-20260908-vital-rehearsal. See [v1.0 contra
 - Acceptance: The card distinguishes represented mechanisms from omitted organ or spatial processes; a broad engine name cannot imply unsupported resolution.
 - Sources/decisions: owner-launch-2026-09-07, VR-001, VR-004.
 - Risk/evidence needs: Exact outcome evidence; failed and inconclusive checks retained. Qualified human review is required where acceptance calls for it; agent checks cannot substitute.
-- Evidence: not yet recorded.
+- Evidence: src/vital_rehearsal/model_cards.py (represented_mechanisms, omitted_mechanisms); tests/test_model_cards.py; PR #15; Mechanism wording awaits qualified review..
 
 ## VR-W06-03 — Separate evidence categories on cards
 
-- Wave: 106; status: **PLANNED**; owner: assign in a bounded execution packet.
+- Wave: 106; status: **IMPLEMENTED**; owner: assign in a bounded execution packet.
 - Dependencies: VR-W05-09.
 - Textual-only prerequisites: none recorded.
 - Owned scope: `adapters/physiology/`, `docs/benchmarks/`.
@@ -998,7 +998,7 @@ Current delivery: tanduna-v1-research-20260908-vital-rehearsal. See [v1.0 contra
 - Acceptance: Code verification, reference agreement, empirical validation and qualified interpretation appear as separate evidence with identifiable sources.
 - Sources/decisions: owner-launch-2026-09-07, VR-001, VR-004.
 - Risk/evidence needs: Exact outcome evidence; failed and inconclusive checks retained. Qualified human review is required where acceptance calls for it; agent checks cannot substitute.
-- Evidence: not yet recorded.
+- Evidence: src/vital_rehearsal/model_cards.py (evidence_categories with sources); src/vital_rehearsal/research.py (report evidence table with Source column); tests/test_model_cards.py; PR #15.
 
 ## VR-W06-04 — Express partial applicability
 

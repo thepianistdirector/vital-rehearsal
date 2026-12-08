@@ -13,13 +13,15 @@ Current operational progress log. For the detailed historical release and scient
   - **Public-repo CI policy**: Confirmed GitHub Actions runs on free GitHub-hosted `ubuntu-latest` runners, not InstaBox (`2026-12-08-vital-rehearsal-vital-rehearsal-ci-github-host-47a437`).
 - **License verification**: Verified `gh api repos/thepianistdirector/vital-rehearsal/license --jq .license.spdx_id` returns `AGPL-3.0` on `main`. Verbatim FSF [LICENSE](LICENSE) text preserved without modification.
 - **Baseline verification (InstaBox `t3-lab`, Linux x86_64 CPython 3.12.15, NumPy 2.2.6, SciPy 1.15.3)**: 65 baseline unit tests PASS; `tools/validate_plan.py` PASS (244 canonical records, 28 waves).
-- **Contributor-readiness PRs** (tracked in [Issue #1](https://github.com/thepianistdirector/vital-rehearsal/issues/1)):
+- **Contributor-readiness & Q1 v1.0 PRs** (tracked in [Issue #1](https://github.com/thepianistdirector/vital-rehearsal/issues/1)):
   - T1 (`PR #2`, merged `1399cbb`): GitHub Actions Linux Python 3.12 CI workflow + `.github/review-models.json` + `tests/test_ci_config.py`.
-  - T2 (`PR #3`): Updated [ROADMAP.md](ROADMAP.md) (regenerated from [plan/tasks.json](plan/tasks.json)), [AGENTS.md](AGENTS.md), [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PROGRESS.md](PROGRESS.md), and [BLOCKERS.md](BLOCKERS.md).
-  - T3 (next): Scoped Tanduna contributor quests (`tanduna/quests.json`), validator/tests in CI, and matching GitHub `quest` / `good first issue` issues.
+  - T2 (`PR #3`, merged `0739707`): Ambitious 12-month vision & Q1–Q4 roadmap arc in [ROADMAP.md](ROADMAP.md) (regenerated from [plan/tasks.json](plan/tasks.json)), [AGENTS.md](AGENTS.md), [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PROGRESS.md](PROGRESS.md), and [BLOCKERS.md](BLOCKERS.md).
+  - T3 (`PR #14`, merged `5030d5f`): Scoped Tanduna contributor quests (`tanduna/quests.json`), validator/tests in CI, and matching GitHub `quest` / `good first issue` issues (`#4`–`#13`).
+  - T4 (`PR #15`, Wave 106 `VR-W06-01`..`VR-W06-03`, the one initial cross-cutting task): Versioned model applicability cards (`src/vital_rehearsal/model_cards.py`) with each `card_revision` pinned to its content digest, explicit represented/omitted mechanisms, separated evidence categories (with sources) in cards and offline HTML reports, and `card_revision` bound into study seals under the new study schema `vital-research/2` (`vital-research/1` studies get a diagnostic pointing to their retained `source.pyz`). Quests `VR-Q01`, `VR-Q02` and `VR-Q05` (issues #4, #5, #8) are completed by this PR and leave the catalog.
+- **Scope stop (owner, 2026-12-08 ~14:30Z)**: after the roadmap and this one task, work stops. Semantic units (`VR-W08-01`..`03`) and intake quarantine (`VR-W07-04`..`05`) remain open quests `VR-Q07` and `VR-Q08` for contributors.
 
 ## Next Roadmap Milestones (toward stable v1.0)
 
-1. **Wave 106 (Model cards delimit scientific use)**: Implement versioned model applicability cards (`VR-W06-01`..`VR-W06-05`) with explicit represented/omitted mechanisms, separated evidence categories, `PARTIAL` applicability gating, and unsupported transition rejection.
+1. **Wave 106 (Model cards delimit scientific use)**: `PARTIAL` applicability gating and unsupported transition rejection (`VR-W06-04`..`VR-W06-05`, quest `VR-Q06`), on top of the versioned cards from PR #15.
 2. **Wave 108 (Units and semantic quantities survive interfaces)**: Implement dependency-free reviewed unit conversion, reference-frame separation, and quantity-kind enforcement (`VR-W08-01`..`VR-W08-03`).
 3. **Wave 109 & Wave 107**: Standalone scheduler STRESS-DES metrics and safe intake quarantine checks.
