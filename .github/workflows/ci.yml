@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Linux x86_64 CPython 3.12 verification
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install pinned numerical dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Validate canonical plan and generated views
+        run: |
+          python tools/validate_plan.py
+          python tools/render_plan.py --check
+
+      - name: Run unit test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify packaged CLI end-to-end reproduction
+        run: |
+          WORK_DIR="$(mktemp -d)"
+          PYZ="${WORK_DIR}/vital-rehearsal-ci.pyz"
+          python tools/package_cli.py "${PYZ}"
+          python -I "${PYZ}" research models > "${WORK_DIR}/models.json"
+          python -I "${PYZ}" research example --model synthetic-fcfs --output "${WORK_DIR}/sched-draft.json"
+          python -I "${PYZ}" research seal "${WORK_DIR}/sched-draft.json" --output "${WORK_DIR}/sched-study.json"
+          python -I "${PYZ}" research validate "${WORK_DIR}/sched-study.json"
+          SCHED_OUT="$(python -I "${PYZ}" research run "${WORK_DIR}/sched-study.json" --output "${WORK_DIR}/runs")"
+          SCHED_BUNDLE="$(python -c 'import json,sys; print(json.loads(sys.argv[1])["bundle"])' "${SCHED_OUT}")"
+          python -I "${PYZ}" research inspect "${SCHED_BUNDLE}"
+          python -I "${PYZ}" research export "${SCHED_BUNDLE}" --output "${WORK_DIR}/sched-evidence.zip"
+          python -I "${PYZ}" research example --output "${WORK_DIR}/bental-draft.json"
+          python -c 'import json, pathlib, sys; p = pathlib.Path(sys.argv[1]); d = json.loads(p.read_text()); d["duration_s"] = 0.1; d["samples"] = 6; p.write_text(json.dumps(d, indent=2))' "${WORK_DIR}/bental-draft.json"
+          python -I "${PYZ}" research seal "${WORK_DIR}/bental-draft.json" --output "${WORK_DIR}/bental-study.json"
+          python -I "${PYZ}" research validate "${WORK_DIR}/bental-study.json"
+          BENTAL_OUT="$(python -I "${PYZ}" research run "${WORK_DIR}/bental-study.json" --output "${WORK_DIR}/runs")"
+          BENTAL_BUNDLE="$(python -c 'import json,sys; print(json.loads(sys.argv[1])["bundle"])' "${BENTAL_OUT}")"
+          python -I "${PYZ}" research inspect "${BENTAL_BUNDLE}"
+          test -s "${BENTAL_BUNDLE}/report.html"
