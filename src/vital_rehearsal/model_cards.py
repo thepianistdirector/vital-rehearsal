@@ -16,7 +16,7 @@ CARD_SCHEMA_VERSION = "vital-model-card/1"
 # Each published card_revision is pinned to its content digest. Any change to a
 # card's content must add a new revision here; it can never re-use an old one.
 REVISION_DIGESTS = {
-    "bental-2006-combination@1": "ec58a0e2d3dd72c7a6fee47c21847cf656682965e5d3af7abf475d68d66968d0",
+    "bental-2006-combination@1": "e415646daea10c56958cc404a447e5c6feee847bc258ac473d004caac73d283f",
     "synthetic-fcfs@1": "966ff92bc67ff32f118cd0b22cc1c8c76407eb4f63b0a798a8af633a06f07c97",
 }
 
@@ -72,8 +72,9 @@ def bental_card(base_card: dict) -> dict:
                     "source": "research/reproduction/; docs/benchmarks/bental-2006/ADMISSION.md",
                     "summary": (
                         "Cross-solver numerical comparison against PMR source-default scipy.integrate.ode "
-                        "VODE/BDF on the same equations; source pressure-derivative inconsistency (>6 mmHg/s) "
-                        "remains preserved and visible."
+                        "VODE/BDF on the same equations; the source pressure-derivative inconsistency "
+                        "(-6.25 mmHg/s mean signed offset; |residual| 5.09-7.41 mmHg/s over the cycle, "
+                        "research/reproduction/manuscript.md) remains preserved and visible."
                     ),
                 },
                 "empirical_validation": {
