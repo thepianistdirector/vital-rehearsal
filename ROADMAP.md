@@ -16,7 +16,7 @@ Vital Rehearsal lets researchers rerun a published computer model of the heart a
 
 First, make the tool easy to pick up and make each model's limits impossible to miss. A newcomer gets a setup check, a quickstart that CI runs on every change, stable error codes and a glossary. Then every report shows what its model covers and leaves out, retired model card versions point old studies to a replay route, and contradicting evidence stays visible.
 
-- **Dec 8-21: Anyone can install and check it** — A newcomer installs Vital Rehearsal from a clean checkout, checks their setup with one command, follows a quickstart that CI keeps honest, and gets a clear, named reason for every rejected input.
+- **Dec 8-21: Anyone can install and check it** — A newcomer installs Vital Rehearsal from a clean checkout, checks their setup with one command, follows a quickstart that CI keeps honest, and gets a stable, documented code for each way a study or bundle can be rejected today.
 - **Dec 22-Jan 4: Model cards guard every run** — Every study is checked against its model's card before it runs, and each report shows what the model covers, what it leaves out, which card revisions are retired and any evidence against it.
 
 #### January 2027

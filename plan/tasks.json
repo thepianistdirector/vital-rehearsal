@@ -75,7 +75,7 @@
           "waves": [
             {
               "name": "Dec 8-21: Anyone can install and check it",
-              "outcome": "A newcomer installs Vital Rehearsal from a clean checkout, checks their setup with one command, follows a quickstart that CI keeps honest, and gets a clear, named reason for every rejected input."
+              "outcome": "A newcomer installs Vital Rehearsal from a clean checkout, checks their setup with one command, follows a quickstart that CI keeps honest, and gets a stable, documented code for each way a study or bundle can be rejected today."
             },
             {
               "name": "Dec 22-Jan 4: Model cards guard every run",
