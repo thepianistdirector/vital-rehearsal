@@ -7,11 +7,13 @@
     {
       "id": "VR-Q01",
       "title": "Document represented vs omitted mechanisms on model cards",
+      "quarter": "Q1",
       "milestone": "W106",
       "roadmap_tasks": ["VR-W06-02"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/4",
       "difficulty": "easy",
       "good_first_issue": true,
-      "objective": "Add explicit represented_mechanisms and omitted_mechanisms lists to built-in model cards so researchers immediately see what processes are modeled and what organ or spatial dynamics are excluded.",
+      "objective": "Q1 Foundation (toward multi-model verification harness): add explicit represented_mechanisms and omitted_mechanisms lists to built-in model cards so researchers immediately see what processes are modeled and what organ or spatial dynamics are excluded.",
       "acceptance_criteria": [
         "Both bental-2006-combination and synthetic-fcfs model cards expose non-empty represented_mechanisms and omitted_mechanisms string lists.",
         "vital-rehearsal research models outputs both fields in JSON and bundle model-card.json persists them.",
@@ -28,11 +30,13 @@
     {
       "id": "VR-Q02",
       "title": "Separate evidence categories on model cards and offline HTML reports",
+      "quarter": "Q1",
       "milestone": "W106",
       "roadmap_tasks": ["VR-W06-03"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/5",
       "difficulty": "easy",
       "good_first_issue": true,
-      "objective": "Represent code_verification, reference_agreement, empirical_validation, and qualified_interpretation as distinct evidence fields on model cards and surface them in offline report.html so numerical agreement is never conflated with empirical or clinical validation.",
+      "objective": "Q1 Foundation (toward executable open peer review): represent code_verification, reference_agreement, empirical_validation, and qualified_interpretation as distinct evidence fields on model cards and surface them in offline report.html so numerical agreement is never conflated with empirical or clinical validation.",
       "acceptance_criteria": [
         "Model cards include an evidence_categories object with four separate keys: code_verification, reference_agreement, empirical_validation, and qualified_interpretation.",
         "Offline report.html renders the four categories clearly with explicit PENDING or NOT_ESTABLISHED states where applicable.",
@@ -49,11 +53,13 @@
     {
       "id": "VR-Q03",
       "title": "Add hand-checkable turnaround and utilization metrics to synthetic-fcfs",
+      "quarter": "Q2",
       "milestone": "W109",
       "roadmap_tasks": ["VR-W09-02"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/6",
       "difficulty": "easy",
       "good_first_issue": true,
-      "objective": "Extend the standalone synthetic FCFS scheduler metrics with mean turnaround time, total wait time, and per-server utilization verified against analytical known-answer schedules (keeping zero physiology coupling).",
+      "objective": "Q2 STRESS-DES Queueing (prerequisite for Q3 audited one-way coupling): extend the standalone synthetic FCFS scheduler metrics with mean turnaround time, total wait time, and per-server utilization verified against analytical known-answer schedules (keeping zero physiology coupling).",
       "acceptance_criteria": [
         "scheduler.solve reports mean_turnaround_s, total_wait_s, and per_server_utilization in result['metrics'].",
         "Known-answer unit tests verify exact values for single-server and multi-server schedules with zero and nonzero service_delay_s.",
@@ -69,11 +75,13 @@
     {
       "id": "VR-Q04",
       "title": "Add offline-integrity and semantic HTML regression checks for research reports",
+      "quarter": "Q1",
       "milestone": "W105",
       "roadmap_tasks": ["VR-W05-03"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/7",
       "difficulty": "easy",
       "good_first_issue": true,
-      "objective": "Add unit-level regression checks confirming that generated research report.html files contain zero external network URLs, preserve required ARIA/skip-link landmarks, and render escaped limitation notices for both completed and failed runs.",
+      "objective": "Q1 Foundation (toward 5-minute offline reproduction): add unit-level regression checks confirming that generated research report.html files contain zero external network URLs, preserve required ARIA/skip-link landmarks, and render escaped limitation notices for both completed and failed runs.",
       "acceptance_criteria": [
         "Tests verify report.html contains no http:// or https:// external asset/script/font references.",
         "Tests verify skip link, main landmark, table scope headers, and escaped limitation notice on both Ben-Tal and synthetic-fcfs bundles.",
@@ -90,11 +98,13 @@
     {
       "id": "VR-Q05",
       "title": "Version model applicability cards and bind card_revision into study seals",
+      "quarter": "Q1",
       "milestone": "W106",
       "roadmap_tasks": ["VR-W06-01"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/8",
       "difficulty": "medium",
       "good_first_issue": false,
-      "objective": "Introduce immutable versioned model applicability cards with card_revision and compatibility_consequence metadata, and bind card_revision into immutable study validation and sealing so changes to supported domains cannot silently reinterpret prior studies.",
+      "objective": "Q1 Foundation (stopping silent model drift): introduce immutable versioned model applicability cards with card_revision and compatibility_consequence metadata, and bind card_revision into immutable study validation and sealing so changes to supported domains cannot silently reinterpret prior studies.",
       "acceptance_criteria": [
         "A dedicated model_cards module defines immutable versioned cards with card_revision and compatibility_consequence.",
         "Sealing and validating a study binds card_revision and rejects mismatched revisions with a named ContractError.",
@@ -112,11 +122,13 @@
     {
       "id": "VR-Q06",
       "title": "Enforce PARTIAL applicability classification and reject unsupported transitions",
+      "quarter": "Q1",
       "milestone": "W106",
       "roadmap_tasks": ["VR-W06-04", "VR-W06-05"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/9",
       "difficulty": "medium",
       "good_first_issue": false,
-      "objective": "Evaluate requested study capabilities against the model card before solver startup: reject unsupported transitions/actions with structured diagnostics before state mutation, and classify declared boundary extrapolations as PARTIAL so confirmatory promotion is blocked while exploratory evidence is retained.",
+      "objective": "Q1 Foundation (stopping silent extrapolation): evaluate requested study capabilities against the model card before solver startup, rejecting unsupported transitions/actions with structured diagnostics before state mutation and classifying declared boundary extrapolations as PARTIAL so confirmatory promotion is blocked while exploratory evidence is retained.",
       "acceptance_criteria": [
         "Unsupported capability or transition requests fail before worker startup and record the rejected capability.",
         "Declared boundary extrapolations produce an explicit PARTIAL applicability status with rationale and confirmatory_eligible=false.",
@@ -133,11 +145,13 @@
     {
       "id": "VR-Q07",
       "title": "Implement dependency-free semantic unit, reference-frame, and quantity-kind contract",
+      "quarter": "Q1",
       "milestone": "W108",
       "roadmap_tasks": ["VR-W08-01", "VR-W08-02", "VR-W08-03"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/10",
       "difficulty": "medium",
       "good_first_issue": false,
-      "objective": "Create a reviewed, stdlib-only semantic units module enforcing dimensional conversions with round-trip bounds, distinguishing reference frames (e.g., absolute vs gauge pressure), and rejecting same-unit wrong-kind exchanges (amount vs concentration vs flow vs volume).",
+      "objective": "Q1 Foundation (prerequisite for multi-model exchange & Q3 coupling): create a reviewed, stdlib-only semantic units module enforcing dimensional conversions with round-trip bounds, distinguishing reference frames (e.g., absolute vs gauge pressure), and rejecting same-unit wrong-kind exchanges (amount vs concentration vs flow vs volume).",
       "acceptance_criteria": [
         "Reviewed conversions (pressure, volume, time, flow) pass dimensional and round-trip accuracy tests.",
         "Absolute vs gauge pressure and incompatible concentration bases fail interchange checks despite identical dimensions.",
@@ -153,11 +167,13 @@
     {
       "id": "VR-Q08",
       "title": "Add intake archive quarantine and patient-derived metadata rejection checks",
+      "quarter": "Q1",
       "milestone": "W107",
       "roadmap_tasks": ["VR-W07-04", "VR-W07-05"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/11",
       "difficulty": "medium",
       "good_first_issue": false,
-      "objective": "Build a bounded source-intake checker that quarantines unsafe archives (path traversal, symlinks, nested zip bombs, excess size or file count) and rejects metadata declaring patient-level, controlled-access, or patient-derived synthetic datasets.",
+      "objective": "Q1 Foundation (enabling Q2 multi-model CellML/Pulse intake safely): build a bounded source-intake checker that quarantines unsafe archives (path traversal, symlinks, nested zip bombs, excess size or file count) and rejects metadata declaring patient-level, controlled-access, or patient-derived synthetic datasets.",
       "acceptance_criteria": [
         "Path traversal, symlinks, excessive uncompressed size, and excessive file counts are rejected before extraction.",
         "Sources labeled patient-derived, clinical-record, or de-identified patient data are rejected explicitly.",
@@ -173,11 +189,13 @@
     {
       "id": "VR-Q09",
       "title": "Separate transport delays and warm-up/observation windows in synthetic-fcfs",
+      "quarter": "Q2",
       "milestone": "W109",
       "roadmap_tasks": ["VR-W09-04", "VR-W09-05"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/12",
       "difficulty": "medium",
       "good_first_issue": false,
-      "objective": "Extend the standalone synthetic scheduler to track transport delay separately from queue/service time and support explicit warm-up and observation windows with STRESS-DES reporting fields, rejecting mismatched scenario denominators.",
+      "objective": "Q2 STRESS-DES Queueing (building toward Q3 care-timing-to-physiology rehearsals): extend the standalone synthetic scheduler to track transport delay separately from queue/service time and support explicit warm-up and observation windows with STRESS-DES reporting fields, rejecting mismatched scenario denominators.",
       "acceptance_criteria": [
         "Transport delay, wait time, and service time are reported separately and sum exactly to total job latency.",
         "Warm-up and observation windows exclude transient arrivals from steady-state metrics while retaining total counts.",
@@ -194,11 +212,13 @@
     {
       "id": "VR-Q10",
       "title": "Add reproducible local sensitivity sweep runner over bounded R perturbation grid",
+      "quarter": "Q2",
       "milestone": "W113",
       "roadmap_tasks": ["VR-W13-01"],
+      "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/13",
       "difficulty": "hard",
       "good_first_issue": false,
-      "objective": "Add a reproducible CLI subcommand or helper that seals and executes a bounded multi-point sensitivity sweep across admitted resistance_scale values (0.9..1.1), preserving every individual bundle and reporting parameter sensitivity vs cross-solver width without population claims.",
+      "objective": "Q2 Sensitivity & Calibration Rigor (toward Q3 correlated cohorts): add a reproducible CLI subcommand or helper that seals and executes a bounded multi-point sensitivity sweep across admitted resistance_scale values (0.9..1.1), preserving every individual bundle and reporting parameter sensitivity vs cross-solver width without population claims.",
       "acceptance_criteria": [
         "Sweep rejects any grid point outside the admitted 0.9..1.1 resistance_scale domain before execution.",
         "Every grid point retains its own immutable sealed study and complete attempt bundle.",

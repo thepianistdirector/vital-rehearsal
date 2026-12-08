@@ -11,9 +11,11 @@ from pathlib import Path
 
 QUEST_ID = re.compile(r"^VR-Q[0-9]{2,}$")
 ALLOWED_DIFFICULTIES = {"easy", "medium", "hard"}
+ALLOWED_QUARTERS = {"Q1", "Q2", "Q3", "Q4"}
 REQUIRED_FIELDS = (
     "id",
     "title",
+    "quarter",
     "objective",
     "acceptance_criteria",
     "scope_paths",
@@ -88,6 +90,9 @@ def validate_data(data: object, root: Path) -> list[str]:
         diff = quest.get("difficulty")
         if diff not in ALLOWED_DIFFICULTIES:
             errors.append(f"{qid or idx}: difficulty must be one of {sorted(ALLOWED_DIFFICULTIES)}")
+        quarter = quest.get("quarter")
+        if quarter not in ALLOWED_QUARTERS:
+            errors.append(f"{qid or idx}: quarter must be one of {sorted(ALLOWED_QUARTERS)}")
         gfi = quest.get("good_first_issue")
         if not isinstance(gfi, bool):
             errors.append(f"{qid or idx}: good_first_issue must be a boolean")
