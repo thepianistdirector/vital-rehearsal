@@ -2,6 +2,12 @@
 
 Owner-only decisions and external gates. Entries are listed newest first and removed once resolved.
 
+## 2026-12-08 — Quarter plan review came back CHANGES_REQUESTED; a third review needs approval
+Task/PR: Tanduna publication `tpub_3047f1e2f665f4ce9e93f30cb8e48bf8` (proposal `prp_005bb76577bd538a01881c143c8440be`, 54 quests `VR-Q11`..`VR-Q64`)   Branch: n/a
+Blocked on: The paid plan review found one blocking conflict: `VR-Q59` adds a `NOTICE.txt` to exported zips without saying where, while `VR-Q15`/`VR-Q32` fail inspection on extra files and `VR-Q61` needs an unpacked export to inspect as VERIFIED. Submitted tasks are immutable, so the fix needs new task versions, a new proposal and a third review, beyond the two reviews the brief allowed.
+Options: (a) Approve one more review: recreate the 54 quests with the fix (bundle under `bundle/` and `NOTICE.txt` at the archive root, plus an unpack-and-inspect acceptance check) and the ten advisory clarifications, then resubmit; (b) Publish a smaller plan without `VR-Q59`/`VR-Q61` first.   Recommendation: (a), so the whole quarter appears on the roadmap at once.
+Evidence: Tanduna review `tpr_e17cd9fa8c98cd1144e939972349288a`; [PROGRESS.md](PROGRESS.md)
+
 ## 2026-12-08 — Clarify Pulse scope vs "no whole-body engines" boundary
 Task/PR: [PR #3](https://github.com/thepianistdirector/vital-rehearsal/pull/3) (`AGENTS.md`, `ROADMAP.md`, `CONTRIBUTING.md`)   Branch: `task/T2-contributor-ready-docs`
 Blocked on: Owner clarification resolving a wording tension between two 2026-12-08 recorded rules: the 12-month north star (`owner: 2026-12-08-vital-rehearsal-vital-rehearsal-north-star-8c01c0`) names "CellML/Pulse physiological models" (and `VR-W01-01` compares a pinned Pulse case), whereas the out-of-scope rule (`owner: 2026-12-08-vital-rehearsal-vital-rehearsal-out-of-scope-e39527`) says "no whole-body engines" (while [ARCHITECTURE.md](ARCHITECTURE.md) only rejects a *bespoke* whole-body simulator).

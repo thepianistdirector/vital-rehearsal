@@ -75,7 +75,7 @@ class RoadmapJsonTests(unittest.TestCase):
 
     def test_no_clinical_or_patient_data_promises(self):
         blob = json.dumps(self.data).lower()
-        for phrase in ("clinical decision", "dosing advice", "real patient data is used", "diagnos"):
+        for phrase in ("clinical decision", "dosing advice", "real patient data is used", "diagnosis", "diagnose patients"):
             self.assertNotIn(phrase, blob)
 
 

@@ -32,7 +32,7 @@ Pick a quest on the [Tanduna project page](https://tanduna.com/projects/vital-re
 
 The full plan, generated from [plan/tasks.json](plan/tasks.json), is in [ROADMAP.md](ROADMAP.md).
 
-**Next 3 months (fully planned as quests on Tanduna).**
+**Next 3 months (planned as 54 quests in six two-week waves; the same roadmap is in [tanduna/roadmap.json](tanduna/roadmap.json)).**
 - *December 2026* — **Anyone can install and check it** (Dec 8–21) and **Model cards guard every run** (Dec 22–Jan 4): a setup check, a quickstart CI keeps honest, stable error codes, and each report shows what its model covers and leaves out.
 - *January 2027* — **Units are checked at every boundary** (Jan 5–18) and **Every model file has a paper trail** (Jan 19–Feb 1): wrong units, reference points or quantity kinds are refused before a run; every model file shows its origin, licence and transformations.
 - *February 2027* — **Failures and drift cannot hide** (Feb 2–15) and **Care queues match hand-worked answers** (Feb 16–Mar 1): failures end with named reasons and raw diagnostics, bundles can be compared number by number, and the care queue is checked against hand-worked answers.
@@ -99,7 +99,7 @@ python3 tools/render_plan.py --check
 
 ## How to contribute
 
-Quests are published on the [Tanduna project page](https://tanduna.com/projects/vital-rehearsal): the next three months are planned there as six waves of small, test-first quests, each with acceptance criteria, allowed paths and the exact check to run. The earlier quests are also open as [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) and [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issues on GitHub ([`tanduna/quests.json`](tanduna/quests.json) mirrors them).
+Quests live on the [Tanduna project page](https://tanduna.com/projects/vital-rehearsal). The next three months are planned as 54 small, test-first quests in six two-week waves, each with acceptance criteria, allowed paths and the exact check to run; that quarter plan is submitted and becomes visible there once its plan review passes, while the first wave-1 quests (`VR-Q03`, `VR-Q04`, `VR-Q06`..`VR-Q10`) are already published. The earlier quests are also open as [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) and [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issues on GitHub ([`tanduna/quests.json`](tanduna/quests.json) mirrors them).
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and [ROADMAP.md](ROADMAP.md).
 2. Pick one quest, branch from `main`, and write a failing test first.
