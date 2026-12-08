@@ -151,11 +151,11 @@
       "github_issue": "https://github.com/thepianistdirector/vital-rehearsal/issues/10",
       "difficulty": "medium",
       "good_first_issue": false,
-      "objective": "Q1 Foundation (prerequisite for multi-model exchange & Q3 coupling): create a reviewed, stdlib-only semantic units module enforcing dimensional conversions with round-trip bounds, distinguishing reference frames (e.g., absolute vs gauge pressure), and rejecting same-unit wrong-kind exchanges (amount vs concentration vs flow vs volume).",
+      "objective": "Q1 Foundation (prerequisite for multi-model exchange & Q3 coupling): create a reviewed, stdlib-only semantic units module enforcing dimensional conversions with round-trip bounds, distinguishing reference frames (e.g., absolute vs gauge pressure), and rejecting same-unit wrong-kind exchanges (e.g., oxygen partial pressure vs total pressure in mmHg, or mole fraction vs count in dimensionless units).",
       "acceptance_criteria": [
         "Reviewed conversions (pressure, volume, time, flow) pass dimensional and round-trip accuracy tests.",
         "Absolute vs gauge pressure and incompatible concentration bases fail interchange checks despite identical dimensions.",
-        "Same-unit wrong-kind pairs (e.g., flow vs volume or amount vs concentration) fail interface negotiation before execution."
+        "Same-unit wrong-kind pairs (oxygen partial pressure vs total alveolar/systemic pressure both in mmHg; mole fraction vs dimensionless count) fail interface negotiation before execution."
       ],
       "scope_paths": [
         "src/vital_rehearsal/units.py",

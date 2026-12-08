@@ -10,19 +10,22 @@ import sys
 from pathlib import Path
 
 QUEST_ID = re.compile(r"^VR-Q[0-9]{2,}$")
+ISSUE_URL = re.compile(r"^https://github\.com/thepianistdirector/vital-rehearsal/issues/[1-9][0-9]*$")
 ALLOWED_DIFFICULTIES = {"easy", "medium", "hard"}
 ALLOWED_QUARTERS = {"Q1", "Q2", "Q3", "Q4"}
 REQUIRED_FIELDS = (
     "id",
     "title",
     "quarter",
+    "milestone",
+    "roadmap_tasks",
+    "github_issue",
     "objective",
     "acceptance_criteria",
     "scope_paths",
     "test_command",
     "expected_deliverable",
     "difficulty",
-    "milestone",
     "good_first_issue",
 )
 
@@ -45,6 +48,18 @@ def _safe_repo_relpath(raw: str, root: Path) -> bool:
     return True
 
 
+def _load_plan_tasks(root: Path) -> dict[str, int]:
+    plan_path = root / "plan" / "tasks.json"
+    if not plan_path.is_file():
+        return {}
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    return {
+        task["id"]: task["wave"]
+        for task in plan.get("tasks", [])
+        if isinstance(task, dict) and isinstance(task.get("id"), str) and type(task.get("wave")) is int
+    }
+
+
 def validate_data(data: object, root: Path) -> list[str]:
     errors: list[str] = []
     if not isinstance(data, dict):
@@ -58,7 +73,9 @@ def validate_data(data: object, root: Path) -> list[str]:
         errors.append("tanduna/quests.json: quests must contain 6 to 12 entries")
         return errors
 
+    plan_tasks = _load_plan_tasks(root)
     seen_ids: set[str] = set()
+    seen_issues: set[str] = set()
     good_first = 0
     for idx, quest in enumerate(quests):
         if not isinstance(quest, dict):
@@ -77,6 +94,24 @@ def validate_data(data: object, root: Path) -> list[str]:
         for text_field in ("title", "objective", "test_command", "expected_deliverable", "milestone"):
             if text_field in quest and not _nonempty_str(quest[text_field]):
                 errors.append(f"{qid or idx}: {text_field} must be a non-empty string")
+        issue = quest.get("github_issue")
+        if not isinstance(issue, str) or not ISSUE_URL.match(issue):
+            errors.append(f"{qid or idx}: github_issue must be a numbered vital-rehearsal GitHub issue URL")
+        elif issue in seen_issues:
+            errors.append(f"{qid or idx}: duplicate github_issue {issue}")
+        else:
+            seen_issues.add(issue)
+        rtasks = quest.get("roadmap_tasks")
+        if not isinstance(rtasks, list) or not rtasks or not all(_nonempty_str(t) for t in rtasks):
+            errors.append(f"{qid or idx}: roadmap_tasks must be a non-empty list of canonical task IDs")
+        elif plan_tasks:
+            for tid in rtasks:
+                if tid not in plan_tasks:
+                    errors.append(f"{qid or idx}: unknown roadmap_tasks id {tid!r}")
+                elif quest.get("milestone") != f"W{plan_tasks[tid]}":
+                    errors.append(
+                        f"{qid or idx}: milestone {quest.get('milestone')!r} disagrees with {tid} wave W{plan_tasks[tid]}"
+                    )
         ac = quest.get("acceptance_criteria")
         if not isinstance(ac, list) or not ac or not all(_nonempty_str(item) for item in ac):
             errors.append(f"{qid or idx}: acceptance_criteria must be a non-empty list of strings")
