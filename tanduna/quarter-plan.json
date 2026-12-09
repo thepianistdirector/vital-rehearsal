@@ -1,5 +1,5 @@
 {
-  "note": "Six-wave grouping of the Dec 8, 2026 - Mar 1, 2027 quarter. Task ids point to the submitted (not yet published) Tanduna plan tpub_3047f1e2f665f4ce9e93f30cb8e48bf8; apply with Tanduna re-plan once it ships.",
+  "note": "Six-wave grouping of the Dec 8, 2026 - Mar 1, 2027 quarter. Task ids point to the published Tanduna plan tpub_8d4ddcfa7db24552a4a65a6db6503c45 (correction of tpub_966017f6168febac91d1dc67de33db07, approved in poll prp_e95a548359cbdddce7452da97fa2350c).",
   "waves": [
     {
       "name": "Wave 1 · Dec 8–21: Anyone can install and check it",
@@ -8,39 +8,39 @@
       "quests": [
         {
           "key": "VR-Q11",
-          "taskId": "tsk_e72445d0790c3676fe5858205f8a658e"
+          "taskId": "tsk_36e2a0c91e3a6528152749b6d7ad883a"
         },
         {
           "key": "VR-Q12",
-          "taskId": "tsk_8b070d2e3dffc53875449a46e5985648"
+          "taskId": "tsk_5285ea3052cb9344c34856f365a79656"
         },
         {
           "key": "VR-Q13",
-          "taskId": "tsk_354ac9d5293e27060008269e3d3bfdb6"
+          "taskId": "tsk_51a0779ad5c210d47a19da176413f01a"
         },
         {
           "key": "VR-Q14",
-          "taskId": "tsk_f25f78a5e4b496a71cd1618e425cf6c9"
+          "taskId": "tsk_2add34b92c2b1ae00f4aaf595995d0f9"
         },
         {
           "key": "VR-Q15",
-          "taskId": "tsk_a2cd1320b44f373b0717ac6ce149bd49"
+          "taskId": "tsk_40eef825d6108075212b6ddf49a76cb2"
         },
         {
           "key": "VR-Q16",
-          "taskId": "tsk_291e3ac87ed4f1e87ee9d38c5d32a440"
+          "taskId": "tsk_8ba55a240ac4749717be01e16f713483"
         },
         {
           "key": "VR-Q17",
-          "taskId": "tsk_55096654b45634c96f00ae84f6389620"
+          "taskId": "tsk_d4a0a34d9a5b009e358ed163cfd0c6e3"
         },
         {
           "key": "VR-Q51",
-          "taskId": "tsk_85281c5c005365ed63a1f5ce12ad4c20"
+          "taskId": "tsk_5846830afcc564a5c4723905e4526256"
         },
         {
           "key": "VR-Q52",
-          "taskId": "tsk_fc4e34c6a2dc888f53fabcf92d3f2e1e"
+          "taskId": "tsk_7c07607a8c681f656468d698016cf669"
         }
       ]
     },
@@ -51,39 +51,39 @@
       "quests": [
         {
           "key": "VR-Q18",
-          "taskId": "tsk_9ac361fab54b0f2b98253346495f7f65"
+          "taskId": "tsk_13f8a5d7d9175c26abeb4cadbf6440e6"
         },
         {
           "key": "VR-Q19",
-          "taskId": "tsk_66afea21b485f3de720cae9b1edbf442"
+          "taskId": "tsk_30c44747dce7273d608f5430f6743121"
         },
         {
           "key": "VR-Q20",
-          "taskId": "tsk_2a55670ad6fa367990c54215f89b7e40"
+          "taskId": "tsk_fa153fe47363f6a3f25953024e40e6a4"
         },
         {
           "key": "VR-Q21",
-          "taskId": "tsk_6e700b0f62e7310c8772e64a0ef4d302"
+          "taskId": "tsk_b061e68f9a8feadf8b9320fac8e0eaba"
         },
         {
           "key": "VR-Q22",
-          "taskId": "tsk_6724b4db1b65e8825278208a35045e17"
+          "taskId": "tsk_2fcdf32f2dd2a287cf0fd2da26d83f9b"
         },
         {
           "key": "VR-Q23",
-          "taskId": "tsk_391aebb155b244016f71a1149b4f10e6"
+          "taskId": "tsk_f9bcc003413ac0e8836676cde2e77cbd"
         },
         {
           "key": "VR-Q53",
-          "taskId": "tsk_b672f3ef01ec5b9e680ac00bf813f60d"
+          "taskId": "tsk_db88eb4177475aa99dea4dd1873a7ca9"
         },
         {
           "key": "VR-Q54",
-          "taskId": "tsk_1a521405287be0804b4ee228d0485737"
+          "taskId": "tsk_97e3341b3ff17ece350d2860cd42c4b6"
         },
         {
           "key": "VR-Q55",
-          "taskId": "tsk_adbcb7acb2f7719b2dc6f5a219106c9a"
+          "taskId": "tsk_e96e2f7d4f5a148fb44438b01cde1453"
         }
       ]
     },
@@ -94,39 +94,39 @@
       "quests": [
         {
           "key": "VR-Q24",
-          "taskId": "tsk_9daaab23c75cf837c1a0627664c12e8e"
+          "taskId": "tsk_549909054aa017047b95739858f687bb"
         },
         {
           "key": "VR-Q25",
-          "taskId": "tsk_d3e65c34b8679ccfcf6d21ca035c126e"
+          "taskId": "tsk_dd516f67cd70c34c16aebb0d8848ff84"
         },
         {
           "key": "VR-Q26",
-          "taskId": "tsk_7fbd860317e3d402b08dd9ac28fe7a67"
+          "taskId": "tsk_f52505bfaa1f5244a50dab08cb2a65d7"
         },
         {
           "key": "VR-Q27",
-          "taskId": "tsk_42a6c9ae0b687f284d0f4a8a92deb8a9"
+          "taskId": "tsk_69007eb727155ca46703d823ae3b63eb"
         },
         {
           "key": "VR-Q28",
-          "taskId": "tsk_114efb53da0652a16b004e2a1853dafc"
+          "taskId": "tsk_a12f58cb101f6c8a682fb6212090a300"
         },
         {
           "key": "VR-Q29",
-          "taskId": "tsk_cd6255c13d73f724c689d68b558a3939"
+          "taskId": "tsk_043a539d341b9e887d11c604ea332b8d"
         },
         {
           "key": "VR-Q30",
-          "taskId": "tsk_33e5292044c5144ef03043aa880f5293"
+          "taskId": "tsk_62dccea02a891b13f7f928a45cb03e3d"
         },
         {
           "key": "VR-Q56",
-          "taskId": "tsk_95ef415803aa4a452373c2ab3030a7c7"
+          "taskId": "tsk_c160b9683eb2f06197a062c21bc1805f"
         },
         {
           "key": "VR-Q57",
-          "taskId": "tsk_46614a6f7f814bf0797deb7880fc5957"
+          "taskId": "tsk_f90c067f95fc5a363d818c94548d55e6"
         }
       ]
     },
@@ -137,39 +137,39 @@
       "quests": [
         {
           "key": "VR-Q31",
-          "taskId": "tsk_61a67c033c1ab63c30218d45856f775d"
+          "taskId": "tsk_3f6b4517903a1338ea30e651e1f5f16b"
         },
         {
           "key": "VR-Q32",
-          "taskId": "tsk_c9d0bcb7891eb6fbd8afbc65a1107318"
+          "taskId": "tsk_b94ace2e8f3d86caf94cb03553d63e27"
         },
         {
           "key": "VR-Q33",
-          "taskId": "tsk_2d1c11bb65ca4b7ebec52675db38e9ee"
+          "taskId": "tsk_123dc26bb4d288b8af45b29400d7deb2"
         },
         {
           "key": "VR-Q34",
-          "taskId": "tsk_3fd4c7698876ef94cf0a1312b78cd223"
+          "taskId": "tsk_89d87a79f64bd4ec8c33dd7b255fc0ff"
         },
         {
           "key": "VR-Q35",
-          "taskId": "tsk_df0b51d7106bb93d8911645bbfc7e0aa"
+          "taskId": "tsk_b2039fc3432f0c8729b7a7fcd8cd0647"
         },
         {
           "key": "VR-Q36",
-          "taskId": "tsk_84f68e2ce23793d07335dce462c2f8aa"
+          "taskId": "tsk_ee181f92f37915e5b3e6ca2659f5b774"
         },
         {
           "key": "VR-Q37",
-          "taskId": "tsk_f658ea291e735f91e837463b622b09e4"
+          "taskId": "tsk_2c3bf8c077dc40c3e5aa6b9bf2a7f7d0"
         },
         {
           "key": "VR-Q58",
-          "taskId": "tsk_23c8e9795268da2d10b6c313fdece4f7"
+          "taskId": "tsk_5930e0f587780d7d1f77fc6bf12095fc"
         },
         {
           "key": "VR-Q59",
-          "taskId": "tsk_ca82192c584ad26bb563fe879de85ccf"
+          "taskId": "tsk_65833f71fc72fb2a97b84788e1b226f9"
         }
       ]
     },
@@ -180,39 +180,39 @@
       "quests": [
         {
           "key": "VR-Q38",
-          "taskId": "tsk_3f7493e9bfe0fe48d5a4a3a95772f2f9"
+          "taskId": "tsk_517147a4ba5118469ef32590fab4eeeb"
         },
         {
           "key": "VR-Q39",
-          "taskId": "tsk_7f0023fbc0e98c4a7b7d040ad7e8e3a5"
+          "taskId": "tsk_8683b0957541b43c5b46b1ec526ecab0"
         },
         {
           "key": "VR-Q40",
-          "taskId": "tsk_c43972f24af204763c9800edbf42f618"
+          "taskId": "tsk_da799e2a8ad3487c46b25d154b657b4f"
         },
         {
           "key": "VR-Q41",
-          "taskId": "tsk_73020b8a0d96c087f0239474ba7e21ae"
+          "taskId": "tsk_0cf329203277d94d3b709f3beba1a10d"
         },
         {
           "key": "VR-Q42",
-          "taskId": "tsk_b287f0a9d27a5c5e0a7e0db1fe758e1e"
+          "taskId": "tsk_f9fb5f048fcf2184c47a943578d16f0e"
         },
         {
           "key": "VR-Q43",
-          "taskId": "tsk_c358d8cc729998caa3b12fd3adc9cfc3"
+          "taskId": "tsk_001dc6b86b34d4dfd388a66e55396933"
         },
         {
           "key": "VR-Q60",
-          "taskId": "tsk_95c762498ad6fc4da4dba343a912c980"
+          "taskId": "tsk_08183d2706113d697eedbf3f49099f3c"
         },
         {
           "key": "VR-Q61",
-          "taskId": "tsk_079149a5b32830fba616cafd2bcce366"
+          "taskId": "tsk_5465a9a12632d9bba76651015bf73948"
         },
         {
           "key": "VR-Q62",
-          "taskId": "tsk_b255aef6dacd0d48fc63cdda52662a46"
+          "taskId": "tsk_a712002a09e818a030683570fd2384ba"
         }
       ]
     },
@@ -223,39 +223,39 @@
       "quests": [
         {
           "key": "VR-Q44",
-          "taskId": "tsk_e114fd9e579e81eeb67e3b13da1b5393"
+          "taskId": "tsk_29d79c5b457213d77c9f1fc5765b26f5"
         },
         {
           "key": "VR-Q45",
-          "taskId": "tsk_ddccd46e32998df5b201be9af850d985"
+          "taskId": "tsk_4f37eae6d09b01c5802e599e74f1fa4d"
         },
         {
           "key": "VR-Q46",
-          "taskId": "tsk_0f0c8fad985ee61deb7c96697fe5e554"
+          "taskId": "tsk_cb90018da9b97c58f42500b0d3573123"
         },
         {
           "key": "VR-Q47",
-          "taskId": "tsk_d60c141643708f60e6932317030323e0"
+          "taskId": "tsk_6c612d50a6a86b5614cddead4e401a72"
         },
         {
           "key": "VR-Q48",
-          "taskId": "tsk_07274e1b61b786023f15838c0c12f23f"
+          "taskId": "tsk_d8e42a0f1c687e1c5d4b7879eb6fd486"
         },
         {
           "key": "VR-Q49",
-          "taskId": "tsk_bc683e9dabbc1943c21ab6adcc5df3a9"
+          "taskId": "tsk_d4fc331218480ebabb1786fd9c9f6f75"
         },
         {
           "key": "VR-Q50",
-          "taskId": "tsk_511f6f2932afb855c69bd92eccd79458"
+          "taskId": "tsk_b267465c04c44fa77ec760101ead6371"
         },
         {
           "key": "VR-Q63",
-          "taskId": "tsk_bab66090bb5de07c2ad6153f11316948"
+          "taskId": "tsk_2f2b9d7ae7217568e47b6529162b479e"
         },
         {
           "key": "VR-Q64",
-          "taskId": "tsk_3988490d890b7c4aa9e612061271c488"
+          "taskId": "tsk_3d48e44e471f47c3ef8aecf0b65a8407"
         }
       ]
     }
