@@ -32,6 +32,7 @@ class ErrorTests(unittest.TestCase):
         for field, bad, code in [("time_unit", "minute", "VR-E005"),
                                  ("schema", "unsupported", "VR-E004"),
                                  ("servers", True, "VR-E013"),
+                                 ("timeout_s", 10**400, "VR-E011"),
                                  ("service_delay_s", -1, "VR-E015")]:
             with self.subTest(field=field):
                 spec = research.example("synthetic-fcfs")

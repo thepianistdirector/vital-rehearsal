@@ -31,46 +31,76 @@ def example(model):
     else:base.update(servers=1,service_delay_s=0.,jobs=[{'id':f'job-{i:04d}','arrival_s':float(i),'service_s':1.5} for i in range(12)])
     return base
 
-def number(x,lo,hi):
-    if type(x) not in (int,float) or not math.isfinite(x) or not lo<=x<=hi:raise ContractError(f'number outside supported [{lo}, {hi}]')
+def number(x, lo, hi, field, code):
+    if type(x) not in (int, float) or not lo <= x <= hi or not math.isfinite(x):
+        raise ContractError(f'{field} must be a finite number in [{lo}, {hi}]', code=code)
+
 def validate(spec,sealed=True):
-    if not isinstance(spec,dict):raise ContractError('spec must be an object')
+    if not isinstance(spec,dict):
+        raise ContractError('spec must be an object', code='VR-E001')
     obj=dict(spec);seal=obj.pop('seal',None)
-    if sealed and seal!=sha(canonical_json(obj)):raise ContractError('missing or changed immutable seal; seal a new experiment')
-    if obj.get('schema')==LEGACY_SCHEMA:raise ContractError(f'{LEGACY_SCHEMA} study predates versioned model cards; replay it unchanged with the source.pyz retained in its bundle (python -I source.pyz research run study.json --output DIR), or seal a new {SCHEMA} experiment')
-    if obj.get('schema')!=SCHEMA or obj.get('time_unit')!='second':raise ContractError('unsupported schema or time unit')
+    if sealed and seal!=sha(canonical_json(obj)):
+        raise ContractError('missing or changed immutable seal; seal a new experiment', code='VR-E002')
+    if obj.get('schema')==LEGACY_SCHEMA:
+        raise ContractError(f'{LEGACY_SCHEMA} study predates versioned model cards; replay it unchanged with the source.pyz retained in its bundle (python -I source.pyz research run study.json --output DIR), or seal a new {SCHEMA} experiment', code='VR-E003')
+    if obj.get('schema') != SCHEMA:
+        raise ContractError(f'unsupported schema, expected {SCHEMA}', code='VR-E004')
+    if obj.get('time_unit') != 'second':
+        raise ContractError('time_unit must be second. Convert all times to seconds before sealing a new draft.', code='VR-E005')
     model=obj.get('model')
-    if model not in (MODEL,'synthetic-fcfs'):raise ContractError('unsupported model; arbitrary code and coupling are prohibited')
-    if set(obj)!=set(example(model)):raise ContractError('unknown or missing fields')
-    if obj['card_revision']!=card_for(model)['card_revision']:raise ContractError('model card revision mismatch')
-    number(obj['timeout_s'],0.01,120)
+    if model not in (MODEL,'synthetic-fcfs'):
+        raise ContractError('unsupported model; arbitrary code and coupling are prohibited', code='VR-E006')
+    if set(obj)!=set(example(model)):
+        raise ContractError('unknown or missing fields', code='VR-E007')
+    if obj['card_revision']!=card_for(model)['card_revision']:
+        raise ContractError('model card revision mismatch', code='VR-E008')
+    number(obj['timeout_s'], 0.01, 120, 'timeout_s', 'VR-E011')
     if model==MODEL:
-        if obj['source_sha256']!=source_hash():raise ContractError('model source identity mismatch')
-        if obj['solver'] not in card()['solver_methods']:raise ContractError('unsupported solver')
-        for key,lo,hi in [('rtol',1e-11,1e-3),('atol',1e-13,1e-3),('max_step_s',0.001,1),('duration_s',0.01,10),('resistance_scale',0.9,1.1)]:number(obj[key],lo,hi)
-        if type(obj['samples'])!=int or not 2<=obj['samples']<=2001:raise ContractError('samples must be 2..2001')
+        if obj['source_sha256']!=source_hash():
+            raise ContractError('model source identity mismatch', code='VR-E009')
+        if obj['solver'] not in card()['solver_methods']:
+            raise ContractError('unsupported solver', code='VR-E010')
+        for key, lo, hi, code in [
+            ('rtol', 1e-11, 1e-3, 'VR-E034'),
+            ('atol', 1e-13, 1e-3, 'VR-E035'),
+            ('max_step_s', 0.001, 1, 'VR-E036'),
+            ('duration_s', 0.01, 10, 'VR-E037'),
+            ('resistance_scale', 0.9, 1.1, 'VR-E038'),
+        ]:
+            number(obj[key], lo, hi, key, code)
+        if type(obj['samples'])!=int or not 2<=obj['samples']<=2001:
+            raise ContractError('samples must be 2..2001', code='VR-E012')
     else:
-        if type(obj['servers'])!=int or not 1<=obj['servers']<=16:raise ContractError('servers must be 1..16')
-        number(obj['service_delay_s'],0,100)
+        if type(obj['servers'])!=int or not 1<=obj['servers']<=16:
+            raise ContractError('servers must be 1..16', code='VR-E013')
+        number(obj['service_delay_s'], 0, 100, 'service_delay_s', 'VR-E015')
         jobs=obj['jobs']
-        if not isinstance(jobs,list) or not 1<=len(jobs)<=10000:raise ContractError('jobs must contain 1..10000 entries')
+        if not isinstance(jobs,list) or not 1<=len(jobs)<=10000:
+            raise ContractError('jobs must contain 1..10000 entries', code='VR-E014')
         ids=set()
         for job in jobs:
-            if not isinstance(job,dict) or set(job)!={'id','arrival_s','service_s'}:raise ContractError('job fields invalid')
-            if not isinstance(job['id'],str) or not job['id'].isascii() or not job['id'].replace('-','').replace('_','').isalnum() or len(job['id'])>64 or job['id'] in ids:raise ContractError('job id invalid or duplicate')
-            ids.add(job['id']);number(job['arrival_s'],0,1e6);number(job['service_s'],0.001,10000)
+            if not isinstance(job,dict) or set(job)!={'id','arrival_s','service_s'}:
+                raise ContractError('job fields invalid', code='VR-E016')
+            if not isinstance(job['id'],str) or not job['id'].isascii() or not job['id'].replace('-','').replace('_','').isalnum() or len(job['id'])>64 or job['id'] in ids:
+                raise ContractError('job id invalid or duplicate', code='VR-E017')
+            ids.add(job['id'])
+            number(job['arrival_s'], 0, 1e6, 'arrival_s', 'VR-E032')
+            number(job['service_s'], 0.001, 10000, 'service_s', 'VR-E033')
     return obj
 
 def manifest(directory):
     entries=list(directory.iterdir())
-    if any(p.is_symlink() or not p.is_file() for p in entries):raise ContractError('bundle must contain regular files only')
+    if any(p.is_symlink() or not p.is_file() for p in entries):
+        raise ContractError('bundle must contain regular files only', code='VR-E018')
     return {p.name:sha(read_regular(p,32*1024*1024)) for p in sorted(entries) if p.name!='manifest.json'}
 def inspect(directory):
     expected=read_json(directory/'manifest.json')
-    if expected!=manifest(directory):raise ContractError('bundle integrity mismatch')
+    if expected!=manifest(directory):
+        raise ContractError('bundle integrity mismatch', code='VR-E019')
     spec=read_json(directory/'study.json')
     obj=dict(spec); seal=obj.pop('seal',None)
-    if seal!=sha(canonical_json(obj)):raise ContractError('bundle study seal mismatch')
+    if seal!=sha(canonical_json(obj)):
+        raise ContractError('bundle study seal mismatch', code='VR-E020')
     return read_json(directory/'result.json')
 def render(directory,result,spec):
     esc=lambda x:html.escape(str(x))
@@ -180,4 +210,6 @@ def main(argv):
             result={'export':str(args.output),'sha256':sha(args.output.read_bytes())}
         print(json.dumps(result,indent=2,allow_nan=False));return 0
     except (ContractError,ValueError,TypeError,KeyError,OSError) as exc:
-        print(json.dumps({'state':'REJECTED_OR_FAILED','reason':str(exc)}));return 2
+        code = getattr(exc, 'code', None) or 'VR-E039'
+        print(json.dumps({'state': 'REJECTED_OR_FAILED', 'reason': str(exc), 'code': code}))
+        return 2
