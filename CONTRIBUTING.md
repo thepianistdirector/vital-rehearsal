@@ -1,13 +1,12 @@
 # Contributing to Vital Rehearsal
 
-Welcome! Vital Rehearsal is an AGPL-3.0 open-source research workbench aimed at computational biology / physiological modeling researchers and scientific Python developers (`NumPy` / `SciPy` / `CellML`).
+Start with the [queue lesson](README.md), [operating rules](AGENTS.md), [roadmap](ROADMAP.md), [architecture](ARCHITECTURE.md) and [experiment contract](EXPERIMENTS.md). Write code, docs and commits in English. Lucas Santana decides scope, source admission and releases.
 
-Before starting work, read [README.md](README.md), [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [EXPERIMENTS.md](EXPERIMENTS.md). Project code, docs, and commits are in English. Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)) is the project owner and decides scope, releases, and source admission.
+## Choose a live task
 
-## Ways to contribute
+Use the [quest map](docs/QUESTS.md) to find one observable change. For a first test, shuffle two equal arrivals and check the order. Read the current [Tanduna](https://tanduna.com/projects/vital-rehearsal) revision, prerequisites, claim, model requirements and file limits before work. Check GitHub for overlapping PRs. Claim through Tanduna before submitting there. A GitHub draft alone reserves nothing.
 
-1. **Via GitHub PR (available now)**: Pick an open [`quest`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) or [`good first issue`](https://github.com/thepianistdirector/vital-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue, branch from `main`, implement a small vertical slice with tests, and open a pull request.
-2. **Via [Tanduna](https://tanduna.com/projects/vital-rehearsal)**: The project page carries the published quests, organised in waves of about two weeks. The roadmap in Tanduna's format lives in this repository as [tanduna/roadmap.json](tanduna/roadmap.json); it goes onto the page once Tanduna's roadmap upload is available. The full quarter (54 quests in six waves, Dec 8, 2026 to Mar 1, 2027) is submitted and appears there once its plan review passes. Each quest lists its goal, steps, acceptance criteria, allowed paths, the exact check to run and the models allowed to implement it.
+Use one worktree and branch per outcome. Commit the failing test first and record the failure. Include inputs, commands, observed output and limitations in a draft PR. A maintainer, independent Opus 5.5 and Gemini 4 Neon reviews of the current head and green CI are required before merge. The verification job skips drafts.
 
 ## Local setup & verification
 
@@ -19,6 +18,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 python3 tools/validate_plan.py
 python3 tools/render_plan.py --check
+python3 tools/validate_quests.py
 .venv/bin/python tools/package_cli.py /tmp/vital-rehearsal-dev.pyz
 ```
 
@@ -39,12 +39,8 @@ Keep scratch outputs under ignored `runs/` or `.cache/`, never in a parent direc
   - Keep admitted source model code (`src/vital_rehearsal/bental_source.py`, `src/vital_rehearsal/bental_model.cellml`) unchanged unless a separately reviewed model revision is explicitly admitted.
 - **Licensing**: Original contributions must be compatible with [AGPL-3.0](LICENSE). Keep third-party licensing and attribution intact (including **CC BY 3.0** in [BENTAL_NOTICE.txt](src/vital_rehearsal/BENTAL_NOTICE.txt)). Cite research precisely without copying non-permitted paper text or datasets.
 
-## High-priority contribution areas (toward stable v1.0)
+## Keep the projections consistent
 
-- **Versioned model applicability cards (Wave 106)**: Immutable card revisions, explicit represented vs omitted mechanisms, separated evidence categories, partial applicability handling, and unsupported transition rejection.
-- **Semantic units & quantities (Wave 108)**: Reviewed dimensional conversions, reference-frame separation (e.g., absolute vs gauge pressure), quantity-kind preservation, and error-budget accounting.
-- **Standalone care-process scheduler (Wave 109)**: Deterministic event tie-breaking, STRESS-DES metrics, warm-up/observation windows, and known-answer benchmarks.
-- **Source & data intake hygiene (Wave 107)**: Quarantine checks for unsafe archives, provenance records, and patient-derived rejection checks.
-- **Qualified review & external reproduction**: Cardio-respiratory modeling review of the Ben-Tal pressure-derivative / normalization audit, independent external runs of [FIRST_RUN.md](docs/v1/FIRST_RUN.md), and accessibility audits of offline HTML reports.
+The renderer also writes [Tanduna roadmap JSON](tanduna/roadmap.json). The historical [quarter grouping](tanduna/quarter-plan.json) and [issue catalog](tanduna/quests.json) preserve earlier IDs. Use the live task page for claim and scope. Never count a draft, a closed issue or a planning review as verified completion.
 
 Submitting a contribution does not authorize automatic merge, release, deployment, or real-world action. Do not contact people or post publicly without owner authorization. Do not post sensitive vulnerabilities, personal data, or credentials publicly; contact the maintainer privately when needed.

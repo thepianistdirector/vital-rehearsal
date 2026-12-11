@@ -2,6 +2,8 @@
 
 Status: [public unreviewed rc4 prerelease](https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4); independent human first run remains pending. Anonymous public downloads and same-host first-run checks passed; see [receipt](../publication/v1/receipt.json). This package is for bounded computational research. The included respiratory exposure has a demonstrated source pressure-derivative discrepancy. It does not represent any single model in the original paper. No clinical use, patient data, physiological validation or care-to-model coupling is supported.
 
+For a current source checkout, follow the [queue lesson](../../README.md) and [worked examples](../REPLAY.md). The released archive predates versioned card seals. Keep each study with its own runner.
+
 ## Supported environment
 
 Linux x86_64, CPython **3.12**, glibc compatible with the supplied manylinux wheels, 2 GiB available RAM and 1 GiB free disk for the archive, installation, study plots and retained evidence. NumPy 2.2.6 and SciPy 1.15.3 are pinned and supplied. Numerical workers use one BLAS thread, at most 120 CPU seconds and the experiment's wall timeout (default 60 seconds). Each worker has a 2 GiB address-space limit; this is resource containment, not a security sandbox. Browser use is offline; a modern Chromium browser was checked on this same host. Other operating systems, Python versions, browsers and physical machines are unverified. No private account is required.

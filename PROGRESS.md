@@ -2,6 +2,12 @@
 
 Current operational progress log. For the detailed historical release and scientific-gate ledger (required by `tools/validate_plan.py`), see [STATUS.md](STATUS.md). For owner-only gates, see [BLOCKERS.md](BLOCKERS.md).
 
+## 2026-12-11 — Public reconciliation against a08bec6e
+
+The [quest map](docs/QUESTS.md) groups 47 current tasks from 14 public wave groups. The public read showed 36 ready, 11 waiting, zero claimed and zero completed. Forty retired IDs have successors. The December 8 entries below are historical. The corrected quarter was published and a later plan replaced 40 tasks with 26. The public roadmap matched the prior repository JSON at read time. New copy is a proposal until platform readback.
+
+The 93-test checkout baseline passed on Linux CPython 3.12.14 with pinned libraries. The queue has a CSV schedule and JSON metrics. The mathematical report shows a numeric table and maximum derivative error. Concept art illustrates future graphs. Independent review, external reproduction and complete quantity contracts remain open.
+
 ## 2026-12-08 — Readable roadmap, next quarter planned as quests, project images
 
 - **Owner direction** (`2026-12-08-tanduna-tanduna-oss-roadmap-depth-1ce3a8`, `2026-12-08-tanduna-tanduna-oss-publish-quarter-3dc6f5`): a description a stranger understands, a readable 3-month, 12-month, 3-year and 5-year roadmap, the next three months published as waves of quests, and Codex-made project images.
@@ -29,8 +35,8 @@ Current operational progress log. For the detailed historical release and scient
   - T4 (`PR #15`, Wave 106 `VR-W06-01`..`VR-W06-03`, the one initial cross-cutting task): Versioned model applicability cards (`src/vital_rehearsal/model_cards.py`) with each `card_revision` pinned to its content digest, explicit represented/omitted mechanisms, separated evidence categories (with sources) in cards and offline HTML reports, and `card_revision` bound into study seals under the new study schema `vital-research/2` (`vital-research/1` studies get a diagnostic pointing to their retained `source.pyz`). Quests `VR-Q01`, `VR-Q02` and `VR-Q05` (issues #4, #5, #8) are completed by this PR and leave the catalog.
 - **Scope stop (owner, 2026-12-08 ~14:30Z)**: after the roadmap and this one task, work stops. Semantic units (`VR-W08-01`..`03`) and intake quarantine (`VR-W07-04`..`05`) remain open quests `VR-Q07` and `VR-Q08` for contributors.
 
-## Next Roadmap Milestones (toward stable v1.0)
+## Historical milestone list from December 8 (toward stable v1.0)
 
-1. **Wave 106 (Model cards delimit scientific use)**: `PARTIAL` applicability gating and unsupported transition rejection (`VR-W06-04`..`VR-W06-05`, quest `VR-Q06`), on top of the versioned cards from PR #15.
+1. **Wave 106 (Model cards delimit scientific use)**: `PARTIAL` applicability gating and unsupported transition rejection (`VR-W06-04`..`VR-W06-05`, now `VR-Q68`), on top of the versioned cards from PR #15.
 2. **Wave 108 (Units and semantic quantities survive interfaces)**: Implement dependency-free reviewed unit conversion, reference-frame separation, and quantity-kind enforcement (`VR-W08-01`..`VR-W08-03`).
 3. **Wave 109 & Wave 107**: Standalone scheduler STRESS-DES metrics and safe intake quarantine checks.

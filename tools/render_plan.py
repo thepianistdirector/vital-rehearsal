@@ -22,6 +22,26 @@ def ordered_ids(ids: list[str], tasks: dict) -> list[str]:
     return result
 
 
+
+def public_roadmap(vision: dict) -> dict:
+    """Use the same milestones in the repository and the Tanduna upload."""
+    h = vision["horizons"]
+    quarters = [
+        dict(label=label, status=status, theme=q["title"],
+             summary=q["userCapability"], goals=q["observableOutcomes"])
+        for q, label, status in zip(
+            vision["quarters"],
+            ["Q1 · Dec 2026–Feb 2027", "Q2 · Mar–May 2027", "Q3 · Jun–Aug 2027", "Q4 · Sep–Nov 2027"],
+            ["now", "next", "later", "later"], strict=True)
+    ]
+    horizons = [
+        dict(label="5 years", summary=h["fiveYears"], goals=h["longTermChecks"][0]),
+        dict(label="3 years", summary=h["threeYears"], goals=h["longTermChecks"][1]),
+        dict(label="12 months", summary=vision["twelveMonthNorthStar"], goals=vision["whatMustBeTrue"]),
+    ]
+    return dict(vision=vision["purpose"], horizons=horizons, quarters=quarters)
+
+
 def render(plan: dict) -> dict[str, str]:
     tasks={t['id']:expanded_task(plan,t) for t in plan['tasks']}
     native_ids=[i for w in plan['waves'] for i in ordered_ids(w['taskIds'],tasks)]
@@ -65,9 +85,9 @@ def render(plan: dict) -> dict[str, str]:
         road += ['## 12-Month Quarterly Arc (Q1–Q4)','']
         for q in vision['quarters']:
             road += [f"### {q['id']}: {q['title']} ({q['waves']})",'',
-                f"**What ships:** {q['ships']}",'',
-                f"**What a user can do:** {q['userCapability']}",'',
-                '**Observable outcomes:**']+[f'- {o}' for o in q['observableOutcomes']]+['']
+                f"**Target deliverable** · {q['ships']}",'',
+                f"**User outcome** · {q['userCapability']}",'',
+                '**Acceptance checks**']+[f'- {o}' for o in q['observableOutcomes']]+['']
     road += [
        'The preserved original path is admission and rights → immutable study → real admitted adapter → independent source-based evaluation → durable bundles and recovery → qualified review → authorized public release → external public-artifact reproduction → native plan readback. The current finite v1.0 contract is docs/v1/CONTRACT.md; bounded exact-exposure numerical admission now supplements the original software control. Wave entry dependencies are integration prerequisites; each task’s explicit prerequisites govern work that may proceed independently.','',
        'Wave order expresses integration and release horizon, not dates or promised throughput. Later and exploratory scope does not expand the finite current v1.0 contract. Public access: '+plan['accessInstructions']['text'],'',
@@ -94,7 +114,8 @@ def render(plan: dict) -> dict[str, str]:
       'tasks':[tasks[i] for i in native_ids], 'sourceMappings':plan['sourceMappings'],
       'dependencies':[{'taskId':i,'dependsOnTaskIds':tasks[i]['dependsOn']} for i in native_ids],
       'platformIdMapping':[{'sourceKey':'vital-rehearsal:'+i,'platformId':tasks[i].get('platformId')} for i in native_ids]}
-    return {'TASKS.md':'\n'.join(task_lines).rstrip()+'\n','ROADMAP.md':'\n'.join(road).rstrip()+'\n','plan/roadmap-export.json':json.dumps(export,indent=2,ensure_ascii=False)+'\n'}
+    return {'tanduna/roadmap.json':json.dumps(public_roadmap(vision),indent=2,ensure_ascii=False)+'\n',
+            'TASKS.md':'\n'.join(task_lines).rstrip()+'\n','ROADMAP.md':'\n'.join(road).rstrip()+'\n','plan/roadmap-export.json':json.dumps(export,indent=2,ensure_ascii=False)+'\n'}
 
 
 def main() -> int:

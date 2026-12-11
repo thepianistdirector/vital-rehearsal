@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "vital-rehearsal",
   "canonicalSource": "plan/tasks.json",
-  "objective": "Become the open, tamper-evident verification harness and flight recorder for computational physiology and synthetic care-process modeling: turn weeks of fragile notebook archaeology, hidden calculus defects, and silent parameter extrapolations into a 5-minute offline reproducible evidence bundle across CellML/Pulse physiological models, STRESS-DES care-process queues, versioned model applicability cards, and audited one-way coupling — with zero real patient data and zero clinical claims.",
+  "objective": "Help a learner reproduce one number offline, explain its units and assumptions, and show what would make the result unreliable.",
   "limits": [
     "Numerical research and synthetic process engineering only; not diagnosis, treatment, clinical validity or benefit.",
     "Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.",
