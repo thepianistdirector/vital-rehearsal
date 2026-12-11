@@ -142,11 +142,11 @@ def inspect(directory, *, include_environment=False):
     seal = obj.pop('seal', None)
     if seal != sha(canonical_json(obj)):
         raise ContractError('bundle study seal mismatch', code='VR-E020')
-    result = read_json(directory / 'result.json')
     if include_environment:
+        result = read_json(directory / 'result.json')
         return {'integrity': 'VERIFIED', 'authenticity': 'NOT_ESTABLISHED',
                 'result': result, 'environment_differences': environment_differences(directory)}
-    return result
+    return read_json(directory/'result.json')
 def render(directory,result,spec):
     esc=lambda x:html.escape(str(x))
     table=''
