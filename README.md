@@ -1,5 +1,7 @@
 # Vital Rehearsal
 
+[One-command offline demo](docs/QUICKSTART.md) · [Glossary](docs/GLOSSARY.md)
+
 ![Stylised heart and lung circulation loops sending a pressure waveform into a sealed glass evidence cube](docs/assets/cover.png)
 
 **Vital Rehearsal lets researchers rerun a published computer model of the heart and lungs, or a simulated care queue, and lets anyone else check whether the same inputs reproduce the reported outputs.** Every run is sealed, every failure is kept, and everything needed to check it fits in one offline folder; the goal is that a stranger can rerun it on their own laptop in about five minutes.

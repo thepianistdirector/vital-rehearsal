@@ -1,5 +1,7 @@
 # Contributing to Vital Rehearsal
 
+[One-command offline demo](docs/QUICKSTART.md) · [Glossary](docs/GLOSSARY.md)
+
 Welcome! Vital Rehearsal is an AGPL-3.0 open-source research workbench aimed at computational biology / physiological modeling researchers and scientific Python developers (`NumPy` / `SciPy` / `CellML`).
 
 Before starting work, read [README.md](README.md), [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [EXPERIMENTS.md](EXPERIMENTS.md). Project code, docs, and commits are in English. Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)) is the project owner and decides scope, releases, and source admission.

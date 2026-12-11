@@ -141,25 +141,77 @@ def run(spec,output):
     write(directory/'result.json',result);render(directory,result,spec);write(directory/'manifest.json',manifest(directory))
     return directory,result
 
+def seal(draft):
+    spec = validate(draft, sealed=False)
+    spec['seal'] = sha(canonical_json(spec))
+    return spec
+
+
+def demo(model, output):
+    if output.is_symlink() or (output.exists() and (not output.is_dir() or any(output.iterdir()))):
+        raise ContractError('Choose a new or empty demo directory to preserve previous attempts.')
+    output.mkdir(parents=True, exist_ok=True)
+    study = output / 'study.json'
+    spec = seal(example(model))
+    write(study, spec)
+    bundle, _ = run(spec, output / 'runs')
+    checked = inspect(bundle)
+    return {
+        'study': str(study),
+        'bundle': str(bundle),
+        'inspection': {'integrity': 'VERIFIED', 'authenticity': 'NOT_ESTABLISHED'},
+        'execution_state': checked['execution_state'],
+        'conclusion': checked['conclusion'],
+        'report': str(bundle / 'report.html'),
+    }
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        prog='vital-rehearsal research',
+        description='Replay a mathematical example or a fictional queue offline.')
+    examples = {
+        'models': '',
+        'demo': '--output runs/demo',
+        'example': '--model synthetic-fcfs --output draft.json',
+        'seal': 'draft.json --output study.json',
+        'validate': 'study.json',
+        'run': 'study.json --output runs/lesson',
+        'inspect': 'runs/lesson/*',
+        'export': 'runs/lesson/* --output lesson.zip',
+        'list': '--output runs/lesson',
+        'recover': 'runs/lesson/* --output runs/retry',
+    }
+    subs = parser.add_subparsers(dest='command', required=True,
+                                 metavar='{' + ','.join(examples) + '}')
+    for name, arguments in examples.items():
+        sample = f'Example: .venv/bin/python -I vital-rehearsal research {name} {arguments}'
+        command = subs.add_parser(name, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                  epilog=sample.rstrip())
+        if name in ('example', 'demo'):
+            command.add_argument('--model', choices=[MODEL, 'synthetic-fcfs'],
+                                 default='synthetic-fcfs' if name == 'demo' else MODEL)
+        if name in ('seal', 'validate', 'run'):
+            command.add_argument('study', type=Path)
+        if name in ('inspect', 'export', 'recover'):
+            command.add_argument('bundle', type=Path)
+        if name in ('demo', 'example', 'seal', 'run', 'export', 'list', 'recover'):
+            command.add_argument('--output', type=Path, required=True)
+    subs.add_parser('_worker').add_argument('bundle', type=Path)
+    return parser
+
+
 def main(argv):
-    parser=argparse.ArgumentParser(prog='vital-rehearsal research',description='Bounded source-model and synthetic-process research; no clinical interpretation.')
-    subs=parser.add_subparsers(dest='command',required=True)
-    subs.add_parser('models')
-    p=subs.add_parser('example');p.add_argument('--model',choices=[MODEL,'synthetic-fcfs'],default=MODEL);p.add_argument('--output',type=Path,required=True)
-    for c in ['seal','validate','run']:
-        p=subs.add_parser(c);p.add_argument('study',type=Path)
-        if c in ['seal','run']:p.add_argument('--output',type=Path,required=True)
-    for c in ['inspect','export','_worker']:
-        p=subs.add_parser(c);p.add_argument('bundle',type=Path)
-        if c=='export':p.add_argument('--output',type=Path,required=True)
-    p=subs.add_parser('list');p.add_argument('--output',type=Path,required=True)
-    p=subs.add_parser('recover');p.add_argument('bundle',type=Path);p.add_argument('--output',type=Path,required=True)
-    args=parser.parse_args(argv)
+    args = build_parser().parse_args(argv)
     try:
         if args.command=='models':result={'models':[card_for(MODEL),card_for('synthetic-fcfs')]}
+        elif args.command == 'demo':
+            result = demo(args.model, args.output)
+            print(json.dumps(result, indent=2, allow_nan=False))
+            return 0 if result['execution_state'] == 'COMPLETED' else 1
         elif args.command=='example':write(args.output,example(args.model));result={'written':str(args.output),'next':'edit then seal'}
         elif args.command=='seal':
-            obj=validate(read_json(args.study),False);obj['seal']=sha(canonical_json(obj));write(args.output,obj);result={'seal':obj['seal']}
+            obj=seal(read_json(args.study));write(args.output,obj);result={'seal':obj['seal']}
         elif args.command=='validate':validate(read_json(args.study));result={'state':'VALID'}
         elif args.command=='_worker':return worker(args.bundle)
         elif args.command=='run':
