@@ -72,9 +72,97 @@ def inspect(directory):
     obj=dict(spec); seal=obj.pop('seal',None)
     if seal!=sha(canonical_json(obj)):raise ContractError('bundle study seal mismatch')
     return read_json(directory/'result.json')
+
+
+def timeline(directory, spec):
+    """Show the worker's recorded intervals without recomputing a schedule."""
+    with (directory / 'schedule.csv').open(newline='') as stream:
+        rows = list(csv.DictReader(stream))
+
+    shown = rows[:200]
+    omitted = len(rows) - len(shown)
+    end = max(float(row['finish_s']) for row in shown)
+    servers = spec['servers']
+    left, width, pitch = 100, 780, 46
+    bottom = 16 + servers * pitch
+    chart = [
+        f'<svg viewBox="0 0 920 {bottom + 54}" role="img" aria-labelledby="schedule-title schedule-desc" '
+        'style="display:block;width:100%;min-width:660px">',
+        '<title id="schedule-title">Service by server over time</title>',
+        f'<desc id="schedule-desc">Each bar spans the start and finish of one job. '
+        f'Showing {len(shown)} of {len(rows)} jobs in schedule order. '
+        'The table below lists all times in seconds.</desc>',
+    ]
+    for step in range(5):
+        x = left + width * step / 4
+        label = f'{end * step / 4:.5g}'
+        chart.append(f'<path d="M{x} 10V{bottom}" stroke="#b7ceca"/>'
+                     f'<text x="{x}" y="{bottom + 22}" text-anchor="middle" fill="#314f52">{label}</text>')
+    chart.append(f'<text x="{left + width / 2}" y="{bottom + 46}" text-anchor="middle">Time (s)</text>')
+    for server in range(servers):
+        y = 16 + server * pitch
+        chart.append(f'<text x="8" y="{y + 22}" fill="#172f36">Server {server}</text>'
+                     f'<path d="M{left} {y + 15}h{width}" stroke="#dbe8e5" stroke-width="30"/>')
+
+    # A job's row number ties even a very short, subpixel interval to the full table.
+    for index, row in enumerate(shown, 1):
+        start, finish = float(row['start_s']), float(row['finish_s'])
+        x = left + width * start / end
+        span = width * (finish - start) / end
+        y = 16 + int(row['server']) * pitch
+        color = '#106761' if index % 2 else '#25466b'
+        label = html.escape(f"{index}. {row['id']} · Server {row['server']} · "
+                            f"{start} to {finish} s · Wait {row['wait_s']} s")
+        chart.append(f'<rect x="{x}" y="{y}" width="{span}" height="30" rx="3" '
+                     f'fill="{color}" stroke="white" stroke-width="0.8"><title>{label}</title></rect>')
+        if span >= 40:
+            chart.append(f'<text x="{x + span / 2}" y="{y + 21}" fill="white" '
+                         f'pointer-events="none" text-anchor="middle">{index}</text>')
+    chart.append('</svg>')
+
+    # Show one substitution with the previous finish on this specific server.
+    sample = rows[min(1, len(rows) - 1)]
+    previous = rows[0]['finish_s'] if len(rows) > 1 and rows[0]['server'] == sample['server'] else '0'
+    service = next((job['service_s'] for job in spec['jobs'] if job['id'] == sample['id']), 'unknown')
+    fields = ('id', 'server', 'arrival_s', 'start_s', 'finish_s', 'wait_s')
+    table = []
+    for index, row in enumerate(rows, 1):
+        values = [html.escape(row[key]) for key in fields]
+        cells = ''.join(f'<td>{value}</td>' for value in values[1:])
+        table.append(f'<tr><td>{index}</td><th scope="row">{values[0]}</th>{cells}</tr>')
+    note = f' First 200 jobs shown, {omitted} omitted from the chart.' if omitted else ''
+    return f"""
+    <section aria-labelledby="timeline-heading" style="overflow-wrap:anywhere">
+      <h2 id="timeline-heading">When did each job get service?</h2>
+      <p>Bars show service, including the fixed delay. Bar numbers match the data rows in
+      <a href="schedule.csv" style="margin:0">schedule.csv</a>. Scroll sideways on narrow screens. Short intervals may be too small for labels.{note}</p>
+      <div class="scroll" role="region" aria-label="Service timeline" tabindex="0">{''.join(chart)}</div>
+      <h3>Check row {min(2, len(rows))} · {html.escape(sample['id'])}</h3>
+      <p>Jobs enter in arrival order, with ties settled by job ID. The server with the earliest
+      previous finish takes the next job. A tie goes to the lowest server index. Service runs without interruption.</p>
+      <p>Start = max(arrival, previous finish on this server) =
+      max({html.escape(sample['arrival_s'])}, {html.escape(previous)}) = {html.escape(sample['start_s'])} s.<br>
+      Wait = start − arrival = {html.escape(sample['start_s'])} − {html.escape(sample['arrival_s'])}
+      = {html.escape(sample['wait_s'])} s.<br>
+      Finish = start + service + fixed delay = {html.escape(sample['start_s'])} + {service} + {spec['service_delay_s']} = {html.escape(sample['finish_s'])} s.</p>
+      <p>Check the service inputs and server count in <a href="study.json" style="margin:0">study.json</a>.
+      The mean wait is the sum of all waits divided by {len(rows)} jobs.</p>
+      <details><summary>All {len(rows)} jobs and their times</summary>
+        <div class="scroll" role="region" aria-label="Complete schedule" tabindex="0">
+        <table style="overflow-wrap:normal"><caption>Service intervals in seconds</caption>
+        <thead><tr><th scope="col">Row</th><th scope="col">Job</th><th scope="col">Server</th>
+        <th scope="col">Arrival (s)</th><th scope="col">Start (s)</th><th scope="col">Finish (s)</th>
+        <th scope="col">Wait (s)</th></tr></thead><tbody>{''.join(table)}</tbody></table>
+        </div>
+      </details>
+    </section>"""
+
+
 def render(directory,result,spec):
     esc=lambda x:html.escape(str(x))
     table=''
+    if spec['model'] == 'synthetic-fcfs' and result['execution_state'] == 'COMPLETED':
+        table = timeline(directory, spec)
     if 'comparison' in result:
         table='<h2>Source-default solver comparison</h2><p>Shared equations; this comparator is numerical evidence. Each observable retains its own units. On a narrow screen, scroll the table horizontally.</p><div class="scroll" tabindex="0" role="region" aria-label="Observable comparison table"><table><caption>Candidate versus source VODE</caption><thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Maximum absolute difference</th><th scope="col">Final value</th></tr></thead><tbody>'
         for n,v in result['comparison'].items():table+=f'<tr><th scope="row">{esc(n)}</th><td>{esc(v["unit"])}</td><td>{v["max_absolute_difference"]:.6g}</td><td>{v["final"]:.6g}</td></tr>'
