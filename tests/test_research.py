@@ -62,4 +62,52 @@ class Research(unittest.TestCase):
         other=Path(json.loads(p.stdout)['bundle'])
         self.assertEqual((directory/'schedule.csv').read_bytes(),(other/'schedule.csv').read_bytes())
 
+
+    def test_timeline_bar_matches_schedule_and_equation(self):
+        directory, _ = run(sealed('synthetic-fcfs'), self.root)
+        report = (directory / 'report.html').read_text()
+        import xml.etree.ElementTree as ET
+        chart = ET.fromstring('<svg' + report.split('<svg', 1)[1].split('</svg>')[0] + '</svg>')
+        self.assertTrue(chart.findtext('title'))
+        self.assertTrue(chart.findtext('desc'))
+        bars = chart.findall('.//rect')
+        self.assertEqual(len(bars), 12)
+        self.assertAlmostEqual(float(bars[1].get('x')) - float(bars[0].get('x')),
+                               float(bars[0].get('width')))
+        self.assertIn('job-0001', bars[1].findtext('title'))
+        self.assertIn('1.5', bars[1].findtext('title'))
+        self.assertIn('0.5', bars[1].findtext('title'))
+        self.assertIn('max(', report)
+        self.assertIn('schedule.csv', report)
+        self.assertIn('<caption>Service intervals in seconds</caption>', report)
+        self.assertNotRegex(report, r'https?://|<script')
+        self.assertEqual(inspect(directory)['metrics']['mean_wait_s'], 2.75)
+
+    def test_timeline_two_servers_cap_and_escaping(self):
+        from vital_rehearsal.research import timeline
+        jobs = [{'id': f'j{i:03}', 'arrival_s': 0, 'service_s': 1} for i in range(201)]
+        spec = sealed('synthetic-fcfs', servers=2, jobs=jobs, service_delay_s=0.5)
+        directory, _ = run(spec, self.root)
+        report = (directory / 'report.html').read_text()
+        self.assertEqual(report.count('<rect '), 200)
+        self.assertIn('1 omitted', report)
+        self.assertIn('Server 0', report)
+        self.assertIn('Server 1', report)
+        self.assertIn('j200</th>', report)
+        # Exercise the presentation layer with hostile text without accepting it as input.
+        csv_path = directory / 'schedule.csv'
+        csv_path.write_text(csv_path.read_text().replace('j000', '<script>&'))
+        view = timeline(directory, spec)
+        self.assertNotIn('<script>', view)
+        self.assertIn('&lt;script&gt;&amp;', view)
+        with self.assertRaises(ContractError):
+            inspect(directory)
+
+    def test_incomplete_attempt_has_no_timeline(self):
+        from unittest.mock import patch
+        with patch('subprocess.Popen', side_effect=OSError('unavailable')):
+            directory, _ = run(sealed('synthetic-fcfs'), self.root)
+        self.assertNotIn('<svg', (directory / 'report.html').read_text())
+        self.assertEqual(inspect(directory)['execution_state'], 'FAILED')
+
 if __name__=='__main__':unittest.main()
