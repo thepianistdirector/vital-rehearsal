@@ -1,5 +1,4 @@
 # Vital Rehearsal
-
 [One-command offline demo](docs/QUICKSTART.md) · [Glossary](docs/GLOSSARY.md)
 
 ![Stylised heart and lung circulation loops sending a pressure waveform into a sealed glass evidence cube](docs/assets/cover.png)
