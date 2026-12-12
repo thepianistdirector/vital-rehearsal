@@ -10,10 +10,61 @@ QUESTIONS = {
     'derivative': ('check-expression', 'check-grid', 'check-units'),
     'capacity': ('check-refusals', 'check-wait', 'check-staffing'),
 }
-VERSION = 'vital-packet/1'
+VERSION = 'vital-packet/2'
+OMITTED = object()
+CAPACITY_UNITS = {'check-refusals': 'jobs', 'check-wait': 'h', 'check-staffing': 'staff-hours'}
 
 
-def prepare(case='derivative', select=None):
+def _wire_row(row):
+    # Only real-valued observations may lose a trailing .0 in a JSON client.
+    # Keep counts, indices, booleans and all other fields type-sensitive.
+    if not isinstance(row, dict):
+        return row
+    result = {}
+    for key, value in row.items():
+        if key in ('baseline', 'extra_site', 'longer_hours'):
+            value = _wire_row(value)
+        elif (key in ('time_s', 'pressure_mmHg', 'encoded', 'analytic', 'difference', 'mean_wait_h')
+              and type(value) is float and value.is_integer() and abs(value) < 2**53):
+            value = int(value)
+        result[key] = value
+    return result
+
+
+def packet_body(packet):
+    if not isinstance(packet, dict) or packet.get('schema') != VERSION:
+        raise ContractError('Unsupported packet version. Export a fresh selection with this build.')
+    body = {k: v for k, v in packet.items() if k != 'revision'}
+    evidence = body.get('evidence')
+    if isinstance(evidence, dict) and isinstance(evidence.get('rows'), list):
+        body['evidence'] = {**evidence, 'rows': [_wire_row(row) for row in evidence['rows']]}
+    return body
+
+
+def check_review(case, review):
+    if (not isinstance(review, dict) or set(review) != {'question', 'note'}
+            or review['question'] not in ('open', *QUESTIONS[case])
+            or not isinstance(review['note'], str) or len(review['note']) > 400
+            or any(not c.isprintable() for c in review['note'])):
+        raise ContractError('Use an allowed question and up to 400 printable characters.')
+
+
+def check_metadata(body):
+    parent = body['parent']
+    if parent is not None and (not isinstance(parent, str) or len(parent) != 64
+                               or any(c not in '0123456789abcdef' for c in parent)):
+        raise ContractError('Expected a parent revision digest or null.')
+    check_review(body['case'], body['review'])
+
+
+def review_unit(case, question):
+    if case == 'derivative':
+        return 'mmHg/s'
+    return CAPACITY_UNITS['check-refusals' if question == 'open' else question]
+
+
+
+def prepare(case='derivative', select=OMITTED):
     """Prepare only the selected rows from a fixed educational example."""
     from .atlas import compare
     from .capacity import compare_capacity
@@ -26,11 +77,11 @@ def prepare(case='derivative', select=None):
     elif case == 'capacity':
         result = compare_capacity()
         rows = result.pop('cases')
-        unit = 'h'
+        unit = CAPACITY_UNITS.copy()
         context = {k: result[k] for k in ('assumptions', 'criterion', 'limitation', 'coupling')}
     else:
         raise ContractError('Choose derivative or capacity.')
-    if select is None:
+    if select is OMITTED:
         select = [0]
     if (not isinstance(select, list) or not 1 <= len(select) <= 20
             or any(type(i) is not int or not 0 <= i < len(rows) for i in select)
@@ -38,7 +89,7 @@ def prepare(case='derivative', select=None):
         raise ContractError('Select 1 to 20 distinct, valid zero-based row indices.')
     body = {
         'schema': VERSION, 'case': case, 'unit': unit, 'select': select,
-        'evidence': {**context, 'rows': [rows[i] for i in select]},
+        'evidence': {**context, 'rows': [_wire_row(rows[i]) for i in select]},
         'review': {'question': 'open', 'note': ''}, 'parent': None,
     }
     packet = {**body, 'revision': digest(canonical_json(body))}
@@ -46,13 +97,12 @@ def prepare(case='derivative', select=None):
 
 
 def suggestion(packet, question, note=''):
-    return dict(base=packet['revision'], unit=packet['unit'], question=question, note=note)
+    return dict(base=packet['revision'], unit=review_unit(packet['case'], question),
+                question=question, note=note)
 
 
 def _revision(packet, proposal):
-    if not isinstance(packet, dict) or packet.get('schema') != VERSION:
-        raise ContractError('Unsupported review packet.')
-    body = {k: v for k, v in packet.items() if k != 'revision'}
+    body = packet_body(packet)
     revision = digest(canonical_json(body))
     if packet.get('revision') != revision:
         raise ContractError('Changed packet. Recover the prior file and edit a proposal instead.')
@@ -66,17 +116,13 @@ def _revision(packet, proposal):
     if set(expected) != set(packet) or any(canonical_json(body[k]) != canonical_json(expected[k])
                                            for k in ('evidence', 'unit')):
         raise ContractError('Evidence differs from the pinned example. Keep both copies for review.')
-    if proposal['unit'] != expected['unit']:
-        raise ContractError(f"Wrong unit. Expected {expected['unit']}.")
-    review = body.get('review')
-    if not isinstance(review, dict) or set(review) != {'question', 'note'}:
-        raise ContractError('Missing current review.')
+    check_metadata(body)
+    review = body['review']
     next_review = {k: proposal[k] for k in ('question', 'note')}
-    for item in (review, next_review):
-        if (item['question'] not in ('open', *QUESTIONS[body['case']])
-                or not isinstance(item['note'], str) or len(item['note']) > 400
-                or any(not c.isprintable() for c in item['note'])):
-            raise ContractError('Use an allowed question and up to 400 printable characters.')
+    check_review(body['case'], next_review)
+    expected_unit = review_unit(body['case'], proposal['question'])
+    if proposal['unit'] != expected_unit:
+        raise ContractError(f"Wrong unit. Expected {expected_unit}.")
     if review == next_review:
         raise ContractError('Proposal contains no changes.')
     updated = {**body, 'review': next_review, 'parent': revision}
@@ -125,8 +171,9 @@ def export(output, case, selection):
 Read packet.json for assumptions and observations.csv for selected rows.
 The packet is authoritative. Check its revision with the sender separately.
 Only edit proposal.json. Choose a question from {', '.join(QUESTIONS[case])}.
-Add a short plain-text note with no personal information. Keep the unit and
-base unchanged. Return the proposal for a human to preview. A hash cannot
+Match the question to the unit. Use mmHg/s for derivatives, jobs for refusals,
+h for mean wait and staff-hours for staffing. Add a short plain-text note
+with no personal information. Keep the base unchanged. Return the proposal for a human to preview. A hash cannot
 authenticate the sender. This exercise provides no clinical evidence.
 """)
     if case == 'derivative':
