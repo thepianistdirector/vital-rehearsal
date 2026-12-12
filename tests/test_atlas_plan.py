@@ -49,3 +49,35 @@ class AtlasPlanTests(unittest.TestCase):
                 errors = []
                 check_horizons(plan, errors)
                 self.assertIn('longTermChecks', str(errors))
+
+    def test_reject_malformed_quarters_before_rendering(self):
+        import sys
+        sys.path.insert(0, str(ROOT / 'tools'))
+        self.addCleanup(sys.path.pop, 0)
+        from validate_plan import check_horizons
+        plan = json.loads((ROOT / 'plan/tasks.json').read_text())
+        vision = plan['vision']
+        quarters = vision.pop('quarters')
+
+        def rejected():
+            errors = []
+            check_horizons(plan, errors)
+            self.assertIn('vision.quarters', str(errors))
+
+        rejected()
+        for malformed in (None, {}, quarters[:3], quarters * 2, [None] * 4):
+            with self.subTest(shape=type(malformed)):
+                vision['quarters'] = malformed
+                rejected()
+        vision['quarters'] = quarters
+        for key in ('id', 'title', 'waves', 'ships', 'userCapability', 'observableOutcomes'):
+            saved = quarters[-1].pop(key)
+            with self.subTest(key=key):
+                rejected()
+                for value in (None, ' ', [], ['ok', ' '], [False]):
+                    quarters[-1][key] = value
+                    rejected()
+            quarters[-1][key] = saved
+        errors = []
+        check_horizons(plan, errors)
+        self.assertEqual(errors, [])
