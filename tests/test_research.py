@@ -26,6 +26,22 @@ class Research(unittest.TestCase):
         self.assertEqual(proc.returncode, status, proc.stdout + proc.stderr)
         return json.loads(proc.stdout)
 
+    def test_inspection_bounds_names_and_rejects_non_object_studies(self):
+        from vital_rehearsal.research import manifest
+        spec = sealed("synthetic-fcfs")
+        directory, _ = run(spec, self.root)
+        path = directory / "manifest.json"
+        expected = manifest(directory)
+        expected.update({str(i) + "x" * 2000: "bogus" for i in range(100)})
+        path.write_text(json.dumps(expected))
+        reason = self.inspect_cli(directory, 2)["reason"]
+        self.assertIn("missing", reason)
+        self.assertIn("100", reason)
+        self.assertLess(len(reason), 2048)
+        (directory / "study.json").write_text(json.dumps(list(spec.items())))
+        path.write_text(json.dumps(manifest(directory)))
+        self.assertEqual(self.inspect_cli(directory, 2)["code"], "VR-E001")
+
     def test_inspection_classifies_changes_by_sorted_filename_only(self):
         directory, _ = run(sealed('synthetic-fcfs'), self.root)
         for name in ['z.txt', 'a.txt', 'schedule.csv', 'report.html']:
@@ -108,21 +124,5 @@ class Research(unittest.TestCase):
         other=Path(json.loads(p.stdout)['bundle'])
         self.assertEqual((directory/'schedule.csv').read_bytes(),(other/'schedule.csv').read_bytes())
 
-
-    def test_inspection_bounds_names_and_rejects_non_object_studies(self):
-        from vital_rehearsal.research import manifest
-        spec = sealed("synthetic-fcfs")
-        directory, _ = run(spec, self.root)
-        path = directory / "manifest.json"
-        expected = manifest(directory)
-        expected.update({str(i) + "x" * 2000: "bogus" for i in range(100)})
-        path.write_text(json.dumps(expected))
-        reason = self.inspect_cli(directory, 2)["reason"]
-        self.assertIn("missing", reason)
-        self.assertIn("100", reason)
-        self.assertLess(len(reason), 2048)
-        (directory / "study.json").write_text(json.dumps(list(spec.items())))
-        path.write_text(json.dumps(manifest(directory)))
-        self.assertEqual(self.inspect_cli(directory, 2)["code"], "VR-E001")
 
 if __name__=='__main__':unittest.main()
