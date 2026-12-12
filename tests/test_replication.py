@@ -72,8 +72,11 @@ class ReplicationTests(unittest.TestCase):
                 with self.assertRaises(ContractError):
                     self.check()
 
-    def test_integer_spelling_of_zero_is_interoperable(self):
-        self.packet['evidence']['rows'][0]['time_s'] = 0
+    def test_float_spelling_of_zero_keeps_the_original_revision(self):
+        row = self.packet['evidence']['rows'][0]
+        self.assertIs(type(row['time_s']), int)
+        self.assertEqual(row['time_s'], 0)
+        row['time_s'] = 0.0
         receipt = self.check()
         self.assertEqual(receipt['state'], 'MATCH')
         self.assertIn('version', receipt['runtime'])
