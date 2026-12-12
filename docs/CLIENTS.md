@@ -6,7 +6,7 @@ The same operation registry powers the CLI, Python functions, the byte API and t
 .venv/bin/python -I vital-rehearsal atlas mcp
 ```
 
-Use the absolute interpreter as the client command and the following arguments in order: `-I`, the absolute path to vital-rehearsal or its packaged zipapp, `atlas`, `mcp`. Clients must support JSON-RPC over standard input and output. Negotiate 2025-06-18, 2025-03-26 or 2024-11-05. Supply a protocol version, a capabilities object and a client name and version. Send the initialized notification, then list tools. One UTF-8 JSON message per line, up to 1 MiB excluding the LF or CRLF delimiter.
+Use the absolute interpreter as the client command and the following arguments in order: `-I`, the absolute path to vital-rehearsal or its packaged zipapp, `atlas`, `mcp`. Clients must support JSON-RPC over standard input and output. Negotiate 2025-06-18, 2025-03-26 or 2024-11-05. Supply a protocol version, a capabilities object and a client name and version. Send the initialized notification, then list tools. One UTF-8 JSON message per line, up to 1 MiB including the newline.
 
 For an embedded client with src on its Python import path:
 

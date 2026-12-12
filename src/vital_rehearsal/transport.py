@@ -112,15 +112,13 @@ class Session:
 def serve():
     session = Session()
     source = sys.stdin.buffer
-    while raw := source.readline(MAX_JSON_BYTES + 3):
-        # The LF or CRLF delimiter is outside the JSON payload budget.
-        payload = raw.removesuffix(b'\n').removesuffix(b'\r') if raw.endswith(b'\n') else raw
-        if len(payload) > MAX_JSON_BYTES:
+    while raw := source.readline(MAX_JSON_BYTES + 1):
+        if len(raw) > MAX_JSON_BYTES:
             while raw and not raw.endswith(b'\n'):
-                raw = source.readline(MAX_JSON_BYTES + 3)
+                raw = source.readline(MAX_JSON_BYTES + 1)
             response = _error(None, -32700, 'Request too large.')
         else:
-            response = session.reply(payload)
+            response = session.reply(raw)
         if response is not None:
             print(json.dumps(response, allow_nan=False), flush=True)
     return 0
