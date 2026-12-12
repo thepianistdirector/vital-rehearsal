@@ -106,3 +106,16 @@ class AtlasPlanTests(unittest.TestCase):
             self.assertNotIn('Traceback', result.stderr)
             for view in views:
                 self.assertEqual(view.read_text(), 'prior view')
+
+    def test_callable_projections_reject_a_misplaced_milestone(self):
+        import sys
+        sys.path.insert(0, str(ROOT / 'tools'))
+        self.addCleanup(sys.path.pop, 0)
+        from render_plan import public_roadmap, render
+        plan = json.loads((ROOT / 'plan/tasks.json').read_text())
+        quarters = plan['vision']['quarters']
+        quarters[1], quarters[2] = quarters[2], quarters[1]
+        for project, value in [(public_roadmap, plan['vision']), (render, plan)]:
+            with self.subTest(projection=project.__name__):
+                with self.assertRaisesRegex(ValueError, 'Q2'):
+                    project(value)
