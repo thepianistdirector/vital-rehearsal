@@ -119,6 +119,22 @@ def check_intervals(rows, spec):
         free[server] = finish
 
 
+def check_queue_metrics(metrics, rows):
+    """Reconcile the worker summary with the validated CSV before displaying it."""
+    if type(metrics.get('jobs')) is not int or metrics['jobs'] != len(rows):
+        raise ContractError('Queue metric jobs must match the schedule count.')
+    waits = [float(row['wait_s']) for row in rows]
+    expected = {
+        'mean_wait_s': sum(waits) / len(rows),
+        'max_wait_s': max(waits),
+        'makespan_s': max(float(row['finish_s']) for row in rows),
+    }
+    for name, value in expected.items():
+        reported = metrics.get(name)
+        if type(reported) not in (int, float) or reported != value:
+            raise ContractError(f'Queue metric {name} does not match the schedule.')
+
+
 def timeline(directory, spec, rows=None):
     """Show the worker's recorded intervals without recomputing a schedule."""
     if rows is None:
@@ -272,10 +288,10 @@ def run(spec,output):
                     if spec['model'] == 'synthetic-fcfs':
                         if (reply['execution_state'] != 'COMPLETED'
                                 or reply['conclusion'] != 'SYNTHETIC_SCHEDULE_ONLY'
-                                or 'comparison' in reply or not isinstance(reply.get('metrics'), dict)
-                                or reply['metrics'].get('jobs') != len(spec['jobs'])):
+                                or 'comparison' in reply or not isinstance(reply.get('metrics'), dict)):
                             raise ContractError('Invalid queue worker reply.')
                         rows = schedule_rows(directory, spec)
+                        check_queue_metrics(reply['metrics'], rows)
                     result = reply
                 except (ContractError, ValueError, csv.Error, OSError) as exc:
                     result['error'] = f'Invalid worker output. {str(exc)[:200]}'
