@@ -39,9 +39,12 @@ def _case(arrivals):
     }
 
 
-def compare_capacity(arrival_hours=None):
+_DEFAULT = object()
+
+
+def compare_capacity(arrival_hours=_DEFAULT):
     """Contrast an extra site and longer hours on the same fictional demand."""
-    if arrival_hours is None:
+    if arrival_hours is _DEFAULT:
         cases = [_case([0] * 6), _case([8] * 6)]
     else:
         if (not isinstance(arrival_hours, list) or not 1 <= len(arrival_hours) <= 96

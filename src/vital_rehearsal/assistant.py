@@ -4,7 +4,7 @@ from math import sqrt
 import re
 
 from .contracts import ContractError
-from .exchange import QUESTIONS, prepare, suggestion
+from .exchange import OMITTED, QUESTIONS, prepare, review_unit, suggestion
 
 # A small inspectable nearest-neighbor classifier over labelled example phrases.
 EXAMPLES = {
@@ -31,8 +31,8 @@ def _similarity(left, right):
     return sum(left[k] * right[k] for k in left.keys() & right.keys()) / norm if norm else 0
 
 
-def suggest(prompt, case='derivative', select=None):
-    """Retrieve a bounded review question and ground it in the first selected row."""
+def suggest(prompt, case='derivative', select=OMITTED):
+    """Retrieve a bounded review question and ground it in the selected evidence."""
     if not isinstance(prompt, str) or not 1 <= len(prompt) <= 240 or not prompt.isprintable():
         raise ContractError('Use a short, printable question about a built-in example.')
     packet = prepare(case, select)['packet']
@@ -45,15 +45,16 @@ def suggest(prompt, case='derivative', select=None):
     if score < 0.15 or score - ranked[-2][0] < 0.05 or label not in QUESTIONS[case]:
         return {'state': 'ABSTAIN', 'available': list(QUESTIONS[case])}
 
-    row = packet['evidence']['rows'][0]
+    rows = packet['evidence']['rows']
+    row = max(rows, key=lambda r: abs(r['difference'])) if label == 'check-grid' else rows[0]
     if case == 'derivative':
         observation = {k: row[k] for k in ('index', 'time_s', 'encoded', 'analytic', 'difference')}
-        observation['unit'] = packet['unit']
     else:
         field = {'check-refusals': 'refused', 'check-wait': 'mean_wait_h',
                  'check-staffing': 'staff_hours'}[label]
         observation = {k: row[k][field] for k in ('baseline', 'extra_site', 'longer_hours')}
         observation.update(field=field, index=packet['select'][0])
+    observation['unit'] = review_unit(case, label)
     return {
         'state': 'PROPOSED', 'method': 'local phrase retrieval/1',
         'similarity': round(score, 4), 'observation': observation,
