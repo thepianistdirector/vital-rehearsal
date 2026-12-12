@@ -119,3 +119,19 @@ class AtlasPlanTests(unittest.TestCase):
             with self.subTest(projection=project.__name__):
                 with self.assertRaisesRegex(ValueError, 'Q2'):
                     project(value)
+
+    def test_imported_projection_matches_the_checked_public_view(self):
+        import subprocess
+        import sys
+        script = """
+import json
+from pathlib import Path
+from tools.render_plan import public_roadmap
+plan = json.loads(Path('plan/tasks.json').read_text())
+print(json.dumps(public_roadmap(plan['vision'])))
+"""
+        result = subprocess.run([sys.executable, '-c', script], cwd=ROOT, text=True,
+                                capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout),
+                         json.loads((ROOT / 'tanduna/roadmap.json').read_text()))
