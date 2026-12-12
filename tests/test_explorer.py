@@ -45,3 +45,13 @@ class ExplorerTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn('REJECTED', result.stdout)
             self.assertEqual(path.read_text(), 'keep')
+
+    def test_download_quantity_is_available_in_the_unit_picker(self):
+        with temporary_directory() as directory:
+            path = Path(directory) / 'report.html'
+            self.assertEqual(self.generate(path).returncode, 0)
+            html = path.read_text()
+            data = json.loads(html.split('<script type="application/json" id="data">')[1]
+                              .split('</script>')[0])
+            self.assertEqual(data['proposals']['capacity'][1]['unit'], 'jobs')
+            self.assertIn('<option>jobs</option>', html)
