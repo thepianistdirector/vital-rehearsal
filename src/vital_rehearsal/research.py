@@ -98,6 +98,7 @@ def schedule_rows(directory, spec):
         rows.append(row)
     if not rows or len(rows) != len(spec['jobs']):
         raise ContractError('Incomplete schedule.')
+    check_intervals(rows, spec)
     return rows
 
 
@@ -111,7 +112,7 @@ def check_intervals(rows, spec):
         arrival = job['arrival_s']
         start = max(free[server], arrival)
         finish = start + job['service_s'] + spec['service_delay_s']
-        if (row['id'] != job['id'] or int(row['server']) != server
+        if (row['id'] != job['id'] or row['server'] != str(server)
                 or float(row['arrival_s']) != arrival or float(row['start_s']) != start
                 or float(row['finish_s']) != finish or float(row['wait_s']) != start - arrival):
             raise ContractError(f"Schedule differs from the study at {job['id']}.")
@@ -275,7 +276,6 @@ def run(spec,output):
                                 or reply['metrics'].get('jobs') != len(spec['jobs'])):
                             raise ContractError('Invalid queue worker reply.')
                         rows = schedule_rows(directory, spec)
-                        check_intervals(rows, spec)
                     result = reply
                 except (ContractError, ValueError, csv.Error, OSError) as exc:
                     result['error'] = f'Invalid worker output. {str(exc)[:200]}'

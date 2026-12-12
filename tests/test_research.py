@@ -100,7 +100,7 @@ class Research(unittest.TestCase):
             schedule_rows(directory, spec)
 
     def test_timeline_two_servers_cap_and_escaping(self):
-        from vital_rehearsal.research import timeline
+        from vital_rehearsal.research import schedule_rows, timeline
         jobs = [{'id': f'j{i:03}', 'arrival_s': 0, 'service_s': 1} for i in range(201)]
         spec = sealed('synthetic-fcfs', servers=2, jobs=jobs, service_delay_s=0.5)
         directory, _ = run(spec, self.root)
@@ -113,7 +113,10 @@ class Research(unittest.TestCase):
         # Exercise the presentation layer with hostile text without accepting it as input.
         csv_path = directory / 'schedule.csv'
         csv_path.write_text(csv_path.read_text().replace('j000', '<script>&'))
-        view = timeline(directory, spec)
+        with self.assertRaises(ContractError):
+            schedule_rows(directory, spec)
+        with csv_path.open(newline='') as stream:
+            view = timeline(directory, spec, rows=list(csv.DictReader(stream)))
         self.assertNotIn('<script>', view)
         self.assertIn('&lt;script&gt;&amp;', view)
         with self.assertRaises(ContractError):
