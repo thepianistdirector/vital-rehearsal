@@ -71,7 +71,7 @@ class TransportTests(unittest.TestCase):
 
     def test_oversized_line_is_drained_before_the_next_request(self):
         ping = json.dumps(request(1, 'ping')).encode()
-        exact = ping.ljust(transport.MAX_JSON_BYTES)
+        exact = ping.ljust(transport.MAX_JSON_BYTES - 1)
         sep = bytes([10])
         proc = subprocess.run([sys.executable, '-I', ROOT / 'vital-rehearsal', 'atlas', 'mcp'],
                               input=sep.join([exact, exact+b' ', exact*3, ping])+sep,
