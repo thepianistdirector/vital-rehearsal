@@ -4,10 +4,10 @@
   "contractVersion": "tanduna-v1-research-20260908-vital-rehearsal",
   "stateAuthority": "tasks.json",
   "evidenceAuthority": "../STATUS.md",
-  "objective": "Help a learner reproduce one number offline, explain its units and assumptions, and show what would make the result unreliable.",
+  "objective": "Build an open atlas where a disagreement between mathematical models can be located, reproduced and challenged. Give planners a separate way to compare fictional service capacity.",
   "vision": {
-    "purpose": "A reviewer should be able to start at one reported value, find the row that produced it, read the assumptions and repeat the arithmetic. A learner should also see why two solvers can agree on a flawed equation.",
-    "twelveMonthNorthStar": "By November 2027, aim for a first verified queue replay in under five minutes on a prepared Linux machine. Record the environment, elapsed time, failures and independent receipts. Compare numerical outputs under declared criteria and keep attempt IDs, times and costs separate.",
+    "purpose": "By 2036, research groups worldwide can challenge published mathematical accounts of physiology and disease in an open atlas. For every disagreement, trace the quantity to equations, assumptions and applicability limits. Share counterexamples and unanswered questions. In a separate capacity lab, compare fictional queues without using patient data or making medical decisions.",
+    "twelveMonthNorthStar": "By 30 November 2027, aim to replay three independently reviewed, rights-cleared mathematical models and seeded synthetic cohorts offline from one archive. Verify units, quantity kinds and reference frames. List unsupported cases and retain failures. Require an independent reproduction receipt for each model. A first queue replay in under five minutes on a prepared Linux machine is an onboarding target.",
     "whatMustBeTrue": [
       "Stable 1.0 requires clean packaged CI reproduction, versioned applicability cards, strict unit and quantity checks, qualified interpretation review and external reproduction.",
       "Keep unsupported inputs out of workers. Preserve failed attempts, sealed protocols, rights notices and the original evaluator.",
@@ -16,71 +16,74 @@
     "quarters": [
       {
         "id": "Q1",
-        "title": "Replay one value and challenge it",
+        "title": "Trace a wait and a disputed derivative",
         "waves": "Waves 101–108",
         "ships": "A guided replay, applicability checks, source records and explicit units.",
-        "userCapability": "A student checks a queue wait by hand, then identifies a wrong unit and a changed file before trusting a report.",
+        "userCapability": "A learner replays the queue and one published encoding offline, catches a unit error and preserves a corrected explanation.",
         "observableOutcomes": [
-          "Dec 8–21 · Reproduce a wait. Check setup, run the queue, verify 2.75 s and identify a changed file. A rejected draft should name the field and a fix.",
-          "Dec 22–Jan 4 · Find the limits. Display the pinned card. Distinguish an unsupported request, a boundary warning and an old revision with a replay path.",
-          "Jan 5–18 · Catch a wrong unit. Trace a CSV column to its quantity. Refuse a wrong frame even with matching units and expose conversion error separately.",
-          "Jan 19–Feb 1 · Account for each file. Inspect an export with its notices intact. Change a source copy and identify its failed derivation check.",
-          "Feb 2–15 · Explain a disagreement. Compare two sealed reruns, isolate a changed column and keep timed-out attempts in the count.",
-          "Feb 16–Mar 1 · Check a schedule by hand. Match a five-job example to an independent calculation. Show ties, capacity, abandonment, observation windows and all seeds."
+          "Dec 8–21 · Reopen a fictional queue. Verify a 2.75 s mean. Reject an agent’s wrong unit and recover a human correction without losing the original.",
+          "Dec 22–Jan 4 · Declare the limits. Trace a claim to a versioned model card. Check an unsupported transition and an explicit boundary warning.",
+          "Jan 5–18 · Reject incompatible quantities. Refuse a mismatched unit, reference frame or quantity kind. Keep conversion errors separate.",
+          "Jan 19–Feb 1 · Reproduce a reference output. Use the pinned source and notices. Recompute one row and keep a candidate on HOLD when evidence is missing.",
+          "Feb 2–15 · Identify the source of drift. Change a library label, then a value in a copy. Distinguish the two outcomes and retain failed attempts.",
+          "Feb 16–Mar 1 · Hand off a disagreement. Give another reviewer a minimal archive. Recompute both a queue row and a disputed derivative. Record any difference."
         ]
       },
       {
         "id": "Q2",
-        "title": "Compare models without moving the goalposts",
+        "title": "Challenge a second model",
         "waves": "Waves 109, 113–114",
-        "ships": "Three rights-cleared mathematical examples if admitted, separate sensitivity and confirmation protocols, and standalone STRESS-DES queue reporting.",
-        "userCapability": "A class compares solver differences with parameter sensitivity. A reviewer can count every failed trial and see which conclusions change.",
+        "ships": "A documented second-model decision, separate sensitivity and confirmation protocols, and a common comparison contract.",
+        "userCapability": "By May 2027, compare a second candidate with the admitted example under declared conditions, or explain why comparison is unsupported. Keep solver spread separate from sensitivity and held-out confirmation.",
         "observableOutcomes": [
-          "Run the same offline checks for three admitted examples. Show HOLD and missing rights for any candidate that fails admission.",
+          "Verify rights, card revision and unit contracts before comparison. Keep missing evidence on HOLD. Track progress toward three reviewed models without counting candidates.",
           "Seal the sampling grid before execution. Report the spread, solver differences and failed count separately.",
           "Reject an overlapping calibration and confirmation split using disposable synthetic fixtures. Leave frozen evidence unchanged.",
-          "Match transport, service and wait totals to a hand calculation and account for every replication seed."
+          "Match transport, service and wait totals to a hand calculation and account for every replication seed.",
+          "Repeat the same challenge in two agent clients. Compare units, revision and refusal codes. Keep calibration and confirmation disjoint."
         ]
       },
       {
         "id": "Q3",
-        "title": "Account for every synthetic case",
+        "title": "Compare capacity and replay synthetic cohorts",
         "waves": "Waves 110–112",
-        "ships": "A reproducible synthetic cohort ledger and an explicit review gate for any proposed one-way mapping.",
-        "userCapability": "A reviewer can replay a seeded class exercise and explain each exclusion. Queue and equation examples stay separate while review is pending.",
+        "ships": "Standalone synthetic capacity comparisons, a reproducible cohort ledger and a qualified review gate for any proposed mapping.",
+        "userCapability": "By August 2027, compare extra sites with longer hours on identical fictional demand. Independently replay seeded synthetic cohorts and account for refusals and failed cases. No linkage without qualified review.",
         "observableOutcomes": [
           "Recreate the same ordered cases from a sealed seed and reconcile proposed, infeasible, rejected, failed and completed counts.",
           "Show paired differences and missing pairs without treating a perturbation range as a probability distribution.",
-          "Refuse any unreviewed mapping. A future review would require a named version, documented units, limits and a separate decision."
+          "Refuse any unreviewed mapping. A future review would require a named version, documented units, limits and a separate decision.",
+          "Compare fictional opening hours and sites across demand patterns. Report waits, refusals and staff hours separately. Switch agents midway and complete one handoff offline."
         ]
       },
       {
         "id": "Q4",
-        "title": "Hand the lesson to another classroom",
+        "title": "Reproduce the archive independently",
         "waves": "Waves 115–127",
-        "ships": "A portable replay kit, a documented exchange subset and an independent verification worksheet.",
-        "userCapability": "A second reader can inspect the archive on a clean machine and document any divergence without the author’s notebook.",
+        "ships": "An offline archive with pinned model revisions, cohort seeds, unit declarations, failure logs and a documented exchange subset.",
+        "userCapability": "By November 2027, an independent reviewer can replay all three models on a clean machine, check each observable against its declared criterion and report every difference.",
         "observableOutcomes": [
           "Round-trip the supported COMBINE/OMEX and SED-ML subset. Reject unsupported semantics with an explanation.",
           "Verify all notices and checksums offline, then compare each reported value against its declared criterion.",
-          "Seek one independent reproduction receipt with platform, version, inputs and failures. Keep this gate pending until evidence exists."
+          "Require a receipt per model with archive hash, model revision, environment, command, tolerances, discrepancies and failures. Keep missing receipts pending.",
+          "Ask an independent contributor to extend one case through the agent interface and reproduce it from the portable files. Record unresolved differences."
         ]
       }
     ],
     "horizons": {
-      "summary": "Start with a fictional queue. Twelve jobs arrive one second apart and each takes 1.5 seconds. Can you explain the 2.75 second mean wait? Then compare two methods on the same published equations. The checkout includes both examples, sealed studies and offline inspection. Everything below is a target. The six demonstrations group existing Tanduna work across publications. See the [quest map](docs/QUESTS.md) for dependencies.",
+      "summary": "Today the checkout can rerun one published encoding and a separate synthetic queue. Use the queue to learn the evidence trail. These targets build toward independent replication. The [six demonstrations](docs/QUESTS.md) reconcile existing work across publications. The [atlas guide](docs/ATLAS.md) describes the proposed human and agent workflow.",
       "nextThreeMonths": [
         {
           "month": "December 2026",
           "paragraph": "Follow one value from the input through the report. Check which assumptions the model permits.",
           "waves": [
             {
-              "name": "Dec 8–21 · Reproduce a wait",
-              "outcome": "Check setup, run the queue, verify 2.75 s and identify a changed file. A rejected draft should name the field and a fix."
+              "name": "Dec 8–21 · Reopen a fictional queue",
+              "outcome": "Verify a 2.75 s mean. Reject an agent’s wrong unit and recover a human correction without losing the original."
             },
             {
-              "name": "Dec 22–Jan 4 · Find the limits",
-              "outcome": "Display the pinned card. Distinguish an unsupported request, a boundary warning and an old revision with a replay path."
+              "name": "Dec 22–Jan 4 · Declare the limits",
+              "outcome": "Trace a claim to a versioned model card. Check an unsupported transition and an explicit boundary warning."
             }
           ]
         },
@@ -89,12 +92,12 @@
           "paragraph": "Reject incompatible quantities, then verify the origin and licence of the files used.",
           "waves": [
             {
-              "name": "Jan 5–18 · Catch a wrong unit",
-              "outcome": "Trace a CSV column to its quantity. Refuse a wrong frame even with matching units and expose conversion error separately."
+              "name": "Jan 5–18 · Reject incompatible quantities",
+              "outcome": "Refuse a mismatched unit, reference frame or quantity kind. Keep conversion errors separate."
             },
             {
-              "name": "Jan 19–Feb 1 · Account for each file",
-              "outcome": "Inspect an export with its notices intact. Change a source copy and identify its failed derivation check."
+              "name": "Jan 19–Feb 1 · Reproduce a reference output",
+              "outcome": "Use the pinned source and notices. Recompute one row and keep a candidate on HOLD when evidence is missing."
             }
           ]
         },
@@ -103,44 +106,44 @@
           "paragraph": "Reproduce a failure on a copy. Close the quarter with an independent check of a fictional schedule.",
           "waves": [
             {
-              "name": "Feb 2–15 · Explain a disagreement",
-              "outcome": "Compare two sealed reruns, isolate a changed column and keep timed-out attempts in the count."
+              "name": "Feb 2–15 · Identify the source of drift",
+              "outcome": "Change a library label, then a value in a copy. Distinguish the two outcomes and retain failed attempts."
             },
             {
-              "name": "Feb 16–Mar 1 · Check a schedule by hand",
-              "outcome": "Match a five-job example to an independent calculation. Show ties, capacity, abandonment, observation windows and all seeds."
+              "name": "Feb 16–Mar 1 · Hand off a disagreement",
+              "outcome": "Give another reviewer a minimal archive. Recompute both a queue row and a disputed derivative. Record any difference."
             }
           ]
         }
       ],
       "twelveMonths": [
         {
-          "quarter": "Q1 · Replay one value and challenge it",
-          "paragraph": "A student checks a queue wait by hand, then identifies a wrong unit and a changed file before trusting a report."
+          "quarter": "Q1 · Trace a wait and a disputed derivative",
+          "paragraph": "A learner replays the queue and one published encoding offline, catches a unit error and preserves a corrected explanation."
         },
         {
-          "quarter": "Q2 · Compare models without moving the goalposts",
-          "paragraph": "A class compares solver differences with parameter sensitivity. A reviewer can count every failed trial and see which conclusions change."
+          "quarter": "Q2 · Challenge a second model",
+          "paragraph": "By May 2027, compare a second candidate with the admitted example under declared conditions, or explain why comparison is unsupported. Keep solver spread separate from sensitivity and held-out confirmation."
         },
         {
-          "quarter": "Q3 · Account for every synthetic case",
-          "paragraph": "A reviewer can replay a seeded class exercise and explain each exclusion. Queue and equation examples stay separate while review is pending."
+          "quarter": "Q3 · Compare capacity and replay synthetic cohorts",
+          "paragraph": "By August 2027, compare extra sites with longer hours on identical fictional demand. Independently replay seeded synthetic cohorts and account for refusals and failed cases. No linkage without qualified review."
         },
         {
-          "quarter": "Q4 · Hand the lesson to another classroom",
-          "paragraph": "A second reader can inspect the archive on a clean machine and document any divergence without the author’s notebook."
+          "quarter": "Q4 · Reproduce the archive independently",
+          "paragraph": "By November 2027, an independent reviewer can replay all three models on a clean machine, check each observable against its declared criterion and report every difference."
         }
       ],
-      "threeYears": "By 2029, aim for two courses to exchange lessons and reproduce each other’s numbers from archived inputs. Count failures and record which versions still replay.",
-      "fiveYears": "By 2031, aim for an independently maintained teaching format with two compatible readers. Test both against the same public examples and preserve a migration path for older lessons.",
+      "threeYears": "By 2029, two independent groups can replay competing published models for the same quantity, identify incompatible domains and publish a counterexample another group can reproduce.",
+      "fiveYears": "By 2031, a network of groups across countries can exchange reviewed models, synthetic cohorts and fictional service calendars. Each exchange keeps its licence, declared limits, unsuccessful attempts and open questions.",
       "longTermChecks": [
         [
-          "Replay a previous version with its retained runner.",
-          "Compare two independent readers on the same fixtures, including deliberate errors."
+          "Exchange a synthetic calendar across two countries and explain when the preferred option changes.",
+          "Replay a cohort from pinned seeds on two independent readers."
         ],
         [
-          "Document two course-to-course replays with discrepancies.",
-          "Publish rights and provenance for each example before inclusion."
+          "Trace each disagreement to an equation or an explicit unresolved assumption.",
+          "Retain conflicting replications and the versions that produced them."
         ]
       ]
     }

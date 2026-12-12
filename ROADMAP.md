@@ -2,13 +2,13 @@
 
 Generated from [plan/tasks.json](plan/tasks.json); [TASKS.md](TASKS.md) contains the complete contracts. [STATUS.md](STATUS.md) separates implementation, automated results, scientific evidence, human review and public release.
 
-Help a learner reproduce one number offline, explain its units and assumptions, and show what would make the result unreliable.
+Build an open atlas where a disagreement between mathematical models can be located, reproduced and challenged. Give planners a separate way to compare fictional service capacity.
 
 **217 successor outcomes; 220 native-publication outcomes; 28 waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.
 
 ## Roadmap at a glance
 
-Start with a fictional queue. Twelve jobs arrive one second apart and each takes 1.5 seconds. Can you explain the 2.75 second mean wait? Then compare two methods on the same published equations. The checkout includes both examples, sealed studies and offline inspection. Everything below is a target. The six demonstrations group existing Tanduna work across publications. See the [quest map](docs/QUESTS.md) for dependencies.
+Today the checkout can rerun one published encoding and a separate synthetic queue. Use the queue to learn the evidence trail. These targets build toward independent replication. The [six demonstrations](docs/QUESTS.md) reconcile existing work across publications. The [atlas guide](docs/ATLAS.md) describes the proposed human and agent workflow.
 
 ### Next 3 months
 
@@ -16,46 +16,46 @@ Start with a fictional queue. Twelve jobs arrive one second apart and each takes
 
 Follow one value from the input through the report. Check which assumptions the model permits.
 
-- **Dec 8–21 · Reproduce a wait** — Check setup, run the queue, verify 2.75 s and identify a changed file. A rejected draft should name the field and a fix.
-- **Dec 22–Jan 4 · Find the limits** — Display the pinned card. Distinguish an unsupported request, a boundary warning and an old revision with a replay path.
+- **Dec 8–21 · Reopen a fictional queue** — Verify a 2.75 s mean. Reject an agent’s wrong unit and recover a human correction without losing the original.
+- **Dec 22–Jan 4 · Declare the limits** — Trace a claim to a versioned model card. Check an unsupported transition and an explicit boundary warning.
 
 #### January 2027
 
 Reject incompatible quantities, then verify the origin and licence of the files used.
 
-- **Jan 5–18 · Catch a wrong unit** — Trace a CSV column to its quantity. Refuse a wrong frame even with matching units and expose conversion error separately.
-- **Jan 19–Feb 1 · Account for each file** — Inspect an export with its notices intact. Change a source copy and identify its failed derivation check.
+- **Jan 5–18 · Reject incompatible quantities** — Refuse a mismatched unit, reference frame or quantity kind. Keep conversion errors separate.
+- **Jan 19–Feb 1 · Reproduce a reference output** — Use the pinned source and notices. Recompute one row and keep a candidate on HOLD when evidence is missing.
 
 #### February 2027
 
 Reproduce a failure on a copy. Close the quarter with an independent check of a fictional schedule.
 
-- **Feb 2–15 · Explain a disagreement** — Compare two sealed reruns, isolate a changed column and keep timed-out attempts in the count.
-- **Feb 16–Mar 1 · Check a schedule by hand** — Match a five-job example to an independent calculation. Show ties, capacity, abandonment, observation windows and all seeds.
+- **Feb 2–15 · Identify the source of drift** — Change a library label, then a value in a copy. Distinguish the two outcomes and retain failed attempts.
+- **Feb 16–Mar 1 · Hand off a disagreement** — Give another reviewer a minimal archive. Recompute both a queue row and a disputed derivative. Record any difference.
 
 ### 12 months
 
-**Q1 · Replay one value and challenge it.** A student checks a queue wait by hand, then identifies a wrong unit and a changed file before trusting a report.
+**Q1 · Trace a wait and a disputed derivative.** A learner replays the queue and one published encoding offline, catches a unit error and preserves a corrected explanation.
 
-**Q2 · Compare models without moving the goalposts.** A class compares solver differences with parameter sensitivity. A reviewer can count every failed trial and see which conclusions change.
+**Q2 · Challenge a second model.** By May 2027, compare a second candidate with the admitted example under declared conditions, or explain why comparison is unsupported. Keep solver spread separate from sensitivity and held-out confirmation.
 
-**Q3 · Account for every synthetic case.** A reviewer can replay a seeded class exercise and explain each exclusion. Queue and equation examples stay separate while review is pending.
+**Q3 · Compare capacity and replay synthetic cohorts.** By August 2027, compare extra sites with longer hours on identical fictional demand. Independently replay seeded synthetic cohorts and account for refusals and failed cases. No linkage without qualified review.
 
-**Q4 · Hand the lesson to another classroom.** A second reader can inspect the archive on a clean machine and document any divergence without the author’s notebook.
+**Q4 · Reproduce the archive independently.** By November 2027, an independent reviewer can replay all three models on a clean machine, check each observable against its declared criterion and report every difference.
 
 ### 3 years
 
-By 2029, aim for two courses to exchange lessons and reproduce each other’s numbers from archived inputs. Count failures and record which versions still replay.
+By 2029, two independent groups can replay competing published models for the same quantity, identify incompatible domains and publish a counterexample another group can reproduce.
 
 ### 5 years
 
-By 2031, aim for an independently maintained teaching format with two compatible readers. Test both against the same public examples and preserve a migration path for older lessons.
+By 2031, a network of groups across countries can exchange reviewed models, synthetic cohorts and fictional service calendars. Each exchange keeps its licence, declared limits, unsuccessful attempts and open questions.
 
 ## 12-Month Vision & Purpose
 
-A reviewer should be able to start at one reported value, find the row that produced it, read the assumptions and repeat the arithmetic. A learner should also see why two solvers can agree on a flawed equation.
+By 2036, research groups worldwide can challenge published mathematical accounts of physiology and disease in an open atlas. For every disagreement, trace the quantity to equations, assumptions and applicability limits. Share counterexamples and unanswered questions. In a separate capacity lab, compare fictional queues without using patient data or making medical decisions.
 
-By November 2027, aim for a first verified queue replay in under five minutes on a prepared Linux machine. Record the environment, elapsed time, failures and independent receipts. Compare numerical outputs under declared criteria and keep attempt IDs, times and costs separate.
+By 30 November 2027, aim to replay three independently reviewed, rights-cleared mathematical models and seeded synthetic cohorts offline from one archive. Verify units, quantity kinds and reference frames. List unsupported cases and retain failures. Require an independent reproduction receipt for each model. A first queue replay in under five minutes on a prepared Linux machine is an onboarding target.
 
 ### What Must Be True to Hit This Target
 
@@ -65,53 +65,56 @@ By November 2027, aim for a first verified queue replay in under five minutes on
 
 ## 12-Month Quarterly Arc (Q1–Q4)
 
-### Q1: Replay one value and challenge it (Waves 101–108)
+### Q1: Trace a wait and a disputed derivative (Waves 101–108)
 
 **Target deliverable** · A guided replay, applicability checks, source records and explicit units.
 
-**User outcome** · A student checks a queue wait by hand, then identifies a wrong unit and a changed file before trusting a report.
+**User outcome** · A learner replays the queue and one published encoding offline, catches a unit error and preserves a corrected explanation.
 
 **Acceptance checks**
-- Dec 8–21 · Reproduce a wait. Check setup, run the queue, verify 2.75 s and identify a changed file. A rejected draft should name the field and a fix.
-- Dec 22–Jan 4 · Find the limits. Display the pinned card. Distinguish an unsupported request, a boundary warning and an old revision with a replay path.
-- Jan 5–18 · Catch a wrong unit. Trace a CSV column to its quantity. Refuse a wrong frame even with matching units and expose conversion error separately.
-- Jan 19–Feb 1 · Account for each file. Inspect an export with its notices intact. Change a source copy and identify its failed derivation check.
-- Feb 2–15 · Explain a disagreement. Compare two sealed reruns, isolate a changed column and keep timed-out attempts in the count.
-- Feb 16–Mar 1 · Check a schedule by hand. Match a five-job example to an independent calculation. Show ties, capacity, abandonment, observation windows and all seeds.
+- Dec 8–21 · Reopen a fictional queue. Verify a 2.75 s mean. Reject an agent’s wrong unit and recover a human correction without losing the original.
+- Dec 22–Jan 4 · Declare the limits. Trace a claim to a versioned model card. Check an unsupported transition and an explicit boundary warning.
+- Jan 5–18 · Reject incompatible quantities. Refuse a mismatched unit, reference frame or quantity kind. Keep conversion errors separate.
+- Jan 19–Feb 1 · Reproduce a reference output. Use the pinned source and notices. Recompute one row and keep a candidate on HOLD when evidence is missing.
+- Feb 2–15 · Identify the source of drift. Change a library label, then a value in a copy. Distinguish the two outcomes and retain failed attempts.
+- Feb 16–Mar 1 · Hand off a disagreement. Give another reviewer a minimal archive. Recompute both a queue row and a disputed derivative. Record any difference.
 
-### Q2: Compare models without moving the goalposts (Waves 109, 113–114)
+### Q2: Challenge a second model (Waves 109, 113–114)
 
-**Target deliverable** · Three rights-cleared mathematical examples if admitted, separate sensitivity and confirmation protocols, and standalone STRESS-DES queue reporting.
+**Target deliverable** · A documented second-model decision, separate sensitivity and confirmation protocols, and a common comparison contract.
 
-**User outcome** · A class compares solver differences with parameter sensitivity. A reviewer can count every failed trial and see which conclusions change.
+**User outcome** · By May 2027, compare a second candidate with the admitted example under declared conditions, or explain why comparison is unsupported. Keep solver spread separate from sensitivity and held-out confirmation.
 
 **Acceptance checks**
-- Run the same offline checks for three admitted examples. Show HOLD and missing rights for any candidate that fails admission.
+- Verify rights, card revision and unit contracts before comparison. Keep missing evidence on HOLD. Track progress toward three reviewed models without counting candidates.
 - Seal the sampling grid before execution. Report the spread, solver differences and failed count separately.
 - Reject an overlapping calibration and confirmation split using disposable synthetic fixtures. Leave frozen evidence unchanged.
 - Match transport, service and wait totals to a hand calculation and account for every replication seed.
+- Repeat the same challenge in two agent clients. Compare units, revision and refusal codes. Keep calibration and confirmation disjoint.
 
-### Q3: Account for every synthetic case (Waves 110–112)
+### Q3: Compare capacity and replay synthetic cohorts (Waves 110–112)
 
-**Target deliverable** · A reproducible synthetic cohort ledger and an explicit review gate for any proposed one-way mapping.
+**Target deliverable** · Standalone synthetic capacity comparisons, a reproducible cohort ledger and a qualified review gate for any proposed mapping.
 
-**User outcome** · A reviewer can replay a seeded class exercise and explain each exclusion. Queue and equation examples stay separate while review is pending.
+**User outcome** · By August 2027, compare extra sites with longer hours on identical fictional demand. Independently replay seeded synthetic cohorts and account for refusals and failed cases. No linkage without qualified review.
 
 **Acceptance checks**
 - Recreate the same ordered cases from a sealed seed and reconcile proposed, infeasible, rejected, failed and completed counts.
 - Show paired differences and missing pairs without treating a perturbation range as a probability distribution.
 - Refuse any unreviewed mapping. A future review would require a named version, documented units, limits and a separate decision.
+- Compare fictional opening hours and sites across demand patterns. Report waits, refusals and staff hours separately. Switch agents midway and complete one handoff offline.
 
-### Q4: Hand the lesson to another classroom (Waves 115–127)
+### Q4: Reproduce the archive independently (Waves 115–127)
 
-**Target deliverable** · A portable replay kit, a documented exchange subset and an independent verification worksheet.
+**Target deliverable** · An offline archive with pinned model revisions, cohort seeds, unit declarations, failure logs and a documented exchange subset.
 
-**User outcome** · A second reader can inspect the archive on a clean machine and document any divergence without the author’s notebook.
+**User outcome** · By November 2027, an independent reviewer can replay all three models on a clean machine, check each observable against its declared criterion and report every difference.
 
 **Acceptance checks**
 - Round-trip the supported COMBINE/OMEX and SED-ML subset. Reject unsupported semantics with an explanation.
 - Verify all notices and checksums offline, then compare each reported value against its declared criterion.
-- Seek one independent reproduction receipt with platform, version, inputs and failures. Keep this gate pending until evidence exists.
+- Require a receipt per model with archive hash, model revision, environment, command, tolerances, discrepancies and failures. Keep missing receipts pending.
+- Ask an independent contributor to extend one case through the agent interface and reproduce it from the portable files. Record unresolved differences.
 
 The preserved original path is admission and rights → immutable study → real admitted adapter → independent source-based evaluation → durable bundles and recovery → qualified review → authorized public release → external public-artifact reproduction → native plan readback. The current finite v1.0 contract is docs/v1/CONTRACT.md; bounded exact-exposure numerical admission now supplements the original software control. Wave entry dependencies are integration prerequisites; each task’s explicit prerequisites govern work that may proceed independently.
 

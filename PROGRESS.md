@@ -2,6 +2,10 @@
 
 Current operational progress log. For the detailed historical release and scientific-gate ledger (required by `tools/validate_plan.py`), see [STATUS.md](STATUS.md). For owner-only gates, see [BLOCKERS.md](BLOCKERS.md).
 
+## 2026-12-12 — Atlas direction under review
+
+The [atlas](docs/ATLAS.md) keeps the queue as onboarding. The 2036 destination is a network of independently challengeable mathematical comparisons with separate synthetic capacity planning. All six [demonstrations](docs/QUESTS.md) preserve earlier quest IDs. A fresh project read found 47 published active quests and seven unpublished drafts. No new claim, accepted model, independent receipt or release is implied.
+
 ## 2026-12-11 — Public reconciliation against a08bec6e
 
 The [quest map](docs/QUESTS.md) groups 47 current tasks from 14 public wave groups. The public read showed 36 ready, 11 waiting, zero claimed and zero completed. Forty retired IDs have successors. The December 8 entries below are historical. The corrected quarter was published and a later plan replaced 40 tasks with 26. The public roadmap matched the prior repository JSON at read time. New copy is a proposal until platform readback.

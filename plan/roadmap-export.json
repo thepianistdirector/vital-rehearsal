@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "vital-rehearsal",
   "canonicalSource": "plan/tasks.json",
-  "objective": "Help a learner reproduce one number offline, explain its units and assumptions, and show what would make the result unreliable.",
+  "objective": "Build an open atlas where a disagreement between mathematical models can be located, reproduced and challenged. Give planners a separate way to compare fictional service capacity.",
   "limits": [
     "Numerical research and synthetic process engineering only; not diagnosis, treatment, clinical validity or benefit.",
     "Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.",

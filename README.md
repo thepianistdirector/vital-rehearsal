@@ -1,5 +1,7 @@
 # Vital Rehearsal
 
+**An open atlas of mathematical disagreements.** We want researchers to pinpoint where published accounts of physiology and disease diverge, test the assumptions and share unresolved questions. A separate capacity lab will let planning teams compare fictional service schedules. [Explore the vision and limits](docs/ATLAS.md).
+
 **Why does the second job wait half a second?** Run a fictional queue offline, find the answer in a CSV row and check the arithmetic yourself. Students, teachers and scientific Python contributors can also compare two numerical methods on the same published equations.
 
 [Try the queue](#try-the-queue) · [Check a published equation](docs/REPLAY.md) · [Find a first contribution](docs/QUESTS.md) · [Roadmap](ROADMAP.md) · [Tanduna](https://tanduna.com/projects/vital-rehearsal)
@@ -40,6 +42,10 @@ Job 1 must wait for job 0. Its wait is `max(1, 1.5) − 1 = 0.5 s`. The waits in
 - This is educational software. Use fictional jobs and the supplied mathematical example only. No patient records, care advice, diagnosis, treatment or real interventions.
 - The Ben-Tal 2006 CellML combination is one published encoding. The methods share equations and a known derivative discrepancy. [See the numerical evidence](docs/v1/FINDINGS.md). Empirical validity and independent human reproduction remain unestablished.
 - The queue runs separately. Versioned cards are bound to studies. Full semantic unit checks and automatic source admission remain [targets](ROADMAP.md). [Release 1.0.0rc4](https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4) predates the checkout’s card schema.
+
+## Target for 30 November 2027
+
+The queue teaches the first check. Our [12-month goal](ROADMAP.md) is one offline archive for three reviewed, rights-cleared mathematical models and seeded synthetic cohorts. Each model needs verified units, an explicit list of unsupported cases and an independent reproduction receipt. Today only the Ben-Tal encoding is admitted for bounded numerical replay. The queue stays separate pending qualified review of any proposed mapping.
 
 ## First contribution
 

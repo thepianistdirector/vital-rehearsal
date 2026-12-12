@@ -4,7 +4,9 @@ Public snapshot on 11 December 2026 · [Vital Rehearsal](https://tanduna.com/pro
 
 Start by committing a failing test in the linked scope. Each link gives the exact allowed files, exclusions, size, model instructions, acceptance checks and proof commands. Use synthetic or rights-cleared development copies only. Leave frozen evidence, evaluators, source equations and lineage intact. Hold any conflicting work for review. Run the [repository checks](../CONTRIBUTING.md) in addition to the brief.
 
-## Dec 8–21 · Reproduce a wait
+## Dec 8–21 · Reopen a fictional queue
+
+Verify a 2.75 s mean. Reject an agent’s wrong unit and recover a human correction without losing the original.
 
 | Quest | Work needed first | Outcome and first check |
 |---|---|---|
@@ -14,7 +16,9 @@ Start by committing a failing test in the linked scope. Each link gives the exac
 | [VR-Q14](https://tanduna.com/projects/vital-rehearsal/quests/tsk_2add34b92c2b1ae00f4aaf595995d0f9) | — | Explain a verified result in plain text, including its limits. Alter one byte in a copy and require refusal before summarizing. |
 | [VR-Q66](https://tanduna.com/projects/vital-rehearsal/quests/tsk_51c8999bd0a471a98fe9467fe5f67614) | — | List changes to a bundle and warn about library drift. Add, remove and edit three files on a copy and classify each by name. |
 
-## Dec 22–Jan 4 · Find the limits
+## Dec 22–Jan 4 · Declare the limits
+
+Trace a claim to a versioned model card. Check an unsupported transition and an explicit boundary warning.
 
 | Quest | Work needed first | Outcome and first check |
 |---|---|---|
@@ -25,7 +29,9 @@ Start by committing a failing test in the linked scope. Each link gives the exac
 | [VR-Q22](https://tanduna.com/projects/vital-rehearsal/quests/tsk_2fcdf32f2dd2a287cf0fd2da26d83f9b) | — | Check the bundled card against the known revision. Rehash a modified card on a copy and require inspection to fail. |
 | [VR-Q23](https://tanduna.com/projects/vital-rehearsal/quests/tsk_f9bcc003413ac0e8836676cde2e77cbd) | VR-Q18, VR-Q19 | Exercise both edges of each supported input range. Widen one range in a temporary card and detect the coverage gap. |
 
-## Jan 5–18 · Catch a wrong unit
+## Jan 5–18 · Reject incompatible quantities
+
+Refuse a mismatched unit, reference frame or quantity kind. Keep conversion errors separate.
 
 | Quest | Work needed first | Outcome and first check |
 |---|---|---|
@@ -39,7 +45,9 @@ Start by committing a failing test in the linked scope. Each link gives the exac
 | [VR-Q72](https://tanduna.com/projects/vital-rehearsal/quests/tsk_d02067395874d3334ac773ab45d2d725) | — | Label metrics and validate every CSV header. Rename a column in a disposable bundle and show the mismatch. |
 | [VR-Q73](https://tanduna.com/projects/vital-rehearsal/quests/tsk_f9038330b5dd6870a49f77cad5ef52f1) | — | Require a justified comparison rule per state. Omit one state on a development copy and report its name before execution. |
 
-## Jan 19–Feb 1 · Account for each file
+## Jan 19–Feb 1 · Reproduce a reference output
+
+Use the pinned source and notices. Recompute one row and keep a candidate on HOLD when evidence is missing.
 
 | Quest | Work needed first | Outcome and first check |
 |---|---|---|
@@ -53,7 +61,9 @@ Start by committing a failing test in the linked scope. Each link gives the exac
 | [VR-Q78](https://tanduna.com/projects/vital-rehearsal/quests/tsk_19e3bada012a819c9f2a7e0a1742e391) | — | Check the runtime dependency record against pinned versions. Change a pin in a copy and report the package. |
 | [VR-Q79](https://tanduna.com/projects/vital-rehearsal/quests/tsk_de18be7f76af4242f735f40711dba686) | VR-Q08, VR-Q31 | Document a second candidate without granting execution. Leave a right unknown and demonstrate HOLD before worker startup. |
 
-## Feb 2–15 · Explain a disagreement
+## Feb 2–15 · Identify the source of drift
+
+Change a library label, then a value in a copy. Distinguish the two outcomes and retain failed attempts.
 
 | Quest | Work needed first | Outcome and first check |
 |---|---|---|
@@ -67,7 +77,9 @@ Start by committing a failing test in the linked scope. Each link gives the exac
 | [VR-Q83](https://tanduna.com/projects/vital-rehearsal/quests/tsk_24067bc5a52a12bbb756cb4d5b178d6b) | — | Declare which samples enter each comparison. Perturb one sample on either side of the window and compare effects. |
 | [VR-Q84](https://tanduna.com/projects/vital-rehearsal/quests/tsk_4cac03b8f61638e7aaaf424922b8691a) | VR-Q73, VR-Q82, VR-Q83 | Report numerical agreement by observable. On a disposable development fixture perturb one output only. Keep frozen sets sealed. |
 
-## Feb 16–Mar 1 · Check a schedule by hand
+## Feb 16–Mar 1 · Hand off a disagreement
+
+Give another reviewer a minimal archive. Recompute both a queue row and a disputed derivative. Record any difference.
 
 | Quest | Work needed first | Outcome and first check |
 |---|---|---|
@@ -80,6 +92,26 @@ Start by committing a failing test in the linked scope. Each link gives the exac
 | [VR-Q47](https://tanduna.com/projects/vital-rehearsal/quests/tsk_6c612d50a6a86b5614cddead4e401a72) | — | Account for every replication seed. Force one failed seed and keep it in the denominator. |
 | [VR-Q88](https://tanduna.com/projects/vital-rehearsal/quests/tsk_9a7b6ea830e855e9c35f4f79496a3e3b) | VR-Q87, VR-Q46 | Recalculate five jobs without importing the scheduler. Change one start time in a copied row and identify that job. |
 | [VR-Q89](https://tanduna.com/projects/vital-rehearsal/quests/tsk_b182db8183602ffc18709ec2d8ad0460) | VR-Q85, VR-Q86, VR-Q87, VR-Q88, VR-Q46, VR-Q47 | Map report fields to the STRESS-DES checklist. Remove one item and require a named gap or justified exclusion. |
+
+## Proposed agent exercises
+
+These are local design briefs, without Tanduna IDs or claims. Keep the existing quest fences. Use one separate failing test per exercise and the [repository checks](../CONTRIBUTING.md). Run the commands below only on drafts that implement the corresponding operation.
+
+| Wave | First test and acceptance | Boundary |
+|---|---|---|
+| 1 | Start with a queue wait expressed in minutes. Reject the suggestion, restore seconds, and recover the prior revision. | Reuse the Q65 example. No changes to the scheduler. |
+| 2 | Read the model card with `atlas model.scope`. Refuse an unlisted claim and cite the limit. | Q69 supplies context. No card revision change. |
+| 3 | Submit a pressure value as a derivative. Reject it before preview or export. | Q07 and Q28 cover general conversions separately. |
+| 4 | Recompute the first row of `atlas comparisons.inspect`. Require source revision, units and residual sign. | Respect Q79 HOLD decisions. No admission or evaluator edits. |
+| 5 | Change the runtime in a development copy and preserve the disagreement. Change one numeric row and locate it. | Use Q66 for bundle integrity. No frozen inputs. |
+| 6 | Give another reader only selected files. Reproduce the observation, reject a stale reply, retain manual edits and record a discrepancy. | Keep Q88 independent. No claim of external review. |
+
+## How the demonstrations support the November 2027 target
+
+- **February** · VR-Q65 introduces the queue. VR-Q07, VR-Q28 and VR-Q71 check units, quantity kinds and reference frames. Five minutes is an onboarding target.
+- **May** · VR-Q79 follows VR-Q08 and VR-Q31. It records one candidate decision. A HOLD preserves missing evidence and adds zero to the three-model target. Admission, implementation and qualified review remain separate checks.
+- **August** · VR-W11-01 through VR-W11-04 cover synthetic cohort assumptions, correlations, infeasible cases and seed replay. No queue mapping proceeds without qualified review.
+- **November** · VR-W19-03 and VR-W19-04 cover the SED-ML and COMBINE/OMEX subset. Reject unsupported semantics. Track independent replay receipts under VR-W05-07 and qualified interpretation under VR-W01-07. These are roadmap criteria beyond the current quests.
 
 ## History and overlap
 
