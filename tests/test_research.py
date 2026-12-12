@@ -83,6 +83,22 @@ class Research(unittest.TestCase):
         self.assertNotRegex(report, r'https?://|<script')
         self.assertEqual(inspect(directory)['metrics']['mean_wait_s'], 2.75)
 
+    def test_schedule_reader_rejects_a_plausible_but_wrong_finish(self):
+        from vital_rehearsal.research import schedule_rows
+        spec = sealed('synthetic-fcfs')
+        directory, _ = run(spec, self.root)
+        path = directory / 'schedule.csv'
+        with path.open(newline='') as stream:
+            records = list(csv.DictReader(stream))
+        self.assertEqual(float(records[1]['finish_s']), 3.0)
+        records[1]['finish_s'] = '4.0'
+        with path.open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+            writer.writeheader()
+            writer.writerows(records)
+        with self.assertRaisesRegex(ContractError, 'job-0001'):
+            schedule_rows(directory, spec)
+
     def test_timeline_two_servers_cap_and_escaping(self):
         from vital_rehearsal.research import timeline
         jobs = [{'id': f'j{i:03}', 'arrival_s': 0, 'service_s': 1} for i in range(201)]
