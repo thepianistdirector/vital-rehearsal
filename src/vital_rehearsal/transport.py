@@ -66,7 +66,8 @@ class Session:
             return _error(None, -32600, 'Invalid request.')
         method = req['method']
         if 'id' not in req:
-            if method == 'notifications/initialized' and self.phase == 'negotiated':
+            if (method == 'notifications/initialized' and self.phase == 'negotiated'
+                    and isinstance(req.get('params', {}), dict)):
                 self.phase = 'ready'
             return None
         seq, params = req['id'], req.get('params', {})
