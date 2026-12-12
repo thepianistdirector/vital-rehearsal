@@ -106,3 +106,45 @@ class ErrorTests(unittest.TestCase):
         (directory / "study.json").write_text(json.dumps(list(spec.items())))
         (directory / "manifest.json").write_text(json.dumps(research.manifest(directory)))
         self.assertEqual(self.rejected("inspect", directory)["code"], "VR-E001")
+
+    def test_compact_input_must_fit_after_sealing(self):
+        from vital_rehearsal.contracts import MAX_JSON_BYTES, canonical_json, read_json
+        draft = research.example("synthetic-fcfs")
+        jobs = [{"id": f"{i:040d}", "arrival_s": 0, "service_s": 1} for i in range(10000)]
+        draft["jobs"] = jobs
+        path = self.root / "draft"
+        path.write_text(json.dumps(draft, separators=(",", ":")))
+        self.assertLess(path.stat().st_size, MAX_JSON_BYTES)
+        self.assertGreater(len(canonical_json(draft)), MAX_JSON_BYTES)
+        self.assertEqual(self.rejected("seal", "draft", "--output", "sealed")["code"], "VR-E027")
+        self.assertFalse((self.root / "sealed").exists())
+
+        # A compact, correctly hashed input also needs to fit in a new bundle.
+        study = dict(draft, seal=research.sha(canonical_json(draft)))
+        path.write_text(json.dumps(study, separators=(",", ":")))
+        self.assertLess(path.stat().st_size, MAX_JSON_BYTES)
+        self.assertEqual(self.rejected("run", "draft", "--output", "runs")["code"], "VR-E027")
+        self.assertFalse((self.root / "runs").exists())
+
+        # Fill the last few bytes by extending IDs, without exceeding 64 characters.
+        step = len(canonical_json(study)) - len(canonical_json(dict(study, jobs=jobs[:-1])))
+        excess = len(canonical_json(study)) - MAX_JSON_BYTES
+        del jobs[-((excess + step - 1) // step):]
+        remaining = MAX_JSON_BYTES - len(canonical_json(study))
+        for job in jobs:
+            extra = min(24, remaining)
+            job["id"] += "x" * extra
+            remaining -= extra
+            if not remaining:
+                break
+        path.write_text(json.dumps(draft, separators=(",", ":")))
+        subprocess.run([sys.executable, "-I", ROOT / "vital-rehearsal", "research",
+                        "seal", "draft", "--output", "sealed"], cwd=self.root,
+                       check=True, capture_output=True, timeout=10)
+        sealed = self.root / "sealed"
+        self.assertEqual(sealed.stat().st_size, MAX_JSON_BYTES)
+        self.assertEqual(research.validate(read_json(sealed)), draft)
+        jobs[-1]["id"] += "x"
+        path.write_text(json.dumps(draft, separators=(",", ":")))
+        self.assertEqual(self.rejected("seal", "draft", "--output", "over")["code"], "VR-E027")
+        self.assertFalse((self.root / "over").exists())
