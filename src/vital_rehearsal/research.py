@@ -131,13 +131,21 @@ def inspect(directory, *, include_environment=False):
         added = sorted(actual.keys() - expected.keys())
         missing = sorted(expected.keys() - actual.keys())
         changed = sorted(k for k in actual.keys() & expected.keys() if actual[k] != expected[k])
-        reason = (f'bundle integrity mismatch. added {json.dumps(added)}, '
-                  f'missing {json.dumps(missing)}, changed {json.dumps(changed)}')
+        def display(names):
+            if len(names) > 12 or any(len(name) > 128 for name in names):
+                return f'{len(names)} names (list omitted)'
+            encoded = json.dumps(names)
+            return encoded if len(encoded) <= 512 else f'{len(names)} names (list omitted)'
+
+        reason = (f'bundle integrity mismatch. added {display(added)}, '
+                  f'missing {display(missing)}, changed {display(changed)}')
     else:
         reason = None
     if reason:
         raise ContractError(reason, code='VR-E019')
     spec = read_json(directory / 'study.json')
+    if not isinstance(spec, dict):
+        validate(spec)  # Report the same root-type error as research validate.
     obj = dict(spec)
     seal = obj.pop('seal', None)
     if seal != sha(canonical_json(obj)):
