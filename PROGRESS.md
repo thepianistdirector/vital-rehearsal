@@ -50,3 +50,7 @@ The [offline exchange](docs/EXCHANGE.md) previews a bounded question and note ag
 ## Atlas draft · Local assistance
 
 A [local classifier](docs/ASSISTANT.md) retrieves a review question with a computed observation. Its suggestion can be refused or corrected. Word similarity cannot establish a scientific result.
+
+## Atlas draft · Local clients
+
+The [client adapters](docs/CLIENTS.md) expose only the in-memory operations. The stdio contract is exercised by a local test client. No external client or provider integration is certified.

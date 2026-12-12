@@ -104,7 +104,11 @@ def call(operation, arguments):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(prog='vital-rehearsal atlas')
+    if argv == ['mcp']:
+        from .transport import serve
+        return serve()
+    parser = argparse.ArgumentParser(prog='vital-rehearsal atlas',
+                                     epilog='Use atlas mcp to serve read-only tools over stdio.')
     parser.add_argument('operation', choices=[*OPERATIONS, 'export', 'review'])
     parser.add_argument('--input', type=Path, help='Bounded JSON arguments')
     try:
