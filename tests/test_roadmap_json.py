@@ -61,9 +61,16 @@ class RoadmapJsonTests(unittest.TestCase):
             _goals(self, quarter["goals"], where)
 
     def test_quarter_themes_match_roadmap_prose(self):
-        prose = (ROOT / "ROADMAP.md").read_text(encoding="utf-8").lower()
-        for quarter in self.data["quarters"]:
-            self.assertIn(quarter["theme"].lower(), prose, f"{quarter['label']} theme missing from ROADMAP.md")
+        prose = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+        plan = json.loads((ROOT / "plan/tasks.json").read_text(encoding="utf-8"))
+        for index, (quarter, milestone) in enumerate(
+                zip(self.data["quarters"], plan["vision"]["quarters"], strict=True), 1):
+            identifier = f"Q{index}"
+            self.assertEqual(milestone["id"], identifier)
+            self.assertEqual(quarter["theme"], milestone["title"])
+            self.assertEqual(quarter["summary"], milestone["userCapability"])
+            self.assertTrue(quarter["label"].startswith(identifier + " · "))
+            self.assertIn(f"### {identifier}: {quarter['theme']} (", prose)
 
     def test_current_quarter_lists_the_planned_waves_in_order(self):
         plan = json.loads((ROOT / "plan" / "tasks.json").read_text(encoding="utf-8"))

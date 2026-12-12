@@ -379,7 +379,7 @@ Reopen the affected architecture when: the selected benchmark cannot be reproduc
 
 If domain review is unavailable, continue contract, solver-verification and published benchmark reproduction only. Cut the workbench, distributed execution, additional organs and agent search before weakening the benchmark, provenance, failure or interpretation gates.
 
-## 14. Current claim boundary
+## 14. Historical software control before the September 8 extension
 
 This repository has a reasoned architecture, a dependency graph, an executable plan-consistency validator and an independent software-control CLI. Its producer, evaluator and atomic bundle writer exercise strict inputs, per-observable comparison, nonconvergence/failure retention and recovery without a physiological model. Exact source/build fingerprints bind the frozen input and evaluator records. Decimal comparison prevents input underflow or rounding from producing false agreement. Regular-file descriptor reads reject symlinks, devices and FIFOs before parsing.
 

@@ -1,38 +1,30 @@
 {
-  "vision": "Vital Rehearsal turns weeks of fragile notebook archaeology, hidden equation errors and silent parameter extrapolation into one sealed, offline evidence folder that anyone can rerun and check. Researchers rerun published physiology models, starting with the Ben-Tal 2006 heart-lung model, with independent solvers; every report states what the model covers and leaves out, and every failed or interrupted attempt is kept. Fully synthetic care-process queues run alongside and are checked against answers worked out by hand. Over the next years it grows into the open verification harness for computational physiology: versioned model applicability cards, strict unit and quantity contracts, a paper trail for every model file, calibration that never touches the data kept back to confirm it, and links between care timing and physiology only after qualified domain review. It never uses real patient data and never gives clinical advice.",
+  "vision": "By 2036, research groups worldwide can challenge published mathematical accounts of physiology and disease in an open atlas. For every disagreement, trace the quantity to equations, assumptions and applicability limits. Share counterexamples and unanswered questions. In a separate capacity lab, compare fictional queues without using patient data or making medical decisions.",
   "horizons": [
     {
       "label": "5 years",
-      "summary": "By the end of 2031, Vital Rehearsal is a community-run open standard and harness for credible computational physiology and synthetic care-process rehearsal. Libraries of linked subsystem models come with qualified-review records, and the credibility evidence that model assessment frameworks ask for is produced automatically by every run. Trust in a computational physiology result becomes something anyone can verify, not something they take on faith.",
+      "summary": "By 2031, a network of groups across countries can exchange reviewed models, synthetic cohorts and fictional service calendars. Each exchange keeps its licence, declared limits, unsuccessful attempts and open questions.",
       "goals": [
-        "Libraries of linked heart, lung, circulation, kidney and metabolism models, each with a versioned card and a qualified-review record.",
-        "Every run produces the credibility evidence that model assessment frameworks ask for, with no extra work for the researcher.",
-        "Teams rehearse care-process changes against physiology on synthetic populations before designing any real-world study.",
-        "Governance by an open community of maintainers and reviewers, not a single owner.",
-        "Still no real patient data in the tool and no clinical advice, ever."
+        "Exchange a synthetic calendar across two countries and explain when the preferred option changes.",
+        "Replay a cohort from pinned seeds on two independent readers."
       ]
     },
     {
       "label": "3 years",
-      "summary": "By the end of 2029, Vital Rehearsal is how physiology modelling work ships its evidence. Model repositories and journals accept a Vital Rehearsal folder as the reproducibility artefact, a public registry lists reproductions by independent labs, and courses use it to teach credible modelling. Checking a model claim drops from weeks of notebook archaeology to minutes.",
+      "summary": "By 2029, two independent groups can replay competing published models for the same quantity, identify incompatible domains and publish a counterexample another group can reproduce.",
       "goals": [
-        "Model repositories and journals accept a Vital Rehearsal folder as the reproducibility artefact for a published model.",
-        "Dozens of admitted models carry versioned cards and machine-checked units and conservation rules.",
-        "A public registry lists reproduction receipts from independent labs.",
-        "Silent equation errors are caught before publication rather than years after.",
-        "University courses use it to teach credible computational modelling."
+        "Trace each disagreement to an equation or an explicit unresolved assumption.",
+        "Retain conflicting replications and the versions that produced them."
       ]
     },
     {
       "label": "12 months",
-      "summary": "By November 2027, someone can hand a reviewer one archive that reproduces several physiology models, synthetic cohorts and reviewed care-to-physiology links offline in minutes, export it to community formats, and show a reproduction receipt from an outside lab. Today there is one admitted model, a prerelease and no outside reproduction.",
+      "summary": "By 30 November 2027, aim to replay three independently reviewed, rights-cleared mathematical models and seeded synthetic cohorts offline from one archive. Verify units, quantity kinds and reference frames. List unsupported cases and retain failures. Require an independent reproduction receipt for each model. A first queue replay in under five minutes on a prepared Linux machine is an onboarding target.",
       "goals": [
-        "A 1.0 release that reproduces cleanly in CI, with versioned model cards and strict unit and quantity contracts.",
-        "Three rights-cleared heart, lung or circulation models audited side by side under the same rules.",
-        "Sensitivity reports that show which conclusions flip under small parameter changes, and calibration kept apart from confirmation.",
-        "Synthetic care-queue timing linked to physiology across synthetic cohorts, only after a qualified domain reviewer approves the mapping.",
-        "Export to the COMBINE/OMEX and SED-ML community formats.",
-        "At least one reproduction receipt from an outside lab."
+        "A learner replays the queue and one published encoding offline, catches a unit error and preserves a corrected explanation.",
+        "By May 2027, compare a second candidate with the admitted example under declared conditions, or explain why comparison is unsupported. Keep solver spread separate from sensitivity and held-out confirmation.",
+        "By August 2027, compare extra sites with longer hours on identical fictional demand. Independently replay seeded synthetic cohorts and account for refusals and failed cases. No linkage without qualified review.",
+        "By November 2027, an independent reviewer can replay all three models on a clean machine, check each observable against its declared criterion and report every difference."
       ]
     }
   ],
@@ -40,52 +32,52 @@
     {
       "label": "Q1 · Dec 2026–Feb 2027",
       "status": "now",
-      "theme": "A trustworthy foundation",
-      "summary": "By the end of the quarter someone can install the tool in minutes, check their setup, rerun the Ben-Tal heart-lung model and a synthetic care queue, see each model's limits inside every report, have wrong units refused before a run, and trace where every model file came from. Today they can rerun the model, but the limits, unit checks and paper trail are not enforced. The quarter is planned as six two-week waves of small, test-first quests on Tanduna.",
+      "theme": "Trace a wait and a disputed derivative",
+      "summary": "A learner replays the queue and one published encoding offline, catches a unit error and preserves a corrected explanation.",
       "goals": [
-        "Dec 8-21: Anyone can install and check it. A setup check, a quickstart CI runs on every change, stable error codes and a glossary.",
-        "Dec 22-Jan 4: Model cards guard every run. Each study is checked against its model card, and each report shows what the model covers and leaves out.",
-        "Jan 5-18: Units are checked at every boundary. Every number carries its unit, reference point and kind, and a mismatch stops the run.",
-        "Jan 19-Feb 1: Every model file has a paper trail. Origin, licence, transformations and later corrections are recorded before anything runs.",
-        "Feb 2-15: Failures and drift cannot hide. Altered outputs, broken worker replies and solver failures end as named failures with raw diagnostics.",
-        "Feb 16-Mar 1: Care queues match hand-worked answers. Ties, shared capacity, abandonment and seeded replications are checked by hand."
+        "Dec 8–21 · Reopen a fictional queue. Verify a 2.75 s mean. Reject an agent’s wrong unit and recover a human correction without losing the original.",
+        "Dec 22–Jan 4 · Declare the limits. Trace a claim to a versioned model card. Check an unsupported transition and an explicit boundary warning.",
+        "Jan 5–18 · Reject incompatible quantities. Refuse a mismatched unit, reference frame or quantity kind. Keep conversion errors separate.",
+        "Jan 19–Feb 1 · Reproduce a reference output. Use the pinned source and notices. Recompute one row and keep a candidate on HOLD when evidence is missing.",
+        "Feb 2–15 · Identify the source of drift. Change a library label, then a value in a copy. Distinguish the two outcomes and retain failed attempts.",
+        "Feb 16–Mar 1 · Hand off a disagreement. Give another reviewer a minimal archive. Recompute both a queue row and a disputed derivative. Record any difference."
       ]
     },
     {
       "label": "Q2 · Mar–May 2027",
       "status": "next",
-      "theme": "More models, honest sensitivity",
-      "summary": "By the end of the quarter someone can audit three rights-cleared heart, lung or circulation models side by side under the same rules, see which conclusions flip under small parameter changes, and tune a model without ever touching the data kept back to confirm it. Synthetic care queues follow the STRESS-DES reporting checklist. Today only one physiology model is admitted and none of this is automatic.",
+      "theme": "Challenge a second model",
+      "summary": "By May 2027, compare a second candidate with the admitted example under declared conditions, or explain why comparison is unsupported. Keep solver spread separate from sensitivity and held-out confirmation.",
       "goals": [
-        "Decide on the 1.0 release candidate against the v1.0 proof bar: clean CI reproduction, versioned model cards, strict unit contracts.",
-        "Admit two more rights-cleared heart, lung or circulation models through the same source, licence and card checks.",
-        "Run all admitted models side by side under one study contract and compare them number by number.",
-        "Report which conclusions flip under small parameter changes, with the sampling plan sealed before the run.",
-        "Keep calibration data and confirmation data apart, with a check that fails on any leakage."
+        "Verify rights, card revision and unit contracts before comparison. Keep missing evidence on HOLD. Track progress toward three reviewed models without counting candidates.",
+        "Seal the sampling grid before execution. Report the spread, solver differences and failed count separately.",
+        "Reject an overlapping calibration and confirmation split using disposable synthetic fixtures. Leave frozen evidence unchanged.",
+        "Match transport, service and wait totals to a hand calculation and account for every replication seed.",
+        "Repeat the same challenge in two agent clients. Compare units, revision and refusal codes. Keep calibration and confirmation disjoint."
       ]
     },
     {
       "label": "Q3 · Jun–Aug 2027",
       "status": "later",
-      "theme": "Care timing meets physiology, under review",
-      "summary": "By the end of the quarter, once a qualified domain reviewer has approved the mapping, someone can rehearse how a synthetic delay in care shifts a model's physiology across a whole synthetic cohort, with every failed or impossible cohort member still counted. Today the queue and the physiology run separately and cannot be linked, and no link ships without that review.",
+      "theme": "Compare capacity and replay synthetic cohorts",
+      "summary": "By August 2027, compare extra sites with longer hours on identical fictional demand. Independently replay seeded synthetic cohorts and account for refusals and failed cases. No linkage without qualified review.",
       "goals": [
-        "Record a qualified domain review of each care-to-physiology mapping before any link is enabled.",
-        "Link synthetic queue timing to physiology one way only, with the mapping versioned and sealed in the study.",
-        "Generate correlated synthetic cohorts whose parameters stay inside each model card's supported range.",
-        "Count every failed, impossible or out-of-range cohort member in the results instead of dropping it."
+        "Recreate the same ordered cases from a sealed seed and reconcile proposed, infeasible, rejected, failed and completed counts.",
+        "Show paired differences and missing pairs without treating a perturbation range as a probability distribution.",
+        "Refuse any unreviewed mapping. A future review would require a named version, documented units, limits and a separate decision.",
+        "Compare fictional opening hours and sites across demand patterns. Report waits, refusals and staff hours separately. Switch agents midway and complete one handoff offline."
       ]
     },
     {
       "label": "Q4 · Sep–Nov 2027",
       "status": "later",
-      "theme": "An open-review standard",
-      "summary": "By the end of the quarter someone can hand a reviewer one archive that reproduces every model, cohort and linked run offline in minutes, export it to the COMBINE/OMEX and SED-ML community formats, and show reproduction receipts from an outside lab. Today there is a prerelease and no outside reproduction yet.",
+      "theme": "Reproduce the archive independently",
+      "summary": "By November 2027, an independent reviewer can replay all three models on a clean machine, check each observable against its declared criterion and report every difference.",
       "goals": [
-        "One offline archive reproduces every admitted model, cohort and linked run in minutes on a clean machine.",
-        "Export and re-import studies through the COMBINE/OMEX and SED-ML community formats.",
-        "Collect a reproduction receipt from at least one outside lab and publish it with the release.",
-        "Write the review guide a journal or model repository can follow to check a Vital Rehearsal archive."
+        "Round-trip the supported COMBINE/OMEX and SED-ML subset. Reject unsupported semantics with an explanation.",
+        "Verify all notices and checksums offline, then compare each reported value against its declared criterion.",
+        "Require a receipt per model with archive hash, model revision, environment, command, tolerances, discrepancies and failures. Keep missing receipts pending.",
+        "Ask an independent contributor to extend one case through the agent interface and reproduce it from the portable files. Record unresolved differences."
       ]
     }
   ]

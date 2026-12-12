@@ -2,11 +2,9 @@
 
 Owner-only decisions and external gates. Entries are listed newest first and removed once resolved.
 
-## 2026-12-08 — Quarter plan review came back CHANGES_REQUESTED; a third review needs approval
-Task/PR: Tanduna publication `tpub_3047f1e2f665f4ce9e93f30cb8e48bf8` (proposal `prp_005bb76577bd538a01881c143c8440be`, 54 quests `VR-Q11`..`VR-Q64`)   Branch: n/a
-Blocked on: The paid plan review found one blocking conflict: `VR-Q59` adds a `NOTICE.txt` to exported zips without saying where, while `VR-Q15`/`VR-Q32` fail inspection on extra files and `VR-Q61` needs an unpacked export to inspect as VERIFIED. Submitted tasks are immutable, and the owner asked not to duplicate quests while Tanduna adds quest editing and re-plan.
-Options: (a) Wait for quest editing or re-plan, then fix `VR-Q59` (bundle under `bundle/`, `NOTICE.txt` at the archive root, plus an unpack-and-inspect acceptance check) and the ten advisory clarifications, and approve one more plan review; (b) Approve recreating the 54 quests now with the fix and a third review.   Recommendation: (a); the grouping is ready in [tanduna/quarter-plan.json](tanduna/quarter-plan.json).
-Evidence: Tanduna review `tpr_e17cd9fa8c98cd1144e939972349288a`; [PROGRESS.md](PROGRESS.md)
+## 2026-12-11 — Public plan visible, maintainer edits unverified
+
+The earlier review request for publication `tpub_3047f1e2f665f4ce9e93f30cb8e48bf8` is historical. The [corrected plan](tanduna/quarter-plan.json) and replacement publication `tpub_31781889b552c6d2351eec56d1967578` are visible. VR-Q74 supersedes Q32 and Q59 and puts the notice inside the sealed bundle. Do not recreate the original tasks or repeat the paid review. Public reads cannot establish write permission. Recheck revisions and claims before applying any [quest map](docs/QUESTS.md) changes.
 
 ## 2026-12-08 — Clarify Pulse scope vs "no whole-body engines" boundary
 Task/PR: [PR #3](https://github.com/thepianistdirector/vital-rehearsal/pull/3) (`AGENTS.md`, `ROADMAP.md`, `CONTRIBUTING.md`)   Branch: `task/T2-contributor-ready-docs`

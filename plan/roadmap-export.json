@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "vital-rehearsal",
   "canonicalSource": "plan/tasks.json",
-  "objective": "Become the open, tamper-evident verification harness and flight recorder for computational physiology and synthetic care-process modeling: turn weeks of fragile notebook archaeology, hidden calculus defects, and silent parameter extrapolations into a 5-minute offline reproducible evidence bundle across CellML/Pulse physiological models, STRESS-DES care-process queues, versioned model applicability cards, and audited one-way coupling — with zero real patient data and zero clinical claims.",
+  "objective": "Build an open atlas where a disagreement between mathematical models can be located, reproduced and challenged. Give planners a separate way to compare fictional service capacity.",
   "limits": [
     "Numerical research and synthetic process engineering only; not diagnosis, treatment, clinical validity or benefit.",
     "Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.",
     "Ben-Tal combination exposure admission is bounded numerical reproduction; its derivative inconsistency remains visible.",
     "Care scheduling remains independent; no physiology-queue coupling is admitted without qualified domain review.",
-    "Human-qualified interpretation, external human reproduction, public release approval and Tanduna publication are separate pending gates."
+    "Human-qualified interpretation, external human reproduction, public release approval and publication of the historical 220-outcome plan are separate gates."
   ],
   "counts": {
     "canonicalRecords": 244,
@@ -18,6 +18,8 @@
     "nativeWaves": 28
   },
   "publication": {
+    "scope": "Historical 220-outcome native plan only. The current quest board has its own snapshot.",
+    "planDate": "2026-09-08",
     "status": "NOT PUBLISHED",
     "projectUrl": "https://tanduna.com/projects/vital-rehearsal",
     "roadmapUrl": "https://tanduna.com/projects/vital-rehearsal/roadmap",
@@ -32,10 +34,21 @@
     "historicalProposalId": "prp_e78d47cc6b905baa3e96fd4c6ad46f52",
     "historicalProposalRevision": 1
   },
+  "questBoardSnapshot": {
+    "asOf": "2026-12-12",
+    "scope": "Published Vital Rehearsal quests only. Excludes unpublished drafts and the historical native plan.",
+    "publishedActive": 47,
+    "available": 36,
+    "waiting": 11,
+    "claimed": 0,
+    "superseded": 40,
+    "publishedWaveGroups": 14,
+    "source": "https://tanduna.com/projects/vital-rehearsal/quests"
+  },
   "accessInstructions": {
     "releaseStatus": "PUBLIC PRERELEASE; HUMAN REVIEW PENDING",
     "releaseUrl": "https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4",
-    "text": "Public 1.0.0rc4 prerelease available at https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4. Anonymous checksums and same-host first run verified. See docs/v1/FIRST_RUN.md and docs/publication/v1/receipt.json. Final v1.0, qualified review, external human reproduction and native Tanduna publication remain pending."
+    "text": "Public 1.0.0rc4 prerelease available at https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4. Anonymous checksums and same-host first run verified. See docs/v1/FIRST_RUN.md and docs/publication/v1/receipt.json. Final v1.0, qualified review, external human reproduction and publication of the historical 220-outcome plan remain pending."
   },
   "currentDelivery": {
     "dispatchId": "tanduna-v1-research-20260908-vital-rehearsal",
