@@ -78,3 +78,31 @@ class ErrorTests(unittest.TestCase):
         doc = (ROOT / "docs/ERRORS.md").read_text()
         self.assertCountEqual(codes, re.findall(r"VR-E\d{3}", doc))
         self.assertCountEqual(codes, re.findall(r"^\| (VR-E\d{3}) \| [^|]+ \| [^|]+ \|$", doc, re.M))
+
+    def test_json_limit_at_file_boundary(self):
+        from vital_rehearsal.contracts import MAX_JSON_BYTES, read_json, read_regular
+        path = self.root / "limit.json"
+        path.write_bytes(b"{}".ljust(MAX_JSON_BYTES))
+        self.assertEqual(read_json(path), {})
+        with path.open("ab") as stream:
+            stream.write(b" ")
+        self.assertEqual(self.rejected("validate", path)["code"], "VR-E027")
+        with self.assertRaises(ContractError) as error:
+            read_regular(path)
+        self.assertEqual(error.exception.code, "VR-E031")
+
+    def test_cli_usage_errors_are_distinct_from_document_errors(self):
+        for argv in (["seal", "draft.json"], ["example", "--model", "other", "--output", "x"]):
+            proc = subprocess.run([sys.executable, "-I", ROOT / "vital-rehearsal", "research", *argv],
+                                  cwd=self.root, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2)
+            self.assertEqual(proc.stdout, "")
+            self.assertIn("usage:", proc.stderr)
+
+    def test_inspection_rejects_pairs_even_when_the_seal_reconstructs(self):
+        spec = research.example("synthetic-fcfs")
+        spec["seal"] = research.sha(research.canonical_json(spec))
+        directory, _ = research.run(spec, self.root)
+        (directory / "study.json").write_text(json.dumps(list(spec.items())))
+        (directory / "manifest.json").write_text(json.dumps(research.manifest(directory)))
+        self.assertEqual(self.rejected("inspect", directory)["code"], "VR-E001")
