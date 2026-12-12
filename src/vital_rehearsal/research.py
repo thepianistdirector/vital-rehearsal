@@ -16,7 +16,7 @@ import time
 import uuid
 import zipfile
 from . import __version__
-from .contracts import canonical_json, read_json, read_regular, ContractError
+from .contracts import canonical_json, decode_json, read_json, read_regular, ContractError
 from .model_cards import card_for
 from .research_model import card, MODEL, source_hash
 
@@ -59,6 +59,10 @@ def validate(spec,sealed=True):
             if not isinstance(job,dict) or set(job)!={'id','arrival_s','service_s'}:raise ContractError('job fields invalid')
             if not isinstance(job['id'],str) or not job['id'].isascii() or not job['id'].replace('-','').replace('_','').isalnum() or len(job['id'])>64 or job['id'] in ids:raise ContractError('job id invalid or duplicate')
             ids.add(job['id']);number(job['arrival_s'],0,1e6);number(job['service_s'],0.001,10000)
+    # A compact draft may fit on input but expand beyond the reader's limit.
+    # Check the exact sealed representation before creating a file or an attempt.
+    study = spec if sealed else dict(obj, seal=sha(canonical_json(obj)))
+    decode_json(canonical_json(study))
     return obj
 
 def manifest(directory):
