@@ -11,6 +11,8 @@ from pathlib import Path
 from . import builtin
 
 MAX_JSON_BYTES = 1024 * 1024
+_JSON_LIMIT = "VR-E027"
+_ARTIFACT_LIMIT = "VR-E031"
 
 
 class ContractError(ValueError):
@@ -62,7 +64,7 @@ def _check_finite(value, depth=0):
 
 def decode_json(data: bytes):
     if len(data) > MAX_JSON_BYTES:
-        raise ContractError("JSON exceeds 1 MiB limit", code="VR-E027")
+        raise ContractError("JSON exceeds 1 MiB limit", code=_JSON_LIMIT)
     try:
         result = json.loads(
             data.decode("utf-8"), object_pairs_hook=_unique_object,
@@ -89,14 +91,22 @@ def read_regular(path: Path, limit=MAX_JSON_BYTES):
         with os.fdopen(fd, "rb", closefd=False) as stream:
             data = stream.read(limit + 1)
         if len(data) > limit:
-            raise ContractError("input artifact exceeds its byte limit", code="VR-E031")
+            raise ContractError("input artifact exceeds its byte limit", code=_ARTIFACT_LIMIT)
         return data
     finally:
         os.close(fd)
 
 
 def read_json(path: Path):
-    return decode_json(read_regular(path))
+    # Translate only the bounded read failure for JSON documents.
+    # Read only a bounded prefix and never relax the generic artifact limit.
+    try:
+        data = read_regular(path)
+    except ContractError as error:
+        if error.code != _ARTIFACT_LIMIT:
+            raise
+        raise ContractError("JSON exceeds 1 MiB limit", code=_JSON_LIMIT) from error
+    return decode_json(data)
 
 
 def canonical_json(value) -> bytes:
