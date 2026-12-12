@@ -6,7 +6,7 @@ Start with the [queue lesson](README.md), [operating rules](AGENTS.md), [roadmap
 
 Use the [quest map](docs/QUESTS.md) to find one observable change. For a first test, shuffle two equal arrivals and check the order. Read the current [Tanduna](https://tanduna.com/projects/vital-rehearsal) revision, prerequisites, claim, model requirements and file limits before work. Check GitHub for overlapping PRs. Claim through Tanduna before submitting there. A GitHub draft alone reserves nothing.
 
-Use one worktree and branch per outcome. Commit the failing test first and record the failure. Include inputs, commands, observed output and limitations in a draft PR. A maintainer, independent Opus 5.5 and Gemini 4 Neon reviews of the current head and green CI are required before merge. The verification job skips drafts.
+Use one worktree and branch per outcome. Commit the failing test first and record the failure. Include inputs, commands, observed output and limitations in a draft PR. Before merge, require green CI, maintainer review and two independent reviews from the other two provider families. For OpenAI-authored work those reviewers are Opus 5.5 and Gemini 4 Neon. Check the exact model IDs against the applicable base policy and the quest requirements. Use high effort or the stricter required level. Bind the actual author, reviewers and approvals to the PR and current head SHA. Leave unrecognised identities and missing evidence pending. The verification job skips drafts.
 
 ## Local setup & verification
 

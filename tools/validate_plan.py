@@ -634,6 +634,20 @@ def check_horizons(plan: dict, errors: list[str]) -> None:
         isinstance(q, dict) and text(q.get("quarter")) and text(q.get("paragraph")) for q in quarters
     ):
         errors.append("vision.horizons.twelveMonths must list four quarters with quarter and paragraph text")
+    milestones = vision.get("quarters")
+    if not isinstance(milestones, list) or len(milestones) != 4:
+        errors.append("vision.quarters must list exactly four quarters")
+    else:
+        for i, item in enumerate(milestones):
+            if not isinstance(item, dict):
+                errors.append(f"vision.quarters[{i}] must be an object")
+                continue
+            for key in ("id", "title", "waves", "ships", "userCapability"):
+                if not text(item.get(key)):
+                    errors.append(f"vision.quarters[{i}].{key} must be non-empty text")
+            outcomes = item.get("observableOutcomes")
+            if not isinstance(outcomes, list) or not outcomes or not all(map(text, outcomes)):
+                errors.append(f"vision.quarters[{i}].observableOutcomes must list non-empty text")
     checks = horizons.get("longTermChecks")
     if (not isinstance(checks, list) or len(checks) != 2
             or any(not isinstance(group, list) or not group or not all(map(text, group))
