@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from . import exchange
+from .assistant import suggest
 from .capacity import compare_capacity
 from .contracts import ContractError, read_json
 from .model_cards import card_for
@@ -78,6 +79,7 @@ def compare(samples=101, duration_s=5, unit='mmHg/s'):
 
 
 OPERATIONS = {
+    'assistant.suggest': suggest,
     'packet.prepare': exchange.prepare,
     'packet.preview': exchange.preview,
     'capacity.compare': compare_capacity,
