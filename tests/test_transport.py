@@ -56,3 +56,32 @@ class TransportTests(unittest.TestCase):
             self.assertNotIn('SENTINEL', str(response))
         raw = b'{"operation":"capacity.compare","arguments":{}}'
         self.assertEqual(json.loads(transport.respond(raw))['result'], atlas.call('capacity.compare', {}))
+
+    def test_negotiation_requires_client_identity_version_and_capabilities(self):
+        good = dict(protocolVersion='2025-06-18', capabilities={},
+                    clientInfo=dict(name='reader', version='1'))
+        for invalid in ({}, dict(good, capabilities=[]), dict(good, protocolVersion=1),
+                        dict(good, clientInfo={}), dict(good, clientInfo=dict(name='', version='1'))):
+            with self.subTest(params=invalid):
+                session = transport.Session()
+                reply = session.reply(json.dumps(request(1, 'initialize', **invalid)).encode())
+                self.assertEqual(reply['error']['code'], -32602)
+                self.assertEqual(session.phase, 'new')
+                self.assertIn('result', session.reply(json.dumps(request(2, 'initialize', **good)).encode()))
+
+    def test_oversized_line_is_drained_before_the_next_request(self):
+        ping = json.dumps(request(1, 'ping')).encode()
+        exact = ping.ljust(transport.MAX_JSON_BYTES)
+        sep = bytes([10])
+        proc = subprocess.run([sys.executable, '-I', ROOT / 'vital-rehearsal', 'atlas', 'mcp'],
+                              input=sep.join([exact, exact+b' ', exact*3, ping])+sep,
+                              capture_output=True, check=True, timeout=10)
+        replies = [json.loads(line) for line in proc.stdout.splitlines()]
+        self.assertEqual(['result' in r for r in replies], [True, False, False, True])
+
+    def test_json_null_array_arguments_are_rejected(self):
+        for operation, fields in [('assistant.suggest', dict(prompt='grid', select=None)),
+                                  ('capacity.compare', dict(arrival_hours=None)),
+                                  ('packet.prepare', dict(select=None))]:
+            request_bytes = json.dumps(dict(operation=operation, arguments=fields)).encode()
+            self.assertIn('error', json.loads(transport.respond(request_bytes)))
