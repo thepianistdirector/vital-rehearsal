@@ -60,3 +60,20 @@ class ReplicationTests(unittest.TestCase):
             self.assertEqual(json.loads(saved)['state'], 'DIFFERS')
             self.assertEqual(subprocess.run(command, cwd=scratch, capture_output=True).returncode, 2)
             self.assertEqual(saved, receipt.read_bytes())
+
+    def test_invalid_annotation_or_parent_cannot_match(self):
+        for field, value in [('review', 4), ('review', dict(note=1, question='open')),
+                             ('review', dict(note='', question='unknown')), ('parent', []),
+                             ('parent', 'z'*64)]:
+            with self.subTest(field=field, value=value):
+                self.setUp()
+                self.packet[field] = value
+                rehash(self.packet)
+                with self.assertRaises(ContractError):
+                    self.check()
+
+    def test_integer_spelling_of_zero_is_interoperable(self):
+        self.packet['evidence']['rows'][0]['time_s'] = 0
+        receipt = self.check()
+        self.assertEqual(receipt['state'], 'MATCH')
+        self.assertIn('version', receipt['runtime'])
