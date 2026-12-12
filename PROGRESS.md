@@ -1,6 +1,6 @@
 # Vital Rehearsal — Progress
 
-**2026-12-12 · Policy draft.** The [owner receipt consumer](docs/REVIEW_BOUND.md) and preflight have local regression coverage. Deployment on the default branch and a live owner receipt remain unverified. Existing technical reviews do not cover this addition.
+**2026-12-12 · Policy draft.** The [owner comment consumer](docs/REVIEW_BOUND.md) and read-only preflight have local regression coverage. The historical archive contains no eligible PRs. Deployment on the default branch and a live owner receipt remain unverified. Existing technical reviews do not cover this addition.
 
 Current operational progress log. For the detailed historical release and scientific-gate ledger (required by `tools/validate_plan.py`), see [STATUS.md](STATUS.md). For owner-only gates, see [BLOCKERS.md](BLOCKERS.md).
 

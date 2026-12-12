@@ -1,4 +1,5 @@
 """Exercise the owner receipt consumer with synthetic GitHub responses."""
+import base64
 import copy
 import hashlib
 import json
@@ -64,8 +65,10 @@ def packet(kind="APPROVALS"):
 class GitHub:
     def __init__(self):
         self.posts = []
-        self.pr = {"state": "open", "user": {"id": 200}, "head": {"sha": HEAD},
-                   "base": {"sha": TIP, "ref": "series"}, "body": "APPROVE",
+        self.pr = {"state": "open", "number": 77, "merged": False, "locked": False,
+                   "user": {"id": 200}, "head": {"sha": HEAD},
+                   "base": {"sha": TIP, "ref": "series", "repo": {"full_name": gate.REPO}},
+                   "body": "Built-by: gpt-6.3-astra\nBuilt-by-effort: high",
                    "draft": False}
         self.merge_base = BASE
         self.ancestor = True
@@ -73,11 +76,15 @@ class GitHub:
         self.main = POLICY
         self.proof = None
         self.actor = OWNER
-        self.move = False
+        self.workflow_id = 5
+        self.conclusion = "failure"
+
+    def viewer(self):
+        return self.actor["id"]
 
     def get(self, path):
         if path == "":
-            return dict(full_name=BINDING["repo"], default_branch="main", owner=OWNER.copy())
+            return dict(full_name=BINDING["repo"], default_branch="main", owner=OWNER.copy(), permissions=dict(push=True))
         if path == "/pulls/77":
             return copy.deepcopy(self.pr)
         if path == "/branches/main":
@@ -89,34 +96,39 @@ class GitHub:
             sha = self.merge_base if a == TIP or not self.ancestor else a
             return {"merge_base_commit": {"sha": sha}}
         if path == "/actions/workflows/review-bound.yml":
-            return {"state": "active" if self.active else "disabled_manually",
+            return {"id": 5, "state": "active" if self.active else "disabled_manually",
                     "path": ".github/workflows/review-bound.yml"}
-        if path == f"/commits/{HEAD}/status":
-            return {"statuses": [self.proof] if self.proof else []}
+        if path == f"/commits/{HEAD}/statuses?per_page=100":
+            return [self.proof] if self.proof else []
+        if path == "/issues/77/comments?per_page=1":
+            return []
+        if path.startswith("/contents/"):
+            file = path.split("?")[0][10:]
+            return dict(content=base64.b64encode((ROOT / file).read_bytes()))
         if path == "/actions/runs/123":
-            return dict(actor=self.actor, head_sha=POLICY, path=".github/workflows/review-bound.yml",
-                        event="repository_dispatch", conclusion="success", run_attempt=1)
+            return dict(head_sha=POLICY, path=gate.WORKFLOW, workflow_id=self.workflow_id,
+                        event="issue_comment", status="completed", conclusion=self.conclusion, run_attempt=1)
         raise AssertionError(path)
 
     def post(self, path, data):
         assert path == f"/statuses/{HEAD}"
         self.posts.append(data)
-        if self.move:
-            self.pr["head"]["sha"] = digest("moved")[:40]
-        if data["context"] == "review-bound/preflight":
-            self.proof = dict(data, creator={"login": "github-actions[bot]"},
-                              created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+
+    def receipt(self):
+        binding, author, body = gate.snapshot(self, self.pr, 100, POLICY)
+        self.proof = dict(context="review-bound", state="failure",
+                          description=gate.MISSING + " " + gate.fingerprint([binding, body]),
+                          target_url=gate.RUN_URL + "123", creator={"login": "github-actions[bot]"},
+                          created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 
 
 class ReviewBoundTests(unittest.TestCase):
     def setUp(self):
         self.api = GitHub()
-        self.event = dict(action="review-bound", sender=OWNER.copy(),
-                          repository=dict(full_name=BINDING["repo"], default_branch="main",
-                                          owner=OWNER.copy()))
 
     def consume(self, data, models=MODELS):
-        gate.consume(self.api, dict(self.event, client_payload=data), models, POLICY, 123)
+        actual = gate.live(self.api, 77, POLICY)
+        return gate.validate_receipt(self.api, data, models, actual)
 
     def rejected(self, data, models=MODELS):
         self.api.posts.clear()
@@ -126,13 +138,10 @@ class ReviewBoundTests(unittest.TestCase):
 
     def test_current_cross_family_only(self):
         data = packet()
-        self.consume(data)
-        self.assertEqual(self.api.posts[-1]["context"], "review-bound")
-        self.assertEqual(self.api.posts[-1]["state"], "success")
+        self.assertEqual(self.consume(data), "APPROVALS")
         data["author"] = model(OPUS)
         data["reviews"] = [approval(ASTRA), approval(NEON)]
-        self.consume(data)
-        self.assertEqual(self.api.posts[-1]["state"], "success")
+        self.assertEqual(self.consume(data), "APPROVALS")
 
     def test_empty_partial_duplicate_same_family_and_supplementary_are_blocked(self):
         for reviews in [[], [approval(OPUS)], [approval(OPUS)] * 2,
@@ -163,24 +172,21 @@ class ReviewBoundTests(unittest.TestCase):
         for field, value in dict(repo="other", author_id=201, head=BASE, tip=HEAD,
                                  target="main", merge_base=TIP, policy=HEAD, pr=True).items():
             self.rejected(dict(packet(), binding=dict(BINDING, **{field: value})))
-        self.event["sender"]["id"] = 201
+        self.api.pr["user"]["id"] = 201
         self.rejected(packet())
         self.assertFalse(self.api.posts)
-        self.event["sender"]["id"] = 100
+        self.api.pr["user"]["id"] = 200
         self.api.main = HEAD
         self.rejected(packet())
         self.api.main = POLICY
-        self.api.move = True
+        self.api.pr["head"]["sha"] = TIP
         self.rejected(packet())
 
     def test_builder_receipt_preserves_verdicts_and_cannot_approve(self):
         data = packet("BUILDER_FIXED")
         original = copy.deepcopy(data)
-        self.consume(data)
+        self.assertEqual(self.consume(data), "BUILDER_FIXED")
         self.assertEqual(data, original)
-        self.assertEqual(self.api.posts[-1]["context"], "review-bound")
-        self.assertEqual(self.api.posts[-1]["state"], "pending")
-        self.assertIn("BUILDER_FIXED", self.api.posts[-1]["description"])
         self.assertFalse(any(x["state"] == "success" for x in self.api.posts))
         self.api.ancestor = False
         self.rejected(data)
@@ -218,8 +224,8 @@ class ReviewBoundTests(unittest.TestCase):
             gate.preflight(self.api, data, MODELS)
         with self.assertRaises(gate.Rejected):
             check()
-        self.consume(data)
-        self.assertEqual([x["context"] for x in self.api.posts], ["review-bound/preflight"])
+        self.api.receipt()
+        self.assertFalse(self.api.posts)
         check()
         self.api.active = False
         with self.assertRaises(gate.Rejected):
@@ -234,14 +240,15 @@ class ReviewBoundTests(unittest.TestCase):
             check()
         self.rejected(dict(data, reviewers=[model(OPUS), model(ASTRA)]))
         self.rejected(dict(data, reviewers=[model(OPUS), model("unknown")]))
-        self.consume(dict(data, route="GROUPED", reviewers=[model(OPUS), model(ASTRA)]))
+        self.api.receipt()
+        data.update(route="GROUPED", reviewers=[model(OPUS), model(ASTRA)])
         with self.assertRaises(gate.Rejected):
             check()
 
     def test_retired_identity_stays_historical_and_supplementary_cannot_approve(self):
         old = dict(packet("BUILDER_FIXED"), author=model("gpt-6.2-astra"))
-        self.consume(old)
-        self.assertEqual(self.api.posts[-1]["state"], "pending")
+        self.assertEqual(self.consume(old), "BUILDER_FIXED")
+        self.assertFalse(self.api.posts)
         self.assertEqual(old["author"]["model"], "gpt-6.2-astra")
         self.rejected(dict(packet("PREFLIGHT"), author=old["author"]))
         self.rejected(dict(packet(), reviews=[approval("gpt-6.2-astra"), approval(NEON)]))
@@ -258,14 +265,13 @@ class ReviewBoundTests(unittest.TestCase):
         self.api.merge_base = HEAD
         self.rejected(packet())
         self.api.merge_base = BASE
-        self.event["action"] = "not-a-consumer"
-        self.rejected(packet())
+        self.rejected(dict(packet(), kind="not-a-consumer"))
         with self.assertRaises(gate.Rejected):
             json.loads('{"author":"a","author":"b"}', object_pairs_hook=gate.unique_fields)
 
     def test_invalid_probe_or_unrelated_workflow_cannot_enable_an_audit(self):
         plan = packet("PREFLIGHT")
-        self.consume(plan)
+        self.api.receipt()
         original = self.api.proof
         for mutation in (dict(target_url="https://example.org/123"),
                          dict(creator={"login": "somebody"}), dict(description="wrong"),
@@ -274,16 +280,28 @@ class ReviewBoundTests(unittest.TestCase):
             with self.assertRaises(gate.Rejected):
                 gate.preflight(self.api, plan, MODELS)
         self.api.proof = original
+        self.api.workflow_id = 6
+        with self.assertRaises(gate.Rejected):
+            gate.preflight(self.api, plan, MODELS)
+        self.api.workflow_id = 5
+        self.api.conclusion = "startup_failure"
+        with self.assertRaises(gate.Rejected):
+            gate.preflight(self.api, plan, MODELS)
+        self.api.conclusion = "failure"
         self.api.main = TIP
         with self.assertRaises(gate.Rejected):
             gate.preflight(self.api, plan, MODELS)
 
-    def test_consumer_has_one_trusted_trigger_and_never_checks_out_a_pr(self):
+    def test_consumer_has_only_trusted_triggers_and_never_checks_out_a_pr(self):
         text = (ROOT / ".github/workflows/review-bound.yml").read_text()
-        for required in ("repository_dispatch:", "statuses: write", "contents: read",
+        for required in ("issue_comment:", "workflow_run:", "statuses: write", "contents: read",
                          "ref: ${{ github.sha }}", "persist-credentials: false",
                          "python3 -I tools/review_bound.py consume"):
             self.assertIn(required, text)
-        for forbidden in ("pull_request_target", "pull_request:", "workflow_dispatch:",
+        for forbidden in ("pull_request_target", "repository_dispatch:", "pull_request:", "workflow_dispatch:",
                           "contents: write", "client_payload.", "github.event.pull_request"):
             self.assertNotIn(forbidden, text)
+        metadata = (ROOT / ".github/workflows/review-metadata.yml").read_text()
+        self.assertIn("permissions: {}", metadata)
+        self.assertIn("types: [edited]", metadata)
+        self.assertNotRegex(metadata, "checkout|write|script:|artifact")

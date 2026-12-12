@@ -76,6 +76,7 @@ class Reader(GitHub):
         self.job = dict(name="Linux x86_64 CPython 3.12 verification", head_sha=HEAD,
                         conclusion="success", status="completed")
         self.parents = [dict(sha=digest("3")[:40])]
+        self.statuses = []
         self.comments = []
         self.duplicate = self.changed = False
 
@@ -86,6 +87,8 @@ class Reader(GitHub):
             return self.run
         if path == "/actions/runs/321/jobs?per_page=100":
             return dict(total_count=1, jobs=[self.job])
+        if path.startswith(f"/commits/{HEAD}/statuses?"):
+            return self.statuses
         if path == "/commits/" + HEAD:
             return dict(sha=HEAD, parents=self.parents)
         if path.startswith("/pulls?"):
@@ -137,6 +140,7 @@ class CommentTests(unittest.TestCase):
                                  pr_body_sha256=digest(BODY.strip()), effort="medium", round=True,
                                  evidence_sha256=digest(NEON), findings=["unresolved"]).items():
             self.check([dict(votes[0], **{field: value}), votes[1]])
+        self.check([dict(votes[0], unresolved=True), votes[1]])
         for reviewer in (ASTRA, "gpt-6.2-astra", "gpt-6.3-astra-high", NEON+"-medium", NEON+"-high"):
             self.check([record(reviewer), record(NEON)])
 
@@ -182,6 +186,8 @@ class CommentTests(unittest.TestCase):
             rows, archive = example(fixed)
             self.check(rows, archive, "success")
             self.check(rows, {})
+            self.check([dict(rows[0], author_id=901)] + rows[1:], archive)
+            self.check(rows[:-1] + [dict(rows[-1], findings=["unverified"])], archive)
             for field, value in dict(candidate=BASE, reviewed=BASE, digest=digest("other"),
                                      base=TIP, opus="CHANGES", astra="UNVERIFIED").items():
                 bad = copy.deepcopy(archive)
@@ -200,6 +206,117 @@ class CommentTests(unittest.TestCase):
             step["supplementary"] += 1
             for extra in ("null", dict(rows[-3], verdict="CHANGES", findings=["withdrawn"])):
                 self.check(bad[:-2]+[extra]+bad[-2:], archive)
+
+    def test_invalid_policy_identity_or_prior_withdrawal(self):
+        rows, archive = example(False)
+        self.check(rows, archive, event="repository_dispatch", result=None)
+        bad = copy.deepcopy(rows)
+        bad[-1]["reviewer_model"] = ASTRA
+        self.check(bad, archive)
+        rows, archive = example(True)
+        self.check([record(OPUS, "CHANGES")] + rows, archive)
+        for i in range(6):
+            bad = copy.deepcopy(rows)
+            bad[i]["pr_body_sha256"] = digest("other")
+            self.check(bad, archive)
+        bad = copy.deepcopy(rows)
+        bad[1].update(verdict="UNVERIFIED", findings=["F1"])
+        self.check(bad, archive)
+        bad = copy.deepcopy(rows)
+        bad[1].update(findings=["missing-fix"])
+        self.check(bad, archive)
+        bad = copy.deepcopy(rows)
+        bad[-1]["fixes"][0]["regression"]["before"]["result"] = "PASS"
+        self.check(bad, archive)
+        self.api.load(rows)
+        self.api.comments[2]["user"]["id"] += 1
+        self.check(archive=archive)
+        self.api.load(rows)
+        self.api.comments[4]["updated_at"] = "2026-01-02T10:00:00Z"
+        self.check(archive=archive)
+        self.api.ancestor = False
+        self.check(rows, archive)
+
+    def test_cannot_skip_current_head_objection_before_technical(self):
+        rows, archive = example(True)
+        for step in rows[-1]["rounds"]:
+            step["technical"] += 1
+            step["supplementary"] += 1
+        self.check([record(NEON, "CHANGES")] + rows, archive)
+
+    def test_no_automatic_pass_when_owner_deletes_or_edits_a_withdrawal(self):
+        self.api.load([record(OPUS), record(NEON), record(OPUS, "CHANGES")])
+        removed = self.api.comments.pop()
+        self.api.event.update(action="deleted", comment=removed)
+        self.check()
+        removed["body"], prior = "Changed", removed["body"]
+        self.api.event.update(action="edited", changes={"body": {"from": prior}})
+        self.check()
+        self.api.statuses = [dict(self.api.posts[0], creator={"login": "github-actions[bot]"})]
+        self.api.event.update(action="created")
+        self.check()
+        for item in self.api.comments:
+            item["id"] += 3
+        self.check(result="success")
+
+    def test_normal_correction_needs_two_current_votes(self):
+        rows, _ = example(True)
+        for field in ("mode", "quota_evidence_sha256"):
+            del rows[-1][field]
+        self.check(rows)
+        both = rows + [record(OPUS), record(NEON)]
+        self.check(both, result="success")
+        both[-3]["fixes"] = []
+        self.check(both)
+
+    def test_external_preflight_requires_real_author_and_owner_path(self):
+        api = GitHub()
+        api.pr["body"] = "An external change"
+        api.pr["user"]["type"] = "User"
+        plan = dict(packet("PREFLIGHT"), author=dict(model="external", effort=None))
+        api.receipt()
+        gate.preflight(api, plan, MODELS)
+        api.pr["locked"] = True
+        with self.assertRaises(gate.Rejected):
+            gate.preflight(api, plan, MODELS)
+        api.pr["locked"] = False
+        api.pr["user"] = OWNER
+        with self.assertRaises(gate.Rejected):
+            gate.preflight(api, plan, MODELS)
+
+    def test_no_policy_self_authorization_even_with_a_pin(self):
+        rows, archive = example(False)
+        archive["pulls"]["32"] = archive["pulls"].pop("77")
+        for row in rows:
+            row.update(pull_number=32)
+        with self.assertRaises(gate.Rejected):
+            gate.decision(self.api, dict(enumerate(rows, 1)), dict(BINDING, pr=32, author_id=100),
+                          dict(model=ASTRA, effort="high"), digest(BODY), 100, MODELS, archive)
+
+    def test_live_reads_fail_closed_during_change(self):
+        from unittest.mock import patch
+        original = self.api.get
+        for path in ("/branches/main", "/branches/series", "/issues/77/comments?per_page=100&page=1"):
+            seen = []
+            def changed(route):
+                value = original(route)
+                if route == path:
+                    seen.append(route)
+                    if len(seen) > 1:
+                        return [] if "comments" in route else {"commit": {"sha": HEAD}}
+                return value
+            with patch.object(self.api, "get", changed):
+                self.check([record(OPUS), record(NEON)])
+            self.assertGreater(len(seen), 1)
+
+    def test_author_declarations_do_not_supply_votes(self):
+        for body in ("Built-by: OpenAI Codex", BODY + "Built-by: gpt-6.2-astra",
+                     BODY + "Built-by-effort: low", BODY + "Built-by: " + ASTRA,
+                     "Built-by: gpt-6.2-astra\nBuilt-by-effort: high"):
+            self.api.pr["body"] = body
+            self.check([record(m, pr_body_sha256=digest(body)) for m in (OPUS, NEON)])
+        self.api.pr["body"] = BODY + "Grouped review evidence APPROVE"
+        self.check([])
 
     def test_parent_ci_and_every_fix(self):
         rows, archive = example(True)
