@@ -46,3 +46,7 @@ The [calendar exercise](docs/CAPACITY.md) separates refusals, waits and staffing
 ## Atlas draft · Selective review
 
 The [offline exchange](docs/EXCHANGE.md) previews a bounded question and note against a versioned selection. Explicit approval creates a fresh revision. Old inputs stay available for recovery.
+
+## Atlas draft · Local assistance
+
+A [local classifier](docs/ASSISTANT.md) retrieves a review question with a computed observation. Its suggestion can be refused or corrected. Word similarity cannot establish a scientific result.
