@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from . import exchange
 from .capacity import compare_capacity
 from .contracts import ContractError, read_json
 from .model_cards import card_for
@@ -77,6 +78,8 @@ def compare(samples=101, duration_s=5, unit='mmHg/s'):
 
 
 OPERATIONS = {
+    'packet.prepare': exchange.prepare,
+    'packet.preview': exchange.preview,
     'capacity.compare': compare_capacity,
     'model.scope': scope,
     'limitations.report': limitations,
@@ -100,11 +103,14 @@ def call(operation, arguments):
 
 def main(argv):
     parser = argparse.ArgumentParser(prog='vital-rehearsal atlas')
-    parser.add_argument('operation', choices=OPERATIONS)
+    parser.add_argument('operation', choices=[*OPERATIONS, 'export', 'review'])
     parser.add_argument('--input', type=Path, help='Bounded JSON arguments')
-    args = parser.parse_args(argv)
     try:
-        result = call(args.operation, read_json(args.input) if args.input else {})
+        if argv and argv[0] in ('export', 'review'):
+            result = exchange.command(argv)
+        else:
+            args = parser.parse_args(argv)
+            result = call(args.operation, read_json(args.input) if args.input else {})
         print(json.dumps(result, indent=2, allow_nan=False))
         return 0
     except (ContractError, OSError, ImportError) as error:

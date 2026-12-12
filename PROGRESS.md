@@ -42,3 +42,7 @@ The [disagreement exercise](docs/DISAGREEMENT.md) compares two prescribed expres
 ## Atlas draft · Fictional capacity
 
 The [calendar exercise](docs/CAPACITY.md) separates refusals, waits and staffing. The scenario preference depends on arrival timing and the declared comparison rule.
+
+## Atlas draft · Selective review
+
+The [offline exchange](docs/EXCHANGE.md) previews a bounded question and note against a versioned selection. Explicit approval creates a fresh revision. Old inputs stay available for recovery.
