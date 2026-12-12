@@ -143,12 +143,11 @@ def inspect(directory, *, include_environment=False):
         reason = None
     if reason:
         raise ContractError(reason, code='VR-E019')
-    spec = read_json(directory / 'study.json')
+    spec=read_json(directory/'study.json')
     if not isinstance(spec, dict):
         validate(spec)  # Report the same root-type error as research validate.
-    obj = dict(spec)
-    seal = obj.pop('seal', None)
-    if seal != sha(canonical_json(obj)):
+    obj=dict(spec); seal=obj.pop('seal',None)
+    if seal!=sha(canonical_json(obj)):
         raise ContractError('bundle study seal mismatch', code='VR-E020')
     if include_environment:
         result = read_json(directory / 'result.json')
