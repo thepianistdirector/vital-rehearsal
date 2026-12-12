@@ -78,6 +78,10 @@ def validate(spec,sealed=True):
         if not isinstance(jobs,list) or not 1<=len(jobs)<=10000:
             raise ContractError('jobs must contain 1..10000 entries', code='VR-E014')
         ids=set()
+        # Only the queue has a variable-length input table. Compact jobs can
+        # exceed the JSON limit when sealed and indented for the worker.
+        study = spec if sealed else dict(obj, seal=sha(canonical_json(obj)))
+        decode_json(canonical_json(study))
         for job in jobs:
             if not isinstance(job,dict) or set(job)!={'id','arrival_s','service_s'}:
                 raise ContractError('job fields invalid', code='VR-E016')
@@ -86,10 +90,6 @@ def validate(spec,sealed=True):
             ids.add(job['id'])
             number(job['arrival_s'], 0, 1e6, 'arrival_s', 'VR-E032')
             number(job['service_s'], 0.001, 10000, 'service_s', 'VR-E033')
-    # A compact draft may fit on input but expand beyond the reader's limit.
-    # Check the exact sealed representation before creating a file or an attempt.
-    study = spec if sealed else dict(obj, seal=sha(canonical_json(obj)))
-    decode_json(canonical_json(study))
     return obj
 
 def manifest(directory):
