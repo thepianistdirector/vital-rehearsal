@@ -14,7 +14,7 @@ A planning team can contribute fictional calendars and compare two longer openin
 
 ## Proposed operating contract
 
-The CLI, callable API, embedded assistant and MCP should expose the same operations. A local agent reads model scope, inspects a comparison and proposes a limitation. The reviewer sees the exact diff. A wrong unit stops the proposal. After a manual edit, an older response must be rejected. Keep earlier revisions available for recovery.
+The CLI, callable API, embedded assistant and MCP should expose the same operations. A local agent reads model scope, inspects a comparison and proposes a limitation. The reviewer sees the exact diff. A wrong unit stops the proposal. Review against the chosen revision. A reply to the original packet must fail against a newer edit. Reopening the original creates a separate branch without the later note. Keep both copies. Offline files have no shared latest revision.
 
 A second reader can work without MCP using selected Markdown, JSON and editable domain files with versioned provenance. Return a proposal against the exported revision. Read access grants no write authority. Preserve original bundles and all failed attempts.
 

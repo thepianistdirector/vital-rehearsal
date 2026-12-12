@@ -37,7 +37,7 @@ def public_roadmap(vision: dict) -> dict:
     horizons = [
         dict(label="5 years", summary=h["fiveYears"], goals=h["longTermChecks"][0]),
         dict(label="3 years", summary=h["threeYears"], goals=h["longTermChecks"][1]),
-        dict(label="12 months", summary=vision["twelveMonthNorthStar"], goals=vision["whatMustBeTrue"]),
+        dict(label="12 months", summary=vision["twelveMonthNorthStar"], goals=[q["userCapability"] for q in vision["quarters"]]),
     ]
     return dict(vision=vision["purpose"], horizons=horizons, quarters=quarters)
 
@@ -68,6 +68,10 @@ def render(plan: dict) -> dict[str, str]:
     road=['# Vital Rehearsal outcome roadmap','',
        'Generated from [plan/tasks.json](plan/tasks.json); [TASKS.md](TASKS.md) contains the complete contracts. [STATUS.md](STATUS.md) separates implementation, automated results, scientific evidence, human review and public release.','',
        plan['objective'],'',f"**{len(successors)} successor outcomes; {len(native_ids)} native-publication outcomes; {len(plan['waves'])} waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.",'']
+    board = plan['questBoardSnapshot']
+    road += [f"**Quest board on {board['asOf']}** · {board['publishedActive']} active published quests across "
+             f"{board['publishedWaveGroups']} wave groups. The counts above describe the historical "
+             f"{plan['publication']['planDate']} plan. See the [quest map](docs/QUESTS.md).", '']
     vision=plan.get('vision')
     horizons=(vision or {}).get('horizons')
     if horizons:
@@ -108,7 +112,7 @@ def render(plan: dict) -> dict[str, str]:
         road.append(f"| {mapping['sourceId']} | {mapping['treatment']} | {', '.join(mapping['successorIds'])} |")
     export={'schemaVersion':1,'project':plan['project'],'canonicalSource':'plan/tasks.json','objective':plan['objective'],'limits':plan['limits'],
       'counts':{'canonicalRecords':len(tasks),'originalHistoricalRecords':27,'successorOutcomes':len(successors),'nativeOutcomes':len(native_ids),'nativeWaves':len(plan['waves'])},
-      'publication':plan['publication'],'accessInstructions':plan['accessInstructions'],'currentDelivery':plan.get('currentDelivery'),
+      'publication':plan['publication'],'questBoardSnapshot':plan['questBoardSnapshot'],'accessInstructions':plan['accessInstructions'],'currentDelivery':plan.get('currentDelivery'),
       'nativeWorkflow':'Create authorized draft tasks, reconcile actual returned IDs, save a draft task plan, submit its exact revision, obtain actual approval/review, then read back public native pages. This file does not perform publication or claim native completion.',
       'waves':[{**w,'taskIds':ordered_ids(w['taskIds'],tasks)} for w in plan['waves']],
       'tasks':[tasks[i] for i in native_ids], 'sourceMappings':plan['sourceMappings'],
@@ -124,6 +128,12 @@ def main() -> int:
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
     plan=json.loads((args.root/'plan/tasks.json').read_text())
+    from validate_plan import check_horizons, check_publication
+    errors = []
+    check_horizons(plan, errors)
+    check_publication(plan, errors)
+    if errors:
+        parser.error(" / ".join(errors))
     stale=[]
     for name,content in render(plan).items():
         path=args.root/name

@@ -31,6 +31,7 @@ class AtlasPlanTests(unittest.TestCase):
         self.assertEqual(snapshot['publishedActive'], 47)
         self.assertEqual(snapshot['available'] + snapshot['waiting'], 47)
         self.assertEqual(snapshot['publishedWaveGroups'], 14)
+        self.assertEqual(snapshot, json.loads((ROOT / 'plan/tasks.json').read_text())['questBoardSnapshot'])
 
     def test_long_term_checks_rejected_before_projection(self):
         import sys

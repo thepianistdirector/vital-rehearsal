@@ -6,6 +6,8 @@ Build an open atlas where a disagreement between mathematical models can be loca
 
 **217 successor outcomes; 220 native-publication outcomes; 28 waves.** The original 27 records and nine original waves remain unchanged in [lineage](plan/lineage/foundation-2026-09-07/plan__tasks.json). Their 24 aggregate research outcomes are mapped to successors and not counted twice in the native plan.
 
+**Quest board on 2026-12-12** · 47 active published quests across 14 wave groups. The counts above describe the historical 2026-09-08 plan. See the [quest map](docs/QUESTS.md).
+
 ## Roadmap at a glance
 
 Today the checkout can rerun one published encoding and a separate synthetic queue. Use the queue to learn the evidence trail. These targets build toward independent replication. The [six demonstrations](docs/QUESTS.md) reconcile existing work across publications. The [atlas guide](docs/ATLAS.md) describes the proposed human and agent workflow.
@@ -118,7 +120,7 @@ By 30 November 2027, aim to replay three independently reviewed, rights-cleared 
 
 The preserved original path is admission and rights → immutable study → real admitted adapter → independent source-based evaluation → durable bundles and recovery → qualified review → authorized public release → external public-artifact reproduction → native plan readback. The current finite v1.0 contract is docs/v1/CONTRACT.md; bounded exact-exposure numerical admission now supplements the original software control. Wave entry dependencies are integration prerequisites; each task’s explicit prerequisites govern work that may proceed independently.
 
-Wave order expresses integration and release horizon, not dates or promised throughput. Later and exploratory scope does not expand the finite current v1.0 contract. Public access: Public 1.0.0rc4 prerelease available at https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4. Anonymous checksums and same-host first run verified. See docs/v1/FIRST_RUN.md and docs/publication/v1/receipt.json. Final v1.0, qualified review, external human reproduction and native Tanduna publication remain pending.
+Wave order expresses integration and release horizon, not dates or promised throughput. Later and exploratory scope does not expand the finite current v1.0 contract. Public access: Public 1.0.0rc4 prerelease available at https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4. Anonymous checksums and same-host first run verified. See docs/v1/FIRST_RUN.md and docs/publication/v1/receipt.json. Final v1.0, qualified review, external human reproduction and publication of the historical 220-outcome plan remain pending.
 
 ## Limits
 
@@ -126,7 +128,7 @@ Wave order expresses integration and release horizon, not dates or promised thro
 - Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.
 - Ben-Tal combination exposure admission is bounded numerical reproduction; its derivative inconsistency remains visible.
 - Care scheduling remains independent; no physiology-queue coupling is admitted without qualified domain review.
-- Human-qualified interpretation, external human reproduction, public release approval and Tanduna publication are separate pending gates.
+- Human-qualified interpretation, external human reproduction, public release approval and publication of the historical 220-outcome plan are separate gates.
 
 ## Wave 0: Accepted architecture and planning foundation
 

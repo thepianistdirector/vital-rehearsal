@@ -32,10 +32,10 @@ Now copy the original draft to wrong.json and change `time_unit` from `second` t
 
 ## Repeat or investigate
 
-From a trusted queue bundle you created, run its own copy of the code in one offline command from the checkout.
+Run `research list --output runs/lesson` and choose one trusted bundle you created. Set `BUNDLE` to its printed directory. Keep the path quoted even if you have several attempts.
 
 ```sh
-.venv/bin/python -I runs/lesson/*/source.pyz research run runs/lesson/*/study.json --output runs/replay
+.venv/bin/python -I "${BUNDLE:?Choose one trusted bundle}/source.pyz" research run "$BUNDLE/study.json" --output runs/replay
 ```
 
 Compare schedule.csv and metrics across attempts. IDs, timestamps and costs can differ. Never run an untrusted archive. For failed attempts keep stderr.log, runtime.json, study.json and result.json if present. Use `research list --output runs/lesson` to locate unfinished attempts and `research recover BUNDLE --output runs/retry` to start fresh. Replace BUNDLE with the actual path. Record discrepancies and missing outputs alongside successes.

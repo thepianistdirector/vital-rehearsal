@@ -2,6 +2,12 @@
 
 Current operational progress log. For the detailed historical release and scientific-gate ledger (required by `tools/validate_plan.py`), see [STATUS.md](STATUS.md). For owner-only gates, see [BLOCKERS.md](BLOCKERS.md).
 
+## 2026-12-12 — Evidence snapshot
+
+The [published board](https://tanduna.com/projects/vital-rehearsal/quests) had 47 active quests in 14 groups. The scoped open list returned 36 available and 11 waiting, with no claims. This count excludes seven unpublished drafts. The 220-outcome repository plan dated 2026-09-08 has its own publication record. The two records describe different work lists.
+
+At `a08bec6e`, Linux x86_64 CPython 3.12.14 with the pinned dependencies ran 93 tests locally using `.venv/bin/python -m unittest discover -s tests -v`. Both packaged CLI examples completed and passed inspection. Hosted draft verification is skipped.
+
 ## 2026-12-12 — Atlas direction under review
 
 The [atlas](docs/ATLAS.md) keeps the queue as onboarding. The 2036 destination is a network of independently challengeable mathematical comparisons with separate synthetic capacity planning. All six [demonstrations](docs/QUESTS.md) preserve earlier quest IDs. A fresh project read found 47 published active quests and seven unpublished drafts. No new claim, accepted model, independent receipt or release is implied.

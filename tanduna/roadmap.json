@@ -21,9 +21,10 @@
       "label": "12 months",
       "summary": "By 30 November 2027, aim to replay three independently reviewed, rights-cleared mathematical models and seeded synthetic cohorts offline from one archive. Verify units, quantity kinds and reference frames. List unsupported cases and retain failures. Require an independent reproduction receipt for each model. A first queue replay in under five minutes on a prepared Linux machine is an onboarding target.",
       "goals": [
-        "Stable 1.0 requires clean packaged CI reproduction, versioned applicability cards, strict unit and quantity checks, qualified interpretation review and external reproduction.",
-        "Keep unsupported inputs out of workers. Preserve failed attempts, sealed protocols, rights notices and the original evaluator.",
-        "The queue stays independent. Any future one-way mapping requires qualified review. Pulse scope remains unresolved. No whole-body engines, patient data or clinical advice."
+        "A learner replays the queue and one published encoding offline, catches a unit error and preserves a corrected explanation.",
+        "By May 2027, compare a second candidate with the admitted example under declared conditions, or explain why comparison is unsupported. Keep solver spread separate from sensitivity and held-out confirmation.",
+        "By August 2027, compare extra sites with longer hours on identical fictional demand. Independently replay seeded synthetic cohorts and account for refusals and failed cases. No linkage without qualified review.",
+        "By November 2027, an independent reviewer can replay all three models on a clean machine, check each observable against its declared criterion and report every difference."
       ]
     }
   ],

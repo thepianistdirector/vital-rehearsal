@@ -153,14 +153,27 @@
     "Zero real patient data, clinical care guidance, dosing, whole-body engines, or biological engineering.",
     "Ben-Tal combination exposure admission is bounded numerical reproduction; its derivative inconsistency remains visible.",
     "Care scheduling remains independent; no physiology-queue coupling is admitted without qualified domain review.",
-    "Human-qualified interpretation, external human reproduction, public release approval and Tanduna publication are separate pending gates."
+    "Human-qualified interpretation, external human reproduction, public release approval and publication of the historical 220-outcome plan are separate gates."
   ],
   "accessInstructions": {
     "releaseStatus": "PUBLIC PRERELEASE; HUMAN REVIEW PENDING",
     "releaseUrl": "https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4",
-    "text": "Public 1.0.0rc4 prerelease available at https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4. Anonymous checksums and same-host first run verified. See docs/v1/FIRST_RUN.md and docs/publication/v1/receipt.json. Final v1.0, qualified review, external human reproduction and native Tanduna publication remain pending."
+    "text": "Public 1.0.0rc4 prerelease available at https://github.com/thepianistdirector/vital-rehearsal/releases/tag/v1.0.0rc4. Anonymous checksums and same-host first run verified. See docs/v1/FIRST_RUN.md and docs/publication/v1/receipt.json. Final v1.0, qualified review, external human reproduction and publication of the historical 220-outcome plan remain pending."
+  },
+  "questBoardSnapshot": {
+    "asOf": "2026-12-12",
+    "scope": "Published Vital Rehearsal quests only. Excludes unpublished drafts and the historical native plan.",
+    "publishedActive": 47,
+    "available": 36,
+    "waiting": 11,
+    "claimed": 0,
+    "superseded": 40,
+    "publishedWaveGroups": 14,
+    "source": "https://tanduna.com/projects/vital-rehearsal/quests"
   },
   "publication": {
+    "scope": "Historical 220-outcome native plan only. The current quest board has its own snapshot.",
+    "planDate": "2026-09-08",
     "status": "NOT PUBLISHED",
     "projectUrl": "https://tanduna.com/projects/vital-rehearsal",
     "roadmapUrl": "https://tanduna.com/projects/vital-rehearsal/roadmap",

@@ -1,6 +1,6 @@
 # Choose a demonstration
 
-Public snapshot on 11 December 2026 · [Vital Rehearsal](https://tanduna.com/projects/vital-rehearsal) · 36 ready, 11 waiting, none claimed or complete. Three publications display 14 wave groups. These six teaching demonstrations reuse all 47 active IDs. The order combines published dependencies, written prerequisites across plans and the glossary needed by VR-Q71. Recheck the live brief and claim before work.
+Public snapshot checked again on 12 December 2026 · [Vital Rehearsal](https://tanduna.com/projects/vital-rehearsal) · 36 available, 11 waiting, none claimed or complete. Three publications display 14 wave groups. These six teaching demonstrations reuse all 47 active IDs. The order combines published dependencies, written prerequisites across plans and the glossary needed by VR-Q71. Recheck the live brief and claim before work.
 
 Start by committing a failing test in the linked scope. Each link gives the exact allowed files, exclusions, size, model instructions, acceptance checks and proof commands. Use synthetic or rights-cleared development copies only. Leave frozen evidence, evaluators, source equations and lineage intact. Hold any conflicting work for review. Run the [repository checks](../CONTRIBUTING.md) in addition to the brief.
 
