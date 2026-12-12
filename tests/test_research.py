@@ -110,4 +110,44 @@ class Research(unittest.TestCase):
         self.assertNotIn('<svg', (directory / 'report.html').read_text())
         self.assertEqual(inspect(directory)['execution_state'], 'FAILED')
 
+
+    def test_worker_completion_requires_a_renderable_schedule(self):
+        from unittest.mock import patch
+        from vital_rehearsal.scheduler import solve
+        spec = sealed('synthetic-fcfs')
+
+        def launch(args, **kwargs):
+            directory = Path(args[-1])
+            completed = solve(spec, directory)
+            csv_file = directory / 'schedule.csv'
+            rows = csv_file.read_text().splitlines()
+            if fault == 'missing':
+                csv_file.unlink()
+            elif fault == 'empty':
+                csv_file.write_text('')
+            elif fault == 'column':
+                csv_file.write_text(csv_file.read_text().replace('start_s', 'unknown'))
+            elif fault == 'truncated':
+                csv_file.write_text(chr(10).join(rows[:-1]))
+            elif fault == 'nonfinite':
+                csv_file.write_text(csv_file.read_text().replace('1.5', 'nan'))
+            elif fault == 'reply':
+                completed = []
+            (directory / 'worker-result.json').write_text(json.dumps(completed))
+            return Worker()
+
+        class Worker:
+            def wait(self, timeout):
+                return 0
+
+        for fault in ('missing', 'empty', 'column', 'truncated', 'nonfinite', 'reply'):
+            with self.subTest(fault=fault), patch('subprocess.Popen', side_effect=launch):
+                directory, result = run(spec, self.root)
+                self.assertEqual(result['execution_state'], 'FAILED')
+                self.assertEqual(result['conclusion'], 'NO_SCIENTIFIC_RESULT')
+                self.assertIn('error', result)
+                self.assertEqual(inspect(directory), result)
+                self.assertTrue((directory / 'worker-result.json').exists())
+                self.assertNotIn('<svg', (directory / 'report.html').read_text())
+
 if __name__=='__main__':unittest.main()
