@@ -167,6 +167,16 @@ class Research(unittest.TestCase):
                     writer = csv.DictWriter(stream, fieldnames=list(records[0]))
                     writer.writeheader()
                     writer.writerows(records)
+            elif fault == 'missing metric':
+                del completed['metrics']['mean_wait_s']
+            elif fault in ('mean_wait_s', 'max_wait_s', 'makespan_s'):
+                completed['metrics'][fault] = 0
+            elif fault == 'float count':
+                completed['metrics']['jobs'] = float(len(spec['jobs']))
+            elif fault == 'boolean count':
+                completed['metrics']['jobs'] = True
+            elif fault == 'boolean wait':
+                completed['metrics']['mean_wait_s'] = False
             elif fault == 'reply':
                 completed = []
             (directory / 'worker-result.json').write_text(json.dumps(completed))
@@ -177,8 +187,13 @@ class Research(unittest.TestCase):
                 return 0
 
         for fault in ('missing', 'empty', 'column', 'truncated', 'nonfinite', 'reply',
-                      'finish', 'arrival', 'overlap', 'order', 'server'):
-            spec = sealed('synthetic-fcfs', servers=2 if fault == 'server' else 1)
+                      'finish', 'arrival', 'overlap', 'order', 'server',
+                      'mean_wait_s', 'max_wait_s', 'makespan_s', 'missing metric',
+                      'float count', 'boolean count', 'boolean wait'):
+            if fault in ('boolean count', 'boolean wait'):
+                spec = sealed('synthetic-fcfs', jobs=example('synthetic-fcfs')['jobs'][:1])
+            else:
+                spec = sealed('synthetic-fcfs', servers=2 if fault == 'server' else 1)
             with self.subTest(fault=fault), patch('subprocess.Popen', side_effect=launch):
                 directory, result = run(spec, self.root)
                 self.assertEqual(result['execution_state'], 'FAILED')
@@ -186,6 +201,11 @@ class Research(unittest.TestCase):
                 self.assertIn('error', result)
                 self.assertEqual(inspect(directory), result)
                 self.assertTrue((directory / 'worker-result.json').exists())
+                self.assertNotIn('metrics', result)
+                if fault == 'mean_wait_s':
+                    reply = json.loads((directory / 'worker-result.json').read_text())
+                    self.assertEqual(reply['metrics']['mean_wait_s'], 0)
+                    self.assertIn(fault, result['error'])
                 self.assertNotIn('<svg', (directory / 'report.html').read_text())
 
 if __name__=='__main__':unittest.main()
