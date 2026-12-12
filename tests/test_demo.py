@@ -53,3 +53,10 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(data["execution_state"], "FAILED")
         self.assertEqual(data["inspection"]["integrity"], "VERIFIED")
         self.assertTrue(Path(data["report"]).exists())
+
+    def test_list_demo_destination_shows_actual_attempt(self):
+        data = self.invoke()
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(research.main(["list", "--output", str(self.path)]), 0)
+        self.assertEqual(json.loads(out.getvalue())["attempts"],
+                         [{"directory": data["bundle"], "state": "COMPLETED"}])

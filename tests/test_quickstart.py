@@ -17,6 +17,10 @@ class QuickstartTests(unittest.TestCase):
         self.assertEqual(install, ".venv/bin/python -m pip install -r requirements.txt")
         self.assertEqual([c.split()[4] for c in commands], ["example", "seal", "run", "inspect"])
         with temporary_directory() as scratch:
+            # The README lesson may already exist in this checkout.
+            for name in ("draft.json", "study.json"):
+                Path(scratch, name).write_text("keep")
+            Path(scratch, "runs/lesson/prior").mkdir(parents=True)
             for cmd in commands:
                 python, isolated, runner, namespace, *args = cmd.split()
                 self.assertEqual([python, isolated, runner, namespace],
