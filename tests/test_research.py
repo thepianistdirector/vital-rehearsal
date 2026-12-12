@@ -38,6 +38,9 @@ class Research(unittest.TestCase):
         self.assertIn("missing", reason)
         self.assertIn("100", reason)
         self.assertLess(len(reason), 2048)
+        # A single oversized name also needs a bound.
+        path.write_text(json.dumps({**manifest(directory), 'x' * 5000: 'bogus'}))
+        self.assertIn('missing 1 name (list omitted)', self.inspect_cli(directory, 2)['reason'])
         (directory / "study.json").write_text(json.dumps(list(spec.items())))
         path.write_text(json.dumps(manifest(directory)))
         self.assertEqual(self.inspect_cli(directory, 2)["code"], "VR-E001")
@@ -123,6 +126,5 @@ class Research(unittest.TestCase):
         self.assertEqual(p.returncode,0,p.stdout+p.stderr)
         other=Path(json.loads(p.stdout)['bundle'])
         self.assertEqual((directory/'schedule.csv').read_bytes(),(other/'schedule.csv').read_bytes())
-
 
 if __name__=='__main__':unittest.main()

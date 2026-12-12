@@ -132,10 +132,11 @@ def inspect(directory, *, include_environment=False):
         missing = sorted(expected.keys() - actual.keys())
         changed = sorted(k for k in actual.keys() & expected.keys() if actual[k] != expected[k])
         def display(names):
+            omitted = f"{len(names)} {'name' if len(names) == 1 else 'names'} (list omitted)"
             if len(names) > 12 or any(len(name) > 128 for name in names):
-                return f'{len(names)} names (list omitted)'
+                return omitted
             encoded = json.dumps(names)
-            return encoded if len(encoded) <= 512 else f'{len(names)} names (list omitted)'
+            return encoded if len(encoded) <= 512 else omitted
 
         reason = (f'bundle integrity mismatch. added {display(added)}, '
                   f'missing {display(missing)}, changed {display(changed)}')
