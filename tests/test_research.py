@@ -114,7 +114,6 @@ class Research(unittest.TestCase):
     def test_worker_completion_requires_a_renderable_schedule(self):
         from unittest.mock import patch
         from vital_rehearsal.scheduler import solve
-        spec = sealed('synthetic-fcfs')
 
         def launch(args, **kwargs):
             directory = Path(args[-1])
@@ -131,6 +130,24 @@ class Research(unittest.TestCase):
                 csv_file.write_text(chr(10).join(rows[:-1]))
             elif fault == 'nonfinite':
                 csv_file.write_text(csv_file.read_text().replace('1.5', 'nan'))
+            elif fault in ('finish', 'arrival', 'overlap', 'order', 'server'):
+                with csv_file.open(newline='') as stream:
+                    records = list(csv.DictReader(stream))
+                self.assertEqual(records[1]['id'], 'job-0001')
+                if fault == 'finish':
+                    records[1]['finish_s'] = '4.0'
+                elif fault == 'arrival':
+                    records[1].update(arrival_s='0.5', wait_s='1.0')
+                elif fault == 'overlap':
+                    records[1].update(start_s='1.0', finish_s='2.5', wait_s='0.0')
+                elif fault == 'order':
+                    records[0], records[1] = records[1], records[0]
+                else:
+                    records[1]['server'] = '0'
+                with csv_file.open('w', newline='') as stream:
+                    writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+                    writer.writeheader()
+                    writer.writerows(records)
             elif fault == 'reply':
                 completed = []
             (directory / 'worker-result.json').write_text(json.dumps(completed))
@@ -140,7 +157,9 @@ class Research(unittest.TestCase):
             def wait(self, timeout):
                 return 0
 
-        for fault in ('missing', 'empty', 'column', 'truncated', 'nonfinite', 'reply'):
+        for fault in ('missing', 'empty', 'column', 'truncated', 'nonfinite', 'reply',
+                      'finish', 'arrival', 'overlap', 'order', 'server'):
+            spec = sealed('synthetic-fcfs', servers=2 if fault == 'server' else 1)
             with self.subTest(fault=fault), patch('subprocess.Popen', side_effect=launch):
                 directory, result = run(spec, self.root)
                 self.assertEqual(result['execution_state'], 'FAILED')
