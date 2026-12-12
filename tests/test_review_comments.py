@@ -77,10 +77,27 @@ class Reader(GitHub):
                         conclusion="success", status="completed")
         self.parents = [dict(sha=digest("3")[:40])]
         self.statuses = []
+        self.history = None
         self.comments = []
         self.duplicate = self.changed = False
 
+    def workflow_history(self, *events):
+        """GitHub assigns a run number before the verification job starts."""
+        items = []
+        for index, event in enumerate((*events, "0/completed/0"), 1):
+            items.append(dict(id=2000+index, run_number=index, path=gate.WORKFLOW,
+                              event="workflow_run" if "/completed/" in event else "issue_comment",
+                              display_title="RB2/" + event, conclusion="success"))
+        items[-1].update(id=987, conclusion=None)
+        return list(reversed(items))
+
     def get(self, path):
+        if path == "/actions/workflows/review-bound.yml/runs?per_page=100&page=1":
+            items = self.history
+            if items is None:
+                items = self.workflow_history(*(f"77/created/{c['id']}" for c in self.comments))
+            return dict(total_count=len(items), workflow_runs=items)
+
         if path == "":
             return self.repo
         if path == "/actions/runs/321":
@@ -339,3 +356,112 @@ class CommentTests(unittest.TestCase):
         self.api = Reader()
         self.api.parents.append(dict(sha=TIP))
         self.check(rows, archive)
+
+
+class WithdrawalTests(unittest.TestCase):
+    def setUp(self):
+        self.api = Reader()
+        self.api.load([record(OPUS), record(NEON)])
+        self.api.history = self.api.workflow_history(
+            "77/created/1", "77/created/2", "77/created/3", "77/deleted/3")
+        self.api.event["workflow_run"] = dict(event="pull_request", head_sha=HEAD, pull_requests=[])
+
+    def result(self):
+        self.api.posts.clear()
+        gate.verify(self.api, "workflow_run", self.api.event, MODELS, {}, POLICY, 987)
+        self.assertEqual(len(self.api.posts), 1)
+        return self.api.posts[0]["state"]
+
+    def test_lost_queued_deletion(self):
+        self.api.history[1]["conclusion"] = "cancelled"
+        self.assertEqual(self.result(), "failure")
+
+    def test_failed_first_read_no_status(self):
+        self.api.history[1]["conclusion"] = "failure"
+        self.assertEqual(self.result(), "failure")
+
+    def test_closed_then_reopened(self):
+        self.api.pr["state"] = "closed"
+        self.api.event.update(action="deleted", comment=dict(id=3, user=OWNER, body=gate.MARKER))
+        gate.verify(self.api, "issue_comment", self.api.event, MODELS, {}, POLICY, 986)
+        self.assertEqual(self.api.posts, [])
+        self.api.event = dict(repository=self.api.repo, workflow_run=self.api.event["workflow_run"])
+        self.api.pr["state"] = "open"
+        self.assertEqual(self.result(), "failure")
+
+    def test_return_to_previous_head(self):
+        self.api.statuses = []
+        self.api.history[1]["head_sha"] = POLICY
+        self.assertEqual(self.result(), "failure")
+
+    def test_missing_objection_even_without_deletion_run(self):
+        self.api.history = self.api.workflow_history("77/created/1", "77/created/2", "77/created/3")
+        self.assertEqual(self.result(), "failure")
+
+    def test_missing_history_or_gap(self):
+        self.api.history.pop(1)
+        self.assertEqual(self.result(), "failure")
+        self.api.history = []
+        self.assertEqual(self.result(), "failure")
+
+    def test_late_edit_of_old_record(self):
+        self.api.history = self.api.workflow_history(
+            "77/created/1", "77/created/2", "77/edited/1")
+        self.assertEqual(self.result(), "failure")
+
+    def test_unavailable_history_is_not_a_vote(self):
+        from unittest.mock import patch
+        original = self.api.get
+        def broken(path):
+            if path.startswith("/actions/workflows/"):
+                raise OSError("read interrupted")
+            return original(path)
+        with patch.object(self.api, "get", broken):
+            self.assertEqual(self.result(), "failure")
+
+    def test_fork_and_comment_share_pr_queue(self):
+        workflow = (ROOT / gate.WORKFLOW).read_text()
+        self.assertNotIn("github.event.workflow_run.pull_requests", workflow)
+        self.assertIn("group: review-bound-${{ needs.resolve.outputs.pr }}", workflow)
+        self.assertIn("run-name: RB2/", workflow)
+        self.assertNotIn("github.run_id", workflow)
+        self.assertEqual(gate.resolve(self.api, "workflow_run", self.api.event), 77)
+        self.assertEqual(gate.resolve(self.api, "issue_comment", self.api.event), 77)
+
+    def test_new_pair_after_withdrawal_and_other_pr_isolation(self):
+        for c in self.api.comments:
+            c["id"] += 3
+        self.api.history = self.api.workflow_history(
+            "77/created/3", "77/deleted/3", "77/created/4", "77/created/5", "99/deleted/8")
+        self.assertEqual(self.result(), "success")
+
+    def test_campaign_effort_for_ordinary_reviews(self):
+        for author, reviewer, second in ((OPUS, ASTRA, NEON), (ASTRA, NEON, OPUS)):
+            body = BODY.replace(ASTRA, author)
+            self.api.pr["body"] = body
+            self.api.history = None
+            for effort in ("medium", "high"):
+                self.api.load([record(m, author_model=author, pr_body_sha256=digest(body),
+                                      effort=effort if m == reviewer else "high")
+                               for m in (reviewer, second)])
+                with self.subTest(reviewer=reviewer, effort=effort):
+                    self.assertEqual(self.result(), "success" if effort == "high" else "failure")
+
+    def test_newer_objection_during_final_check(self):
+        from unittest.mock import patch
+        original = self.api.get
+        self.api.history = self.api.workflow_history("77/created/1", "77/created/2")
+        reads = []
+        def moving(path):
+            if path.startswith("/actions/workflows/"):
+                if reads:
+                    self.api.history.insert(0, dict(self.api.history[0], id=999,
+                        run_number=4, event="issue_comment", display_title="RB2/77/deleted/3"))
+                reads.append(path)
+            return original(path)
+        with patch.object(self.api, "get", moving):
+            self.assertEqual(self.result(), "failure")
+
+    def test_no_fallback_to_ambiguous_fork_head(self):
+        self.api.duplicate = True
+        self.assertEqual(self.result(), "failure")
