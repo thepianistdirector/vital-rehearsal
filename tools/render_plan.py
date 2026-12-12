@@ -5,6 +5,11 @@ import argparse
 import json
 from pathlib import Path
 
+if __package__:
+    from .validate_plan import check_horizons, check_publication
+else:
+    from validate_plan import check_horizons, check_publication
+
 
 def expanded_task(plan: dict, task: dict) -> dict:
     return {**plan.get('legacyTaskMetadata', {}).get(task['id'], {}), **task}
@@ -27,7 +32,6 @@ def public_roadmap(vision: dict) -> dict:
     """Use the same milestones in the repository and the Tanduna upload."""
     # Callable clients can bypass the command-line checks. Use the same
     # validation before pairing milestones with the fixed public dates.
-    from validate_plan import check_horizons
     errors = []
     check_horizons({"vision": vision}, errors)
     if errors:
@@ -135,7 +139,6 @@ def main() -> int:
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
     plan=json.loads((args.root/'plan/tasks.json').read_text())
-    from validate_plan import check_horizons, check_publication
     errors = []
     check_horizons(plan, errors)
     check_publication(plan, errors)
