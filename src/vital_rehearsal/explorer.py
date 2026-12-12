@@ -141,7 +141,7 @@ footer{font-size:13px;overflow-wrap:anywhere;padding:24px 0 40px}
 </div>
 <details open><summary>Trace the selected value</summary>
 <p id="arithmetic"></p>
-<p>At zero seconds both cosine terms cancel in the difference. The encoded expression retains −2.5 × E, or −6.25 mmHg/s.</p>
+<p>The cosine terms cancel at every sample. At zero seconds the sine terms vanish, leaving −2.5 × E, or −6.25 mmHg/s.</p>
 <code id="formula"></code>
 <small id="context"></small>
 </details>
@@ -171,7 +171,7 @@ footer{font-size:13px;overflow-wrap:anywhere;padding:24px 0 40px}
 <p id="advice"></p>
 <p>Check the unit before downloading the suggested question. You can edit the proposal file before previewing it.</p>
 <div class="row">
-<label for="unit">Unit</label><select id="unit"><option>mmHg/s</option><option>mmHg</option><option>h</option></select>
+<label for="unit">Unit</label><select id="unit"><option>mmHg/s</option><option>mmHg</option><option>h</option><option>jobs</option><option>staff-hours</option></select>
 <a id="save" download="suggestion.json">Save proposal</a><span id="feedback" role="status"></span>
 </div>
 <p>Export this selection in a fresh directory. Preview your downloaded file alongside the packet.</p>
@@ -300,7 +300,7 @@ function show(mathVisible) {
   el("queue").hidden = mathVisible;
   pressed("mathTab", mathVisible);
   pressed("queueTab", !mathVisible);
-  el("unit").value = mathVisible ? "mmHg/s" : "h";
+  el("unit").value = proposals[current][mathVisible ? sample : scenario].unit;
   if (mathVisible) selectPoint(sample);
   else selectDemand(scenario);
 }

@@ -16,3 +16,5 @@ Open lesson.html locally in a browser with JavaScript enabled. The file contains
 Switch to [fictional capacity](CAPACITY.md). Move six jobs from opening to hour eight. With equal staffed hours the preferred alternative changes under the stated rule. The baseline has fewer staffed hours. A blank wait would hide the refusals, so a dash explicitly marks an empty served group. The [mathematical case](DISAGREEMENT.md) supplies no input here.
 
 The report is a teaching aid. It neither seals an experiment nor authorizes interpretation. Check the source revision and packet separately. See [local clients](CLIENTS.md) for the common read and preview operations.
+
+The refusal prompt counts **jobs**. Selecting hours hides the download until you restore jobs. Mean wait uses h and staffing uses staff-hours. For an optional end-to-end check, run `python tests/browser_explorer.py` from a checkout with the pinned .venv, a Python interpreter with Playwright and local Chromium. It previews both real downloads offline.
