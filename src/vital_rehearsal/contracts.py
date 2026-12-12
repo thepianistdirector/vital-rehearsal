@@ -11,23 +11,29 @@ from pathlib import Path
 from . import builtin
 
 MAX_JSON_BYTES = 1024 * 1024
+_JSON_LIMIT = "VR-E027"
+_ARTIFACT_LIMIT = "VR-E031"
 
 
 class ContractError(ValueError):
     """Input cannot be accepted under the reviewed fixed contract."""
+
+    def __init__(self, *args, code=None):
+        super().__init__(*args)
+        self.code = code
 
 
 def _unique_object(pairs):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise ContractError("duplicate JSON field")
+            raise ContractError("duplicate JSON field", code="VR-E021")
         result[key] = value
     return result
 
 
 def _reject_constant(_value):
-    raise ContractError("non-finite JSON number")
+    raise ContractError("non-finite JSON number", code="VR-E022")
 
 
 def _parse_float(token):
@@ -37,17 +43,17 @@ def _parse_float(token):
         exact = Decimal(token)
         value = float(token)
         if not math.isfinite(value) or Decimal(str(value)) != exact:
-            raise ContractError("JSON numeric literal loses precision or is non-finite")
+            raise ContractError("JSON numeric literal loses precision or is non-finite", code="VR-E023")
     except (InvalidOperation, OverflowError) as exc:
-        raise ContractError("unsupported JSON numeric literal") from exc
+        raise ContractError("unsupported JSON numeric literal", code="VR-E024") from exc
     return value
 
 
 def _check_finite(value, depth=0):
     if depth > 32:
-        raise ContractError("JSON nesting exceeds 32 levels")
+        raise ContractError("JSON nesting exceeds 32 levels", code="VR-E025")
     if isinstance(value, float) and not math.isfinite(value):
-        raise ContractError("non-finite JSON number")
+        raise ContractError("non-finite JSON number", code="VR-E026")
     if isinstance(value, dict):
         for child in value.values():
             _check_finite(child, depth + 1)
@@ -58,7 +64,7 @@ def _check_finite(value, depth=0):
 
 def decode_json(data: bytes):
     if len(data) > MAX_JSON_BYTES:
-        raise ContractError("JSON exceeds 1 MiB limit")
+        raise ContractError("JSON exceeds 1 MiB limit", code=_JSON_LIMIT)
     try:
         result = json.loads(
             data.decode("utf-8"), object_pairs_hook=_unique_object,
@@ -68,7 +74,7 @@ def decode_json(data: bytes):
     except (UnicodeDecodeError, json.JSONDecodeError, RecursionError, ValueError) as exc:
         if isinstance(exc, ContractError):
             raise
-        raise ContractError("invalid UTF-8 JSON document") from exc
+        raise ContractError("invalid UTF-8 JSON document", code="VR-E028") from exc
     return result
 
 
@@ -78,21 +84,29 @@ def read_regular(path: Path, limit=MAX_JSON_BYTES):
     try:
         fd = os.open(path, flags)
     except OSError as exc:
-        raise ContractError("input artifact cannot be opened as a regular file") from exc
+        raise ContractError("input artifact cannot be opened as a regular file", code="VR-E029") from exc
     try:
         if not stat.S_ISREG(os.fstat(fd).st_mode):
-            raise ContractError("input artifact must be a regular file")
+            raise ContractError("input artifact must be a regular file", code="VR-E030")
         with os.fdopen(fd, "rb", closefd=False) as stream:
             data = stream.read(limit + 1)
         if len(data) > limit:
-            raise ContractError("input artifact exceeds its byte limit")
+            raise ContractError("input artifact exceeds its byte limit", code=_ARTIFACT_LIMIT)
         return data
     finally:
         os.close(fd)
 
 
 def read_json(path: Path):
-    return decode_json(read_regular(path))
+    # Translate only the bounded read failure for JSON documents.
+    # Read only a bounded prefix and never relax the generic artifact limit.
+    try:
+        data = read_regular(path)
+    except ContractError as error:
+        if error.code != _ARTIFACT_LIMIT:
+            raise
+        raise ContractError("JSON exceeds 1 MiB limit", code=_JSON_LIMIT) from error
+    return decode_json(data)
 
 
 def canonical_json(value) -> bytes:
