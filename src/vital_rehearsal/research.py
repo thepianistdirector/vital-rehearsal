@@ -154,7 +154,7 @@ def demo(model, output):
     study = output / 'study.json'
     spec = seal(example(model))
     write(study, spec)
-    bundle, _ = run(spec, output / 'runs')
+    bundle, _ = run(spec, output)
     checked = inspect(bundle)
     return {
         'study': str(study),
