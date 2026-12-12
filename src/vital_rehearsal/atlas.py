@@ -8,6 +8,7 @@ from pathlib import Path
 from . import exchange, replication
 from .assistant import suggest
 from .capacity import compare_capacity
+from .challenge import challenge
 from .contracts import ContractError, read_json
 from .model_cards import card_for
 from .research_model import MODEL
@@ -79,6 +80,7 @@ def compare(samples=101, duration_s=5, unit='mmHg/s'):
 
 
 OPERATIONS = {
+    'comparisons.challenge': challenge,
     'replication.check': replication.replicate,
     'assistant.suggest': suggest,
     'packet.prepare': exchange.prepare,
