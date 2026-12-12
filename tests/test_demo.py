@@ -60,3 +60,15 @@ class DemoTests(unittest.TestCase):
             self.assertEqual(research.main(["list", "--output", str(self.path)]), 0)
         self.assertEqual(json.loads(out.getvalue())["attempts"],
                          [{"directory": data["bundle"], "state": "COMPLETED"}])
+
+    def test_demo_never_writes_an_unreadable_sealed_queue(self):
+        from vital_rehearsal.contracts import MAX_JSON_BYTES
+        draft = research.example("synthetic-fcfs")
+        draft["jobs"] = [{"id": f"{i:040d}", "arrival_s": 0, "service_s": 1}
+                         for i in range(10000)]
+        self.assertLess(len(json.dumps(draft, separators=(",", ":"))), MAX_JSON_BYTES)
+        with patch.object(research, "example", return_value=draft):
+            reply = self.invoke(status=2)
+        self.assertIn("1 MiB", reply["reason"])
+        self.assertFalse((self.path / "study.json").exists())
+        self.assertFalse((self.path / "runs").exists())
