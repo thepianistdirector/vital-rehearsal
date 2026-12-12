@@ -98,6 +98,8 @@ def inspect(directory):
     if expected!=manifest(directory):
         raise ContractError('bundle integrity mismatch', code='VR-E019')
     spec=read_json(directory/'study.json')
+    if not isinstance(spec, dict):
+        validate(spec)  # Report the same root-type error as research validate.
     obj=dict(spec); seal=obj.pop('seal',None)
     if seal!=sha(canonical_json(obj)):
         raise ContractError('bundle study seal mismatch', code='VR-E020')

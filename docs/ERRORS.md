@@ -1,5 +1,7 @@
 # Fix a rejected research command
 
+The code table applies after the research CLI has parsed a command. Missing flags and invalid choices instead print usage to standard error, leave standard output empty and exit 2. For example, `research seal draft.json` needs `--output FILE`. JSON input is limited to 1 MiB including whitespace. Very large integers are checked against field bounds before float conversion.
+
 Exit 2 with JSON state `REJECTED_OR_FAILED` includes a stable `code` and a readable `reason`. Match the code in scripts. Fix drafts before sealing to fresh paths. Preserve failed attempts and altered files separately. A completed inspection can still describe a failed execution.
 
 | Code | Meaning | Next step |
