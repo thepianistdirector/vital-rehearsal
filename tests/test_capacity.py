@@ -45,3 +45,7 @@ class CapacityTests(unittest.TestCase):
         table = json.loads(subprocess.check_output(command, timeout=10))
         self.assertEqual(table, call('capacity.compare', {}))
         self.assertNotIn('jobs', table)
+
+    def test_null_is_not_an_omitted_calendar(self):
+        with self.assertRaises(ContractError):
+            call('capacity.compare', {'arrival_hours': None})

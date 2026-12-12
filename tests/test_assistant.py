@@ -38,3 +38,19 @@ class AssistantTests(unittest.TestCase):
         for prompt in (None, 'x' * 500):
             with self.assertRaises(ContractError):
                 call('assistant.suggest', {'prompt': prompt})
+
+    def test_grid_uses_the_peak_within_the_selection(self):
+        for selection in ([0, 75], [75, 0]):
+            result = call('assistant.suggest', dict(prompt='Could a finer grid move the peak?',
+                                                    select=selection))
+            self.assertEqual(result['observation']['index'], 75)
+        with self.assertRaises(ContractError):
+            call('assistant.suggest', dict(prompt='peak', select=None))
+
+    def test_capacity_proposals_cite_the_quantity_unit(self):
+        packet = call('packet.prepare', dict(case='capacity', select=[1]))['packet']
+        for prompt, unit in [('refused', 'jobs'), ('mean wait', 'h'), ('staff hours', 'staff-hours')]:
+            result = call('assistant.suggest', dict(prompt=prompt, case='capacity', select=[1]))
+            self.assertEqual(result['proposal']['unit'], unit)
+            self.assertEqual(result['observation']['unit'], unit)
+            call('packet.preview', dict(packet=packet, proposal=result['proposal']))
