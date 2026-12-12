@@ -18,3 +18,33 @@ class AtlasPlanTests(unittest.TestCase):
             self.assertIn('## ' + demo.split('. ', 1)[0] + '\n', guide)
         for quarter in roadmap['quarters']:
             self.assertTrue(any('agent' in goal.lower() for goal in quarter['goals']))
+
+    def test_publication_records_have_independent_dates_and_counts(self):
+        export = json.loads((ROOT / 'plan/roadmap-export.json').read_text())
+        historical = export['publication']
+        self.assertEqual(historical['status'], 'NOT PUBLISHED')
+        self.assertEqual(historical['lastVerifiedNativeTaskCount'], 0)
+        self.assertIn('220', historical['scope'])
+        self.assertEqual(historical['planDate'], '2026-09-08')
+        snapshot = export['questBoardSnapshot']
+        self.assertEqual(snapshot['asOf'], '2026-12-12')
+        self.assertEqual(snapshot['publishedActive'], 47)
+        self.assertEqual(snapshot['available'] + snapshot['waiting'], 47)
+        self.assertEqual(snapshot['publishedWaveGroups'], 14)
+
+    def test_long_term_checks_rejected_before_projection(self):
+        import sys
+        sys.path.insert(0, str(ROOT / 'tools'))
+        self.addCleanup(sys.path.pop, 0)
+        from validate_plan import check_horizons
+        plan = json.loads((ROOT / 'plan/tasks.json').read_text())
+        h = plan['vision']['horizons']
+        h.pop('longTermChecks')
+        for value in (None, [], [['one']], [[], ['ok']], [['ok'], 3],
+                      [['a'], [' ']], [['a'], [False]], [['a'], ['b'], ['c']]):
+            with self.subTest(value=value):
+                if value is not None:
+                    h['longTermChecks'] = value
+                errors = []
+                check_horizons(plan, errors)
+                self.assertIn('longTermChecks', str(errors))
