@@ -83,6 +83,17 @@ class Research(unittest.TestCase):
         self.assertNotRegex(report, r'https?://|<script')
         self.assertEqual(inspect(directory)['metrics']['mean_wait_s'], 2.75)
 
+    def test_compact_queue_is_refused_before_creating_a_timeline_attempt(self):
+        from vital_rehearsal.contracts import MAX_JSON_BYTES
+        jobs = [dict(id=f'{i:040d}', arrival_s=0, service_s=1) for i in range(10000)]
+        spec = sealed('synthetic-fcfs', jobs=jobs)
+        self.assertLess(len(json.dumps(spec, separators=(',', ':'))), MAX_JSON_BYTES)
+        self.assertGreater(len(canonical_json(spec)), MAX_JSON_BYTES)
+        output = self.root / 'attempts'
+        with self.assertRaisesRegex(ContractError, '1 MiB'):
+            run(spec, output)
+        self.assertFalse(output.exists())
+
     def test_schedule_reader_rejects_a_plausible_but_wrong_finish(self):
         from vital_rehearsal.research import schedule_rows
         spec = sealed('synthetic-fcfs')
