@@ -5,7 +5,8 @@ from pathlib import Path
 import platform
 
 from .contracts import ContractError, canonical_json, digest, read_json
-from .exchange import VERSION, prepare
+from . import __version__
+from .exchange import check_metadata, packet_body, prepare
 
 # A fixed roundoff allowance for the direct (non-integrated) expression values.
 # No tolerance applies to times, counts, inputs, version IDs or capacity scores.
@@ -32,9 +33,7 @@ def _compare(field, supplied, local, changes):
 
 def replicate(packet):
     """Recompute a selected packet and record discrepancies without human attestations."""
-    if not isinstance(packet, dict) or packet.get('schema') != VERSION:
-        raise ContractError('Expected a versioned atlas packet.')
-    body = {k: v for k, v in packet.items() if k != 'revision'}
+    body = packet_body(packet)
     if digest(canonical_json(body)) != packet.get('revision'):
         raise ContractError('Packet revision mismatch. Preserve the file and check the original.')
     if not isinstance(body.get('select'), list):
@@ -43,13 +42,14 @@ def replicate(packet):
     supplied = body.get('evidence')
     if not isinstance(supplied, dict) or set(packet) != set(local):
         raise ContractError('Unexpected packet shape.')
+    check_metadata(body)
     context = {k: v for k, v in supplied.items() if k != 'rows'}
     expected = {k: v for k, v in local['evidence'].items() if k != 'rows'}
     proof = {
         'schema': 'vital-receipt/1', 'case': local['case'], 'unit': local['unit'],
         'packet_revision': packet['revision'], 'selection': local['select'],
         'local_evidence_sha256': digest(canonical_json(local['evidence'])),
-        'runtime': {'python': platform.python_version(), 'platform': platform.system(),
+        'runtime': {'version': __version__, 'python': platform.python_version(), 'platform': platform.system(),
                     'machine': platform.machine(), 'numpy': version('numpy')},
         'rule': 'Absolute tolerance 1e-10 in native units for expression values only. '
                 'All other values and types must match exactly.',

@@ -60,3 +60,29 @@ class ExchangeTests(unittest.TestCase):
                                           '--proposal', edit, status=2)['reason'].lower())
             self.assertEqual(base.read_bytes(), before)
             self.assertEqual(invoke(*args), preview)
+
+    def test_packet_survives_loss_of_integral_float_spelling(self):
+        kit = call('packet.prepare', {'select': [0, 75]})
+        expected = call('packet.preview', kit)
+        def number(token):
+            value = float(token)
+            return int(value) if value.is_integer() else value
+        copy = json.loads(json.dumps(kit), parse_float=number)
+        self.assertEqual(call('packet.preview', copy), expected)
+        for invalid in (False, 0.0):
+            copy['packet']['select'][0] = invalid
+            with self.assertRaises(ContractError):
+                call('packet.preview', copy)
+
+    def test_capacity_unit_belongs_to_the_question(self):
+        kit = call('packet.prepare', {'case': 'capacity', 'select': [1]})
+        self.assertEqual(kit['proposal']['unit'], 'jobs')
+        for question, unit in [('check-refusals', 'jobs'), ('check-wait', 'h'),
+                               ('check-staffing', 'staff-hours')]:
+            proposal = dict(kit['proposal'], question=question, unit=unit)
+            call('packet.preview', dict(packet=kit['packet'], proposal=proposal))
+            with self.assertRaisesRegex(ContractError, 'Wrong unit'):
+                call('packet.preview', dict(packet=kit['packet'],
+                                            proposal=dict(proposal, unit='mmHg')))
+        with self.assertRaises(ContractError):
+            call('packet.prepare', {'select': None})
