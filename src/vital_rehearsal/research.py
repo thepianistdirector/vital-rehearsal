@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import html
+import io
 import importlib.resources as resources
 import json
 import math
@@ -16,7 +17,7 @@ import time
 import uuid
 import zipfile
 from . import __version__
-from .contracts import canonical_json, read_json, read_regular, ContractError
+from .contracts import canonical_json, decode_json, read_json, read_regular, ContractError
 from .model_cards import card_for
 from .research_model import card, MODEL, source_hash
 
@@ -55,6 +56,10 @@ def validate(spec,sealed=True):
         jobs=obj['jobs']
         if not isinstance(jobs,list) or not 1<=len(jobs)<=10000:raise ContractError('jobs must contain 1..10000 entries')
         ids=set()
+        # Only the queue has a variable-length input table. Compact jobs can
+        # exceed the JSON limit when sealed and indented for the worker.
+        study = spec if sealed else dict(obj, seal=sha(canonical_json(obj)))
+        decode_json(canonical_json(study))
         for job in jobs:
             if not isinstance(job,dict) or set(job)!={'id','arrival_s','service_s'}:raise ContractError('job fields invalid')
             if not isinstance(job['id'],str) or not job['id'].isascii() or not job['id'].replace('-','').replace('_','').isalnum() or len(job['id'])>64 or job['id'] in ids:raise ContractError('job id invalid or duplicate')
@@ -72,9 +77,152 @@ def inspect(directory):
     obj=dict(spec); seal=obj.pop('seal',None)
     if seal!=sha(canonical_json(obj)):raise ContractError('bundle study seal mismatch')
     return read_json(directory/'result.json')
-def render(directory,result,spec):
+
+
+def schedule_rows(directory, spec):
+    """Validate the complete table before accepting or plotting a queue result."""
+    data = read_regular(directory / 'schedule.csv', 32 * 1024 * 1024)
+    reader = csv.DictReader(io.StringIO(data.decode('utf-8'), newline=''), strict=True)
+    fields = ['id', 'server', 'arrival_s', 'start_s', 'finish_s', 'wait_s']
+    if reader.fieldnames != fields:
+        raise ContractError('Missing or invalid schedule columns.')
+    rows = []
+    for row in reader:
+        if len(rows) >= len(spec['jobs']) or None in row or None in row.values():
+            raise ContractError('Invalid schedule shape.')
+        arrival, start, finish, wait = (float(row[key]) for key in fields[2:])
+        if (not all(math.isfinite(x) for x in (arrival, start, finish, wait))
+                or not 0 <= arrival <= start < finish or wait != start - arrival
+                or not 0 <= int(row['server']) < spec['servers']):
+            raise ContractError('Invalid schedule interval or server.')
+        rows.append(row)
+    if not rows or len(rows) != len(spec['jobs']):
+        raise ContractError('Incomplete schedule.')
+    check_intervals(rows, spec)
+    return rows
+
+
+def check_intervals(rows, spec):
+    """Verify each plotted interval against the sealed FCFS inputs before publication."""
+    free = [0.0] * spec['servers']
+    jobs = sorted(spec['jobs'], key=lambda job: (job['arrival_s'], job['id']))
+    for row, job in zip(rows, jobs, strict=True):
+        # At most 16 servers. The first minimum wins a tie.
+        server = free.index(min(free))
+        arrival = job['arrival_s']
+        start = max(free[server], arrival)
+        finish = start + job['service_s'] + spec['service_delay_s']
+        if (row['id'] != job['id'] or row['server'] != str(server)
+                or float(row['arrival_s']) != arrival or float(row['start_s']) != start
+                or float(row['finish_s']) != finish or float(row['wait_s']) != start - arrival):
+            raise ContractError(f"Schedule differs from the study at {job['id']}.")
+        free[server] = finish
+
+
+def check_queue_metrics(metrics, rows):
+    """Reconcile the worker summary with the validated CSV before displaying it."""
+    if type(metrics.get('jobs')) is not int or metrics['jobs'] != len(rows):
+        raise ContractError('Queue metric jobs must match the schedule count.')
+    waits = [float(row['wait_s']) for row in rows]
+    expected = {
+        'mean_wait_s': sum(waits) / len(rows),
+        'max_wait_s': max(waits),
+        'makespan_s': max(float(row['finish_s']) for row in rows),
+    }
+    for name, value in expected.items():
+        reported = metrics.get(name)
+        if type(reported) not in (int, float) or reported != value:
+            raise ContractError(f'Queue metric {name} does not match the schedule.')
+
+
+def timeline(directory, spec, rows=None):
+    """Show the worker's recorded intervals without recomputing a schedule."""
+    if rows is None:
+        rows = schedule_rows(directory, spec)
+    shown = rows[:200]
+    omitted = len(rows) - len(shown)
+    end = max(float(row['finish_s']) for row in shown)
+    servers = spec['servers']
+    left, width, pitch = 100, 780, 46
+    bottom = 16 + servers * pitch
+    chart = [
+        f'<svg viewBox="0 0 920 {bottom + 54}" role="img" aria-labelledby="schedule-title schedule-desc" '
+        'style="display:block;width:100%;min-width:660px">',
+        '<title id="schedule-title">Service by server over time</title>',
+        f'<desc id="schedule-desc">Each bar spans the start and finish of one job. '
+        f'Showing {len(shown)} of {len(rows)} jobs in schedule order. '
+        'The table below lists all times in seconds.</desc>',
+    ]
+    for step in range(5):
+        x = left + width * step / 4
+        label = f'{end * step / 4:.5g}'
+        chart.append(f'<path d="M{x} 10V{bottom}" stroke="#b7ceca"/>'
+                     f'<text x="{x}" y="{bottom + 22}" text-anchor="middle" fill="#314f52">{label}</text>')
+    chart.append(f'<text x="{left + width / 2}" y="{bottom + 46}" text-anchor="middle">Time (s)</text>')
+    for server in range(servers):
+        y = 16 + server * pitch
+        chart.append(f'<text x="8" y="{y + 22}" fill="#172f36">Server {server}</text>'
+                     f'<path d="M{left} {y + 15}h{width}" stroke="#dbe8e5" stroke-width="30"/>')
+
+    # A job's row number ties even a very short, subpixel interval to the full table.
+    for index, row in enumerate(shown, 1):
+        start, finish = float(row['start_s']), float(row['finish_s'])
+        x = left + width * start / end
+        span = width * (finish - start) / end
+        y = 16 + int(row['server']) * pitch
+        color = '#106761' if index % 2 else '#25466b'
+        label = html.escape(f"{index}. {row['id']} · Server {row['server']} · "
+                            f"{start} to {finish} s · Wait {row['wait_s']} s")
+        chart.append(f'<rect x="{x}" y="{y}" width="{span}" height="30" rx="3" '
+                     f'fill="{color}" stroke="white" stroke-width="0.8"><title>{label}</title></rect>')
+        if span >= 40:
+            chart.append(f'<text x="{x + span / 2}" y="{y + 21}" fill="white" '
+                         f'pointer-events="none" text-anchor="middle">{index}</text>')
+    chart.append('</svg>')
+
+    # Show one substitution with the previous finish on this specific server.
+    sample = rows[min(1, len(rows) - 1)]
+    previous = rows[0]['finish_s'] if len(rows) > 1 and rows[0]['server'] == sample['server'] else '0'
+    service = next((job['service_s'] for job in spec['jobs'] if job['id'] == sample['id']), 'unknown')
+    fields = ('id', 'server', 'arrival_s', 'start_s', 'finish_s', 'wait_s')
+    table = []
+    for index, row in enumerate(rows, 1):
+        values = [html.escape(row[key]) for key in fields]
+        cells = ''.join(f'<td>{value}</td>' for value in values[1:])
+        table.append(f'<tr><td>{index}</td><th scope="row">{values[0]}</th>{cells}</tr>')
+    note = f' First 200 jobs shown, {omitted} omitted from the chart.' if omitted else ''
+    return f"""
+    <section aria-labelledby="timeline-heading" style="overflow-wrap:anywhere">
+      <h2 id="timeline-heading">When did each job get service?</h2>
+      <p>Bars show service, including the fixed delay. Bar numbers match the data rows in
+      <a href="schedule.csv" style="margin:0">schedule.csv</a>. Scroll sideways on narrow screens. Short intervals may be too small for labels.{note}</p>
+      <div class="scroll" role="region" aria-label="Service timeline" tabindex="0">{''.join(chart)}</div>
+      <h3>Check row {min(2, len(rows))} · {html.escape(sample['id'])}</h3>
+      <p>Jobs enter in arrival order, with ties settled by job ID. The server with the earliest
+      previous finish takes the next job. A tie goes to the lowest server index. Service runs without interruption.</p>
+      <p>Start = max(arrival, previous finish on this server) =
+      max({html.escape(sample['arrival_s'])}, {html.escape(previous)}) = {html.escape(sample['start_s'])} s.<br>
+      Wait = start − arrival = {html.escape(sample['start_s'])} − {html.escape(sample['arrival_s'])}
+      = {html.escape(sample['wait_s'])} s.<br>
+      Finish = start + service + fixed delay = {html.escape(sample['start_s'])} + {service} + {spec['service_delay_s']} = {html.escape(sample['finish_s'])} s.</p>
+      <p>Check the service inputs and server count in <a href="study.json" style="margin:0">study.json</a>.
+      The mean wait is the sum of all waits divided by {len(rows)} jobs.</p>
+      <details><summary>All {len(rows)} jobs and their times</summary>
+        <div class="scroll" role="region" aria-label="Complete schedule" tabindex="0">
+        <table style="overflow-wrap:normal"><caption>Service intervals in seconds</caption>
+        <thead><tr><th scope="col">Row</th><th scope="col">Job</th><th scope="col">Server</th>
+        <th scope="col">Arrival (s)</th><th scope="col">Start (s)</th><th scope="col">Finish (s)</th>
+        <th scope="col">Wait (s)</th></tr></thead><tbody>{''.join(table)}</tbody></table>
+        </div>
+      </details>
+    </section>"""
+
+
+def render(directory,result,spec,rows=None):
     esc=lambda x:html.escape(str(x))
     table=''
+    if spec['model'] == 'synthetic-fcfs' and result['execution_state'] == 'COMPLETED':
+        table = timeline(directory, spec, rows)
     if 'comparison' in result:
         table='<h2>Source-default solver comparison</h2><p>Shared equations; this comparator is numerical evidence. Each observable retains its own units. On a narrow screen, scroll the table horizontally.</p><div class="scroll" tabindex="0" role="region" aria-label="Observable comparison table"><table><caption>Candidate versus source VODE</caption><thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Maximum absolute difference</th><th scope="col">Final value</th></tr></thead><tbody>'
         for n,v in result['comparison'].items():table+=f'<tr><th scope="row">{esc(n)}</th><td>{esc(v["unit"])}</td><td>{v["max_absolute_difference"]:.6g}</td><td>{v["final"]:.6g}</td></tr>'
@@ -120,6 +268,7 @@ def run(spec,output):
         runtime.update(numpy=numpy.__version__,scipy=scipy.__version__)
     except ImportError:pass
     write(directory/'runtime.json',runtime)
+    rows = None
     start=time.monotonic();process=None
     result={'execution_state':'FAILED','conclusion':'NO_SCIENTIFIC_RESULT'}
     previous=signal.signal(signal.SIGTERM,lambda *_:(_ for _ in ()).throw(KeyboardInterrupt()))
@@ -130,7 +279,22 @@ def run(spec,output):
             try:code=process.wait(timeout=spec['timeout_s'])
             except subprocess.TimeoutExpired:
                 process.kill();process.wait();result['execution_state']='TIMED_OUT';code=None
-            if code==0:result=read_json(directory/'worker-result.json')
+            if code == 0:
+                try:
+                    reply = read_json(directory / 'worker-result.json')
+                    if not isinstance(reply, dict) or not all(
+                            isinstance(reply.get(k), str) for k in ('execution_state', 'conclusion')):
+                        raise ContractError('Incomplete worker reply.')
+                    if spec['model'] == 'synthetic-fcfs':
+                        if (reply['execution_state'] != 'COMPLETED'
+                                or reply['conclusion'] != 'SYNTHETIC_SCHEDULE_ONLY'
+                                or 'comparison' in reply or not isinstance(reply.get('metrics'), dict)):
+                            raise ContractError('Invalid queue worker reply.')
+                        rows = schedule_rows(directory, spec)
+                        check_queue_metrics(reply['metrics'], rows)
+                    result = reply
+                except (ContractError, ValueError, csv.Error, OSError) as exc:
+                    result['error'] = f'Invalid worker output. {str(exc)[:200]}'
             elif code is not None:result['worker_exit_code']=code
     except KeyboardInterrupt:
         if process is not None:process.kill();process.wait()
@@ -138,7 +302,7 @@ def run(spec,output):
     except OSError as exc:result['error']=str(exc)
     finally:signal.signal(signal.SIGTERM,previous)
     result.update(attempt_id=directory.name,total_wall_seconds=time.monotonic()-start)
-    write(directory/'result.json',result);render(directory,result,spec);write(directory/'manifest.json',manifest(directory))
+    write(directory/'result.json',result);render(directory,result,spec,rows);write(directory/'manifest.json',manifest(directory))
     return directory,result
 
 def main(argv):
