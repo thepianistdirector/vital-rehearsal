@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import html
+import io
 import importlib.resources as resources
 import json
 import math
@@ -74,11 +75,32 @@ def inspect(directory):
     return read_json(directory/'result.json')
 
 
-def timeline(directory, spec):
-    """Show the worker's recorded intervals without recomputing a schedule."""
-    with (directory / 'schedule.csv').open(newline='') as stream:
-        rows = list(csv.DictReader(stream))
+def schedule_rows(directory, spec):
+    """Validate the complete table before accepting or plotting a queue result."""
+    data = read_regular(directory / 'schedule.csv', 32 * 1024 * 1024)
+    reader = csv.DictReader(io.StringIO(data.decode('utf-8'), newline=''), strict=True)
+    fields = ['id', 'server', 'arrival_s', 'start_s', 'finish_s', 'wait_s']
+    if reader.fieldnames != fields:
+        raise ContractError('Missing or invalid schedule columns.')
+    rows = []
+    for row in reader:
+        if len(rows) >= len(spec['jobs']) or None in row or None in row.values():
+            raise ContractError('Invalid schedule shape.')
+        arrival, start, finish, wait = (float(row[key]) for key in fields[2:])
+        if (not all(math.isfinite(x) for x in (arrival, start, finish, wait))
+                or not 0 <= arrival <= start < finish or wait != start - arrival
+                or not 0 <= int(row['server']) < spec['servers']):
+            raise ContractError('Invalid schedule interval or server.')
+        rows.append(row)
+    if not rows or len(rows) != len(spec['jobs']):
+        raise ContractError('Incomplete schedule.')
+    return rows
 
+
+def timeline(directory, spec, rows=None):
+    """Show the worker's recorded intervals without recomputing a schedule."""
+    if rows is None:
+        rows = schedule_rows(directory, spec)
     shown = rows[:200]
     omitted = len(rows) - len(shown)
     end = max(float(row['finish_s']) for row in shown)
@@ -158,11 +180,11 @@ def timeline(directory, spec):
     </section>"""
 
 
-def render(directory,result,spec):
+def render(directory,result,spec,rows=None):
     esc=lambda x:html.escape(str(x))
     table=''
     if spec['model'] == 'synthetic-fcfs' and result['execution_state'] == 'COMPLETED':
-        table = timeline(directory, spec)
+        table = timeline(directory, spec, rows)
     if 'comparison' in result:
         table='<h2>Source-default solver comparison</h2><p>Shared equations; this comparator is numerical evidence. Each observable retains its own units. On a narrow screen, scroll the table horizontally.</p><div class="scroll" tabindex="0" role="region" aria-label="Observable comparison table"><table><caption>Candidate versus source VODE</caption><thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Maximum absolute difference</th><th scope="col">Final value</th></tr></thead><tbody>'
         for n,v in result['comparison'].items():table+=f'<tr><th scope="row">{esc(n)}</th><td>{esc(v["unit"])}</td><td>{v["max_absolute_difference"]:.6g}</td><td>{v["final"]:.6g}</td></tr>'
@@ -208,6 +230,7 @@ def run(spec,output):
         runtime.update(numpy=numpy.__version__,scipy=scipy.__version__)
     except ImportError:pass
     write(directory/'runtime.json',runtime)
+    rows = None
     start=time.monotonic();process=None
     result={'execution_state':'FAILED','conclusion':'NO_SCIENTIFIC_RESULT'}
     previous=signal.signal(signal.SIGTERM,lambda *_:(_ for _ in ()).throw(KeyboardInterrupt()))
@@ -218,7 +241,24 @@ def run(spec,output):
             try:code=process.wait(timeout=spec['timeout_s'])
             except subprocess.TimeoutExpired:
                 process.kill();process.wait();result['execution_state']='TIMED_OUT';code=None
-            if code==0:result=read_json(directory/'worker-result.json')
+            if code == 0:
+                try:
+                    reply = read_json(directory / 'worker-result.json')
+                    if not isinstance(reply, dict) or not all(
+                            isinstance(reply.get(k), str) for k in ('execution_state', 'conclusion')):
+                        raise ContractError('Incomplete worker reply.')
+                    if spec['model'] == 'synthetic-fcfs':
+                        if (reply['execution_state'] != 'COMPLETED'
+                                or reply['conclusion'] != 'SYNTHETIC_SCHEDULE_ONLY'
+                                or 'comparison' in reply or not isinstance(reply.get('metrics'), dict)
+                                or reply['metrics'].get('jobs') != len(spec['jobs'])):
+                            raise ContractError('Invalid queue worker reply.')
+                        rows = schedule_rows(directory, spec)
+                        if {r['id'] for r in rows} != {job['id'] for job in spec['jobs']}:
+                            raise ContractError('Schedule job IDs differ from the study.')
+                    result = reply
+                except (ContractError, ValueError, csv.Error, OSError) as exc:
+                    result['error'] = f'Invalid worker output. {str(exc)[:200]}'
             elif code is not None:result['worker_exit_code']=code
     except KeyboardInterrupt:
         if process is not None:process.kill();process.wait()
@@ -226,7 +266,7 @@ def run(spec,output):
     except OSError as exc:result['error']=str(exc)
     finally:signal.signal(signal.SIGTERM,previous)
     result.update(attempt_id=directory.name,total_wall_seconds=time.monotonic()-start)
-    write(directory/'result.json',result);render(directory,result,spec);write(directory/'manifest.json',manifest(directory))
+    write(directory/'result.json',result);render(directory,result,spec,rows);write(directory/'manifest.json',manifest(directory))
     return directory,result
 
 def main(argv):
