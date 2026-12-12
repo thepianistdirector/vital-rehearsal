@@ -58,3 +58,7 @@ The [client adapters](docs/CLIENTS.md) expose only the in-memory operations. The
 ## Atlas draft · Local receipts
 
 A [selective replay](docs/REPLICATION.md) records differences and unsupported comparisons separately. No outside replication is asserted.
+
+## Atlas draft · A competing calculation
+
+The [grid exercise](docs/CHALLENGE.md) estimates a slope directly from neighboring pressure samples. No source change, fitted parameter or external confirmation is involved.

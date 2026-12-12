@@ -8,6 +8,7 @@ from .contracts import ContractError, MAX_JSON_BYTES, decode_json
 
 VERSIONS = ('2025-06-18', '2025-03-26', '2024-11-05')
 FIELDS = {
+    'intervals': {'type': 'integer', 'minimum': 4, 'maximum': 124},
     'case': {'type': 'string', 'enum': ['derivative', 'capacity']},
     'select': {'type': 'array', 'items': {'type': 'integer', 'minimum': 0},
                'uniqueItems': True, 'minItems': 1, 'maxItems': 20},
