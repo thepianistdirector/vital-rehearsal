@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from .capacity import compare_capacity
 from .contracts import ContractError, read_json
 from .model_cards import card_for
 from .research_model import MODEL
@@ -76,6 +77,7 @@ def compare(samples=101, duration_s=5, unit='mmHg/s'):
 
 
 OPERATIONS = {
+    'capacity.compare': compare_capacity,
     'model.scope': scope,
     'limitations.report': limitations,
     'comparisons.inspect': compare,

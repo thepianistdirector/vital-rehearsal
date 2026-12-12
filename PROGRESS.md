@@ -38,3 +38,7 @@ Current operational progress log. For the detailed historical release and scient
 ## Atlas draft · Source consistency
 
 The [disagreement exercise](docs/DISAGREEMENT.md) compares two prescribed expressions in the same encoding. Independent replication and interpretation remain open.
+
+## Atlas draft · Fictional capacity
+
+The [calendar exercise](docs/CAPACITY.md) separates refusals, waits and staffing. The scenario preference depends on arrival timing and the declared comparison rule.
