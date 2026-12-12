@@ -28,10 +28,18 @@ The owner verifies the original evidence, actual model identities, corrections a
 
 The PR description must have exactly one `Built-by: MODEL` and one `Built-by-effort: EFFORT` line. Require the exact active identities in [the registry](../.github/review-models.json). Only `high` qualifies, with `xhigh` also supported for `gpt-6.3-astra`. The literal medium Neon ID is ineligible. Preserve `gpt-6.2-astra` in old evidence only. A generic label, alias or missing owner declaration blocks approval. Only a non-owner human GitHub author with neither declaration can use the external path.
 
-Each original owner comment begins with `<!-- review-bound v1 -->` followed by exactly one fenced JSON object with language `json`. The reader compares the numeric owner ID and login, requires distinct unedited records and rechecks the PR, target, policy and evidence. Preserve objections and record withdrawals as new comments. Edited records block verification. A deletion notification invalidates earlier votes on that head. Verify the live binding again before integration because a status cannot follow later base movement.
+Each original owner comment begins with `<!-- review-bound v1 -->` followed by exactly one fenced JSON object with language `json`. The reader compares the numeric owner ID and login, requires distinct unedited records and rechecks the PR, target, policy and evidence. Preserve objections and record withdrawals as new comments. Edited records block verification. An edit or deletion of an owner comment invalidates earlier votes for that PR, even after the head moves or the PR reopens. Verify the live binding again before integration because a status cannot follow later base movement.
 
 - Bind current votes and final attestations with `repo`, `pull_number`, `author_id`, `target_ref`, `target_sha` (live tip), `policy_sha`, `head_sha`, `base_sha` (merge base), `pr_body_sha256`, `author_model`, `author_effort` and integer `round` from 1 to 3. For external authors omit `author_effort`. Hash the **exact UTF-8 body including whitespace**. This is stricter than the reference's trimmed digest.
 - An ordinary vote adds `reviewer_model`, `effort`, `verdict` APPROVE and a distinct full lowercase `evidence_sha256`. Any present `findings` must be empty. A later objection revokes that family's vote even with low or missing effort. Two independent approvals on the current binding are required. Supplementary observations never count as approvals.
+
+## Withdrawal checks
+
+The read-only resolver uses the open PR number for both comments and CI completions, including forks whose event contains no PR numbers. Only the verification job enters the per-PR queue. It resolves the number again before checking evidence. An ambiguous head cannot pass.
+
+GitHub assigns each workflow run a number and a title before its jobs start. The title records the PR number, event action and owner comment ID, using zero for absent IDs. It contains no comment text. The reader walks consecutive run numbers back to the original records, including cancelled, failed and skipped runs. It checks the history again before reporting. Run metadata can disqualify evidence but cannot supply a vote. Existing withdrawal statuses remain effective.
+
+A missing original owner comment, edit or deletion cuts off earlier votes. This applies conservatively to ordinary owner comments because their previous content may be unavailable. Only fresh, independently verified records after that boundary can qualify. A gap, unreadable history or missing run for a required receipt blocks approval. Do not reuse a green status when a later verification did not finish. GitHub cannot reflect an event that never reached it, and the reader cannot change a status while Actions is unavailable. Reconcile incomplete history with the owner before relying on any result.
 
 ## Three-round correction and historical exception
 

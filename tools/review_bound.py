@@ -242,12 +242,14 @@ def pages(api, path):
 
 
 def records(api, pr, owner):
-    result = {}
+    result, originals = {}, set()
     for comment in pages(api, f"/issues/{pr}/comments?"):
         user = comment["user"]
         if (user["id"] != owner["id"] or user["type"] != "User"
                 or user["login"].casefold() != owner["login"].casefold()):
             continue
+        if comment["created_at"] and comment["created_at"] == comment["updated_at"]:
+            originals.add(number(comment["id"]))
         body = comment["body"].strip()
         if not body.startswith(MARKER):
             continue
@@ -257,7 +259,7 @@ def records(api, pr, owner):
         match = re.fullmatch(re.escape(MARKER) + r"\s*```json\s+(\{.*\})\s*```", body, re.S)
         require(match, "Malformed owner comment")
         result[key] = json.loads(match[1], object_pairs_hook=unique_fields)
-    return result
+    return result, originals
 
 
 def declaration(pr, owner_id):
@@ -493,20 +495,88 @@ def after_withdrawals(api, n, head, rows):
     return {k: row for k, row in rows.items() if k > cutoff}
 
 
-def verify(api, event_name, event, models, archive, policy, run_id):
+def resolve(api, event_name, event):
+    """The queue uses a live PR number, even when a fork run has no PR array."""
+    owner_of(event["repository"])
+    if event_name == "issue_comment" and event["issue"].get("pull_request") is not None:
+        return number(event["issue"]["number"])
+    if event_name == "workflow_run" and event["workflow_run"]["event"] == "pull_request":
+        matches = open_heads(api, hex_id(event["workflow_run"]["head_sha"]))
+        # A shared head is rejected by the verifier under the same deterministic key.
+        if matches:
+            return min(map(number, matches))
+    return None
+
+
+def run_history(api):
+    """Walk an unfiltered, consecutive prefix of this workflow's newest runs."""
+    previous = None
+    for page in range(1, 101):
+        data = api.get(f"/actions/workflows/review-bound.yml/runs?per_page=100&page={page}")
+        runs = data["workflow_runs"]
+        require(type(runs) is list, "Unreadable run history")
+        for run in runs:
+            sequence = number(run["run_number"])
+            require(previous is None or sequence == previous - 1, "Gap in run history")
+            previous = sequence
+            require(run["path"] == WORKFLOW, "Unexpected workflow")
+            yield run
+        if len(runs) < 100:
+            return
+    raise Rejected("Run history limit exceeded")
+
+
+def continuous_records(api, n, run_id, rows, originals):
+    """Run metadata can invalidate live records but can never supply an approval.
+
+    Require coverage back to the originals, or a newer withdrawal boundary.
+    An absent owner comment counts as withdrawn even if no deletion job ran.
+    """
+    seen = set()
+    anchored = False
+    for run in run_history(api):
+        anchored |= number(run["id"]) == run_id
+        title = run["display_title"]
+        if run["event"] == "issue_comment":
+            match = re.fullmatch(r"RB2/([1-9][0-9]*)/(created|edited|deleted)/([0-9]+)", title)
+            require(match, "Missing comment event metadata")
+            pr, action, key = match.groups()
+            key = int(key)
+            if int(pr) == n and key:
+                if action != "created" or key not in originals:
+                    # Everything before this edit, deletion or missing original is stale.
+                    # Never drop a newer objection that is still awaiting indexing.
+                    require(anchored, "Newer withdrawal")
+                    if not seen:
+                        return {}
+                    start = min(seen)
+                    require(start > key, "Conflicting delivery order")
+                    suffix = {k: row for k, row in rows.items() if k >= start}
+                    require(suffix.keys() <= seen, "Unconfirmed comment sequence")
+                    return suffix
+                if key in rows:
+                    seen.add(key)
+        else:
+            require(run["event"] == "workflow_run" and title == "RB2/0/completed/0",
+                    "Unexpected workflow event")
+        if anchored and seen == rows.keys():
+            return rows
+    raise Rejected("Missing workflow history for current evidence")
+
+
+def usable_records(api, n, owner, head, run_id):
+    rows, originals = records(api, n, owner)
+    rows = after_withdrawals(api, n, head, rows)
+    return continuous_records(api, n, run_id, rows, originals)
+
+
+def verify(api, event_name, event, models, archive, policy, run_id, queued=None):
     owner = event["repository"]["owner"]
     owner_id = owner_of(event["repository"])
-    trigger = None
-    if event_name == "issue_comment" and event["issue"].get("pull_request") is not None:
-        n = number(event["issue"]["number"])
-    elif event_name == "workflow_run" and event["workflow_run"]["event"] == "pull_request":
-        trigger = hex_id(event["workflow_run"]["head_sha"])
-        matches = open_heads(api, trigger)
-        if not matches:
-            return
-        n = number(matches[0])
-    else:
+    n = resolve(api, event_name, event)
+    if n is None or (queued is not None and n != queued):
         return
+    trigger = event["workflow_run"]["head_sha"] if event_name == "workflow_run" else None
     pr = api.get(f"/pulls/{n}")
     head = hex_id(pr["head"]["sha"])
     if pr["state"] != "open" or pr["merged"] or (trigger and trigger != head):
@@ -515,12 +585,11 @@ def verify(api, event_name, event, models, archive, policy, run_id):
     try:
         require(pr["number"] == n and models == FAMILIES, "Unexpected policy")
         binding, author, body = snapshot(api, pr, owner_id, policy)
-        rows = records(api, n, owner)
-        usable = after_withdrawals(api, n, head, rows)
+        usable = usable_records(api, n, owner, head, run_id)
         result = decision(api, usable, binding, author, body, owner_id, models, archive)
-        require(open_heads(api, head) == [n] and records(api, n, owner) == rows
-                and after_withdrawals(api, n, head, rows) == usable
-                and live(api, n, policy) == binding, "Ambiguous or moving evidence")
+        require(open_heads(api, head) == [n] and live(api, n, policy) == binding
+                and usable_records(api, n, owner, head, run_id) == usable,
+                "Ambiguous or moving evidence")
         message = (result or MISSING) + " " + fingerprint([binding, body])
         if result:
             state = "success"
@@ -618,20 +687,29 @@ def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("consume")
+    commands.add_parser("resolve")
     commands.add_parser("preflight").add_argument("plan")
     args = parser.parse_args()
     registry = read(ROOT / ".github/review-models.json")
     fields(registry, "schemaVersion models")
     require(type(registry["schemaVersion"]) is int and registry["schemaVersion"] == 1, "Invalid policy")
-    if args.command == "consume":
+    if args.command in ("resolve", "consume"):
         name = os.environ["GITHUB_EVENT_NAME"]
         require(name in ("issue_comment", "workflow_run")
                 and os.environ["GITHUB_REF"] == "refs/heads/main"
                 and os.environ["GITHUB_REPOSITORY"] == REPO
                 and os.environ["GITHUB_RUN_ATTEMPT"] == "1", "Wrong workflow context")
-        result = verify(GitHub(os.environ["GH_TOKEN"]), name, read(os.environ["GITHUB_EVENT_PATH"]),
-                        registry["models"], read(ROOT / ARCHIVE), os.environ["GITHUB_SHA"],
-                        int(os.environ["GITHUB_RUN_ID"]))
+        api = GitHub(os.environ["GH_TOKEN"])
+        event = read(os.environ["GITHUB_EVENT_PATH"])
+        if args.command == "resolve":
+            n = resolve(api, name, event)
+            if n is not None:
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                    print(f"pr={n}", file=output)
+            return
+        result = verify(api, name, event, registry["models"], read(ROOT / ARCHIVE),
+                        os.environ["GITHUB_SHA"], int(os.environ["GITHUB_RUN_ID"]),
+                        number(int(os.environ["RESOLVED_PR"])))
         if result == "failure":
             sys.exit("Review evidence is missing or invalid.")
     else:
