@@ -16,7 +16,7 @@ import time
 import uuid
 import zipfile
 from . import __version__
-from .contracts import canonical_json, read_json, read_regular, ContractError
+from .contracts import canonical_json, decode_json, read_json, read_regular, ContractError
 from .model_cards import card_for
 from .research_model import card, MODEL, source_hash
 
@@ -78,6 +78,10 @@ def validate(spec,sealed=True):
         if not isinstance(jobs,list) or not 1<=len(jobs)<=10000:
             raise ContractError('jobs must contain 1..10000 entries', code='VR-E014')
         ids=set()
+        # Only the queue has a variable-length input table. Compact jobs can
+        # exceed the JSON limit when sealed and indented for the worker.
+        study = spec if sealed else dict(obj, seal=sha(canonical_json(obj)))
+        decode_json(canonical_json(study))
         for job in jobs:
             if not isinstance(job,dict) or set(job)!={'id','arrival_s','service_s'}:
                 raise ContractError('job fields invalid', code='VR-E016')
