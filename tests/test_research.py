@@ -20,6 +20,71 @@ class Research(unittest.TestCase):
         (ROOT/'.cache').mkdir(exist_ok=True)
         self.temp=tempfile.TemporaryDirectory(dir=ROOT/'.cache');self.root=Path(self.temp.name)
     def tearDown(self):self.temp.cleanup()
+    def inspect_cli(self, directory, status=0):
+        proc = subprocess.run([sys.executable, '-I', ROOT / 'vital-rehearsal', 'research',
+                               'inspect', directory], text=True, capture_output=True, timeout=15)
+        self.assertEqual(proc.returncode, status, proc.stdout + proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_inspection_bounds_names_and_rejects_non_object_studies(self):
+        from vital_rehearsal.research import manifest
+        spec = sealed("synthetic-fcfs")
+        directory, _ = run(spec, self.root)
+        path = directory / "manifest.json"
+        expected = manifest(directory)
+        expected.update({str(i) + "x" * 2000: "bogus" for i in range(100)})
+        path.write_text(json.dumps(expected))
+        reason = self.inspect_cli(directory, 2)["reason"]
+        self.assertIn("missing", reason)
+        self.assertIn("100", reason)
+        self.assertLess(len(reason), 2048)
+        # A single oversized name also needs a bound.
+        path.write_text(json.dumps({**manifest(directory), 'x' * 5000: 'bogus'}))
+        self.assertIn('missing 1 name (list omitted)', self.inspect_cli(directory, 2)['reason'])
+        (directory / "study.json").write_text(json.dumps(list(spec.items())))
+        path.write_text(json.dumps(manifest(directory)))
+        self.assertEqual(self.inspect_cli(directory, 2)["code"], "VR-E001")
+
+    def test_inspection_classifies_changes_by_sorted_filename_only(self):
+        directory, _ = run(sealed('synthetic-fcfs'), self.root)
+        for name in ['z.txt', 'a.txt', 'schedule.csv', 'report.html']:
+            (directory / name).write_text('NEVER PRINT THIS CONTENT')
+        for name in ['stderr.log', 'stdout.log']:
+            (directory / name).unlink()
+        rejection = self.inspect_cli(directory, 2)
+        self.assertEqual(rejection['state'], 'REJECTED_OR_FAILED')
+        self.assertEqual(rejection['code'], 'VR-E019')
+        self.assertEqual(rejection['reason'], 'bundle integrity mismatch. '
+                         'added ["a.txt", "z.txt"], missing ["stderr.log", "stdout.log"], '
+                         'changed ["report.html", "schedule.csv"]')
+        self.assertNotIn('NEVER PRINT', str(rejection))
+
+    def test_version_drift_is_separate_from_verified_result(self):
+        directory, result = run(sealed('synthetic-fcfs'), self.root)
+        original = self.inspect_cli(directory)
+        self.assertEqual(original['environment_differences'], {})
+        runtime = directory / 'runtime.json'
+        data = json.loads(runtime.read_text())
+        data['numpy'] = '0.0.0'
+        runtime.write_text(json.dumps(data))
+        self.assertEqual(self.inspect_cli(directory, 2)['code'], 'VR-E019')
+        from vital_rehearsal.research import manifest
+        (directory / 'manifest.json').write_text(json.dumps(manifest(directory)))
+        checked = self.inspect_cli(directory)
+        import numpy
+        self.assertEqual(checked['environment_differences'],
+                         {'numpy': {'recorded': '0.0.0', 'current': numpy.__version__}})
+        self.assertEqual(checked['integrity'], 'VERIFIED')
+        self.assertEqual(checked['result'], result)
+        self.assertEqual(inspect(directory), result)
+
+    def test_invalid_manifest_shape_does_not_leak_values(self):
+        directory, _ = run(sealed('synthetic-fcfs'), self.root)
+        (directory / 'manifest.json').write_text('["NEVER PRINT"]')
+        rejection = self.inspect_cli(directory, 2)
+        self.assertEqual(rejection['code'], 'VR-E019')
+        self.assertNotIn('NEVER PRINT', str(rejection))
+
     def test_seal_binds_settings(self):
         obj=sealed();obj['rtol']=1e-6
         with self.assertRaises(ContractError):validate(obj)

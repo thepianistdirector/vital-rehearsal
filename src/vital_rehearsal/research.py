@@ -97,16 +97,67 @@ def manifest(directory):
     if any(p.is_symlink() or not p.is_file() for p in entries):
         raise ContractError('bundle must contain regular files only', code='VR-E018')
     return {p.name:sha(read_regular(p,32*1024*1024)) for p in sorted(entries) if p.name!='manifest.json'}
-def inspect(directory):
-    expected=read_json(directory/'manifest.json')
-    if expected!=manifest(directory):
-        raise ContractError('bundle integrity mismatch', code='VR-E019')
+
+
+def environment_differences(directory):
+    """Report drift separately, without requiring numerical imports for inspection."""
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        recorded = read_json(directory / 'runtime.json')
+    except ContractError:
+        recorded = None
+    if not isinstance(recorded, dict):
+        return {'runtime.json': {'recorded': 'unavailable', 'current': 'comparison skipped'}}
+    current = {'python': sys.version, 'platform': platform.platform()}
+    for library in ('numpy', 'scipy'):
+        try:
+            current[library] = version(library)
+        except PackageNotFoundError:
+            current[library] = None
+    differences = {}
+    for key, value in current.items():
+        previous = recorded.get(key)
+        if previous != value:
+            differences[key] = {
+                'recorded': previous if isinstance(previous, str) else None,
+                'current': value,
+            }
+    return differences
+
+
+def inspect(directory, *, include_environment=False):
+    expected = read_json(directory / 'manifest.json')
+    actual = manifest(directory)
+    if not isinstance(expected, dict):
+        reason = 'bundle integrity mismatch. Expected a filename-to-hash object.'
+    elif expected != actual:
+        added = sorted(actual.keys() - expected.keys())
+        missing = sorted(expected.keys() - actual.keys())
+        changed = sorted(k for k in actual.keys() & expected.keys() if actual[k] != expected[k])
+        def display(names):
+            omitted = f"{len(names)} {'name' if len(names) == 1 else 'names'} (list omitted)"
+            if len(names) > 12 or any(len(name) > 128 for name in names):
+                return omitted
+            encoded = json.dumps(names)
+            return encoded if len(encoded) <= 512 else omitted
+
+        reason = (f'bundle integrity mismatch. added {display(added)}, '
+                  f'missing {display(missing)}, changed {display(changed)}')
+    else:
+        reason = None
+    if reason:
+        raise ContractError(reason, code='VR-E019')
     spec=read_json(directory/'study.json')
     if not isinstance(spec, dict):
         validate(spec)  # Report the same root-type error as research validate.
     obj=dict(spec); seal=obj.pop('seal',None)
     if seal!=sha(canonical_json(obj)):
         raise ContractError('bundle study seal mismatch', code='VR-E020')
+    if include_environment:
+        result = read_json(directory / 'result.json')
+        return {'integrity': 'VERIFIED', 'authenticity': 'NOT_ESTABLISHED',
+                'result': result, 'environment_differences': environment_differences(directory)}
     return read_json(directory/'result.json')
 def render(directory,result,spec):
     esc=lambda x:html.escape(str(x))
@@ -206,7 +257,8 @@ def main(argv):
             directory,result=run(spec,args.output)
             result={'bundle':str(directory),'original_preserved':str(args.bundle),**result}
             print(json.dumps(result,indent=2,allow_nan=False));return 0 if result['execution_state']=='COMPLETED' else 1
-        elif args.command=='inspect':result={'integrity':'VERIFIED','authenticity':'NOT_ESTABLISHED','result':inspect(args.bundle)}
+        elif args.command == 'inspect':
+            result = inspect(args.bundle, include_environment=True)
         elif args.command=='list':result={'attempts':[{'directory':str(p),'state':read_json(p/'result.json')['execution_state'] if (p/'result.json').exists() else 'INTERRUPTED_UNFINALIZED'} for p in sorted(args.output.iterdir()) if p.is_dir()]}
         elif args.command=='export':
             inspect(args.bundle)
