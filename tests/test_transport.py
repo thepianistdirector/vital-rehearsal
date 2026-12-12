@@ -85,3 +85,22 @@ class TransportTests(unittest.TestCase):
                                   ('packet.prepare', dict(select=None))]:
             request_bytes = json.dumps(dict(operation=operation, arguments=fields)).encode()
             self.assertIn('error', json.loads(transport.respond(request_bytes)))
+
+    def test_malformed_initialized_notification_cannot_enable_tools(self):
+        init = request(1, 'initialize', protocolVersion='2025-06-18', capabilities={},
+                       clientInfo={'name': 'reader', 'version': '1'})
+        notice = {'jsonrpc': '2.0', 'method': 'notifications/initialized'}
+        for invalid in (None, [], 1, False, 'ready'):
+            with self.subTest(params=invalid):
+                session = transport.Session()
+
+                def send(message):
+                    return session.reply(json.dumps(message).encode())
+
+                self.assertIn('result', send(init))
+                self.assertIsNone(send(dict(notice, params=invalid)))
+                self.assertEqual(session.phase, 'negotiated')
+                self.assertEqual(send(request(2, 'tools/list'))['error']['code'], -32002)
+                self.assertEqual(send(request(3, 'ping'))['result'], {})
+                self.assertIsNone(send(dict(notice, params={})))
+                self.assertIn('tools', send(request(4, 'tools/list'))['result'])
