@@ -6,7 +6,7 @@ Give a reader a [selected packet](EXCHANGE.md) and its revision through a truste
 .venv/bin/python -I vital-rehearsal atlas replicate --packet lesson/packet.json --output receipt.json
 ```
 
-Only built-in computations run. The operation ignores annotation text and never executes packet content. Inspection checks the packet digest first. A different unit, source or assumption stops numeric comparison. Review the retained receipt and the original together.
+Only built-in computations run. The reader checks the review structure and parent digest format. A numerical match cannot establish authorship, the truth of a note or the existence of a parent file. Packet content is never executed. Inspection checks the packet digest first. A different unit, source or assumption stops numeric comparison. Review the retained receipt and the original together.
 
 | State | Exit | Meaning |
 |---|---:|---|

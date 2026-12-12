@@ -66,7 +66,7 @@ class ReplicationTests(unittest.TestCase):
                              ('review', dict(note='', question='unknown')), ('parent', []),
                              ('parent', 'z'*64)]:
             with self.subTest(field=field, value=value):
-                self.setUp()
+                self.packet = call('packet.prepare', {'select': [0, 75]})['packet']
                 self.packet[field] = value
                 rehash(self.packet)
                 with self.assertRaises(ContractError):
