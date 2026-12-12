@@ -81,3 +81,28 @@ class AtlasPlanTests(unittest.TestCase):
         errors = []
         check_horizons(plan, errors)
         self.assertEqual(errors, [])
+
+    def test_swapped_quarters_cannot_relabel_either_roadmap(self):
+        import subprocess
+        import sys
+        from pathlib import Path
+        from _support import temporary_directory
+        plan = json.loads((ROOT / 'plan/tasks.json').read_text())
+        quarters = plan['vision']['quarters']
+        quarters[1], quarters[2] = quarters[2], quarters[1]
+        with temporary_directory() as scratch:
+            root = Path(scratch)
+            (root / 'plan').mkdir()
+            (root / 'tanduna').mkdir()
+            (root / 'plan/tasks.json').write_text(json.dumps(plan))
+            views = [root / 'ROADMAP.md', root / 'tanduna/roadmap.json']
+            for view in views:
+                view.write_text('prior view')
+            result = subprocess.run([sys.executable, ROOT / 'tools/render_plan.py',
+                                     '--root', root], capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn('vision.quarters[1].id', result.stderr)
+            self.assertIn('Q2', result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
+            for view in views:
+                self.assertEqual(view.read_text(), 'prior view')
