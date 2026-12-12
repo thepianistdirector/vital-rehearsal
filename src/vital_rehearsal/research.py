@@ -16,7 +16,7 @@ import time
 import uuid
 import zipfile
 from . import __version__
-from .contracts import canonical_json, read_json, read_regular, ContractError
+from .contracts import canonical_json, decode_json, read_json, read_regular, ContractError
 from .model_cards import card_for
 from .research_model import card, MODEL, source_hash
 
@@ -86,6 +86,10 @@ def validate(spec,sealed=True):
             ids.add(job['id'])
             number(job['arrival_s'], 0, 1e6, 'arrival_s', 'VR-E032')
             number(job['service_s'], 0.001, 10000, 'service_s', 'VR-E033')
+    # A compact draft may fit on input but expand beyond the reader's limit.
+    # Check the exact sealed representation before creating a file or an attempt.
+    study = spec if sealed else dict(obj, seal=sha(canonical_json(obj)))
+    decode_json(canonical_json(study))
     return obj
 
 def manifest(directory):
