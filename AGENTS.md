@@ -34,3 +34,7 @@ python3 tools/render_plan.py --check
 - Update [PROGRESS.md](PROGRESS.md) when state changes; record owner-only decisions or gates in [BLOCKERS.md](BLOCKERS.md).
 - Keep all code, documentation, and commits in English. Never commit secrets, change repository settings, force-push `main`, incur unapproved spend, or make unauthorized public claims.
 - Every PR requires green CI and cross-family review approvals on the pushed head before merge.
+
+## Before commissioning any audit
+
+Use the trusted default branch and run `python3 -I tools/review_bound.py preflight PLAN.json` for the exact PR, commits, author and planned reviewers. Stop if the consumer, supported runtime and effort, owner comment path or fresh review-bound status is missing. Follow the [receipt contract](docs/REVIEW_BOUND.md). A successful preflight grants no authority to launch, spend, waive checks or add another round.

@@ -1,0 +1,19 @@
+{
+  "repository": "thepianistdirector/vital-rehearsal",
+  "pulls": {},
+  "sources": {
+    "1": {
+      "opus": "30346f697dc240bcd866f1ce3147f5ca122c473c04f51be2afc52a93fc01ac0e",
+      "astra": "ee1ef2f4afeccf38ab85e75a41c72e51d838095668dd04b4f67c267be7718b2f"
+    },
+    "2": {
+      "opus": "240df26394b3158ade7d9aff5006d17a5964de621b78726507e9acfcc2908399",
+      "astra": "de6985ab976b3de728dab7a58b737a79387922754c18bfab63f1d4b9d5a3dbe9"
+    },
+    "3": {
+      "opus": "84ef9effbc1c2e4deaed2d53250629a3f0d2472887f9f3dc0d4ae8fb4d02d5b1",
+      "astra": "9bf949cf1d134bbc493ca2a1cc01b3de30b79baefe7282dafd8ee47b6a5d9f98"
+    }
+  },
+  "quotaEvidence": "318b494cddb735abd7b139f60b50ae4f143233beec88ee5442ec89c7924f4ab1"
+}

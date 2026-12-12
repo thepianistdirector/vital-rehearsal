@@ -15,14 +15,14 @@ class CiConfigTests(unittest.TestCase):
         self.assertTrue(path.is_file(), f"missing {path}")
         data = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(data.get("schemaVersion"), 1)
-        models = data.get("models")
-        self.assertIsInstance(models, dict)
-        self.assertEqual(models.get("claude-opus-5-5"), "anthropic")
-        self.assertEqual(models.get("gpt-6.2-astra"), "openai")
-        self.assertEqual(models.get("gemini-4-neon"), "google")
-        self.assertEqual(models.get("gemini-4-neon-high"), "google")
-        self.assertEqual(models.get("gemini-4-neon-medium"), "google")
-        self.assertTrue(set(models.values()) <= {"anthropic", "openai", "google"})
+        # This map identifies providers. The trusted review consumer checks effort and eligibility separately.
+        self.assertEqual(data["models"], {
+            "claude-opus-5-5": "anthropic",
+            "gpt-6.3-astra": "openai",
+            "gemini-4-neon": "google",
+            "gemini-4-neon-high": "google",
+            "gemini-4-neon-medium": "google",
+        })
 
     def test_ci_workflow_runs_required_verification_gates_without_duplicate_main_push(self):
         path = ROOT / ".github" / "workflows" / "ci.yml"
