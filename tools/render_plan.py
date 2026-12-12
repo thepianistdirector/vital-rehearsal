@@ -25,6 +25,13 @@ def ordered_ids(ids: list[str], tasks: dict) -> list[str]:
 
 def public_roadmap(vision: dict) -> dict:
     """Use the same milestones in the repository and the Tanduna upload."""
+    # Callable clients can bypass the command-line checks. Use the same
+    # validation before pairing milestones with the fixed public dates.
+    from validate_plan import check_horizons
+    errors = []
+    check_horizons({"vision": vision}, errors)
+    if errors:
+        raise ValueError(" / ".join(errors))
     h = vision["horizons"]
     quarters = [
         dict(label=label, status=status, theme=q["title"],

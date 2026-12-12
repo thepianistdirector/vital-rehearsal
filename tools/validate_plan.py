@@ -642,7 +642,10 @@ def check_horizons(plan: dict, errors: list[str]) -> None:
             if not isinstance(item, dict):
                 errors.append(f"vision.quarters[{i}] must be an object")
                 continue
-            for key in ("id", "title", "waves", "ships", "userCapability"):
+            expected = f"Q{i + 1}"
+            if item.get("id") != expected:
+                errors.append(f"vision.quarters[{i}].id must be {expected}")
+            for key in ("title", "waves", "ships", "userCapability"):
                 if not text(item.get(key)):
                     errors.append(f"vision.quarters[{i}].{key} must be non-empty text")
             outcomes = item.get("observableOutcomes")
