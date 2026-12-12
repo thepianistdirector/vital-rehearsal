@@ -112,14 +112,17 @@ def main(argv):
         return serve()
     parser = argparse.ArgumentParser(prog='vital-rehearsal atlas',
                                      epilog='Use atlas mcp to serve read-only tools over stdio.')
-    parser.add_argument('operation', choices=[*OPERATIONS, 'export', 'review', 'replicate'])
+    parser.add_argument('operation', choices=[*OPERATIONS, 'export', 'review', 'replicate', 'explore'])
     parser.add_argument('--input', type=Path, help='Bounded JSON arguments')
     try:
         if argv and argv[0] == 'replicate':
             proof = replication.command(argv[1:])
             print(json.dumps(proof, indent=2))
             return 0 if proof['state'] == 'MATCH' else 1
-        if argv and argv[0] in ('export', 'review'):
+        if argv and argv[0] == 'explore':
+            from .explorer import command
+            result = command(argv[1:])
+        elif argv and argv[0] in ('export', 'review'):
             result = exchange.command(argv)
         else:
             args = parser.parse_args(argv)

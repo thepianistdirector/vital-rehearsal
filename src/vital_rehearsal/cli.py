@@ -37,7 +37,9 @@ def main(argv=None):
             return 7
     parser = argparse.ArgumentParser(
         prog="vital-rehearsal",
-        description="Evidence tooling. Use research for the admitted source-model and synthetic scheduling workflow; legacy commands below are software controls.",
+        description=("Open an offline comparison with atlas explore --output lesson.html. "
+                     "Use research for the admitted source model and fictional queue. "
+                     "Legacy commands below are software controls."),
     )
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
