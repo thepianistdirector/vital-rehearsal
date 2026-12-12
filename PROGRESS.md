@@ -54,3 +54,7 @@ A [local classifier](docs/ASSISTANT.md) retrieves a review question with a compu
 ## Atlas draft · Local clients
 
 The [client adapters](docs/CLIENTS.md) expose only the in-memory operations. The stdio contract is exercised by a local test client. No external client or provider integration is certified.
+
+## Atlas draft · Local receipts
+
+A [selective replay](docs/REPLICATION.md) records differences and unsupported comparisons separately. No outside replication is asserted.

@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from . import exchange
+from . import exchange, replication
 from .assistant import suggest
 from .capacity import compare_capacity
 from .contracts import ContractError, read_json
@@ -79,6 +79,7 @@ def compare(samples=101, duration_s=5, unit='mmHg/s'):
 
 
 OPERATIONS = {
+    'replication.check': replication.replicate,
     'assistant.suggest': suggest,
     'packet.prepare': exchange.prepare,
     'packet.preview': exchange.preview,
@@ -109,9 +110,13 @@ def main(argv):
         return serve()
     parser = argparse.ArgumentParser(prog='vital-rehearsal atlas',
                                      epilog='Use atlas mcp to serve read-only tools over stdio.')
-    parser.add_argument('operation', choices=[*OPERATIONS, 'export', 'review'])
+    parser.add_argument('operation', choices=[*OPERATIONS, 'export', 'review', 'replicate'])
     parser.add_argument('--input', type=Path, help='Bounded JSON arguments')
     try:
+        if argv and argv[0] == 'replicate':
+            proof = replication.command(argv[1:])
+            print(json.dumps(proof, indent=2))
+            return 0 if proof['state'] == 'MATCH' else 1
         if argv and argv[0] in ('export', 'review'):
             result = exchange.command(argv)
         else:
