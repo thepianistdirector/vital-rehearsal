@@ -75,6 +75,13 @@ class Session:
             return _error(seq, -32602, 'Expected object parameters.')
         if method == 'initialize' and self.phase == 'new':
             requested = params.get('protocolVersion')
+            client = params.get('clientInfo')
+            if (not isinstance(requested, str) or not requested.strip()
+                    or not isinstance(params.get('capabilities'), dict)
+                    or not isinstance(client, dict)
+                    or not all(isinstance(client.get(k), str) and client[k].strip()
+                               for k in ('name', 'version'))):
+                return _error(seq, -32602, 'Expected protocolVersion, capabilities and clientInfo.')
             result = {'protocolVersion': requested if requested in VERSIONS else VERSIONS[0],
                       'capabilities': {'tools': {'listChanged': False}},
                       'serverInfo': {'name': 'vital-rehearsal-atlas', 'version': '1.0.0-draft'}}
@@ -105,13 +112,15 @@ class Session:
 def serve():
     session = Session()
     source = sys.stdin.buffer
-    while raw := source.readline(MAX_JSON_BYTES + 1):
-        if len(raw) > MAX_JSON_BYTES:
+    while raw := source.readline(MAX_JSON_BYTES + 3):
+        # The LF or CRLF delimiter is outside the JSON payload budget.
+        payload = raw.removesuffix(b'\n').removesuffix(b'\r') if raw.endswith(b'\n') else raw
+        if len(payload) > MAX_JSON_BYTES:
             while raw and not raw.endswith(b'\n'):
-                raw = source.readline(MAX_JSON_BYTES + 1)
+                raw = source.readline(MAX_JSON_BYTES + 3)
             response = _error(None, -32700, 'Request too large.')
         else:
-            response = session.reply(raw)
+            response = session.reply(payload)
         if response is not None:
             print(json.dumps(response, allow_nan=False), flush=True)
     return 0
