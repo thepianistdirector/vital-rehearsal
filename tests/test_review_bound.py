@@ -53,7 +53,8 @@ def packet(kind="APPROVALS"):
                           findings=["F1"], evidence=digest(f"opus-{i}")),
                 astra=dict(model(ASTRA), verdict="FINDINGS" if i == 1 else "CLEAR",
                            findings=["F1"] if i == 1 else [], evidence=digest(f"astra-{i}"))))
-        result.update(builder=model(ASTRA), rounds=history, corrections=[dict(
+        result.update(builder=model(ASTRA), rounds=history,
+                      self_review=dict(head=HEAD, evidence=digest("diff review")), corrections=[dict(
             finding="F1", change="Check totals before rendering.", test="python -m unittest tests.test_total",
             before=dict(head=history[-1]["head"], result="FAIL", evidence=digest("failure")),
             after=dict(head=HEAD, result="PASS", evidence=digest("success")))])
@@ -75,6 +76,8 @@ class GitHub:
         self.move = False
 
     def get(self, path):
+        if path == "":
+            return dict(full_name=BINDING["repo"], default_branch="main", owner=OWNER.copy())
         if path == "/pulls/77":
             return copy.deepcopy(self.pr)
         if path == "/branches/main":
@@ -196,6 +199,8 @@ class ReviewBoundTests(unittest.TestCase):
             lambda d: d["rounds"][1]["opus"].update(findings=["unresolved"]),
             lambda d: d["rounds"][2]["opus"].update(evidence=d["rounds"][1]["opus"]["evidence"]),
             lambda d: d.update(builder=model(OPUS)),
+            lambda d: d.pop("self_review"),
+            lambda d: d["self_review"].update(head=TIP),
             lambda d: d.update(corrections=[]),
             lambda d: d["corrections"][0].update(change=" "),
             lambda d: d["corrections"][0].pop("before"),
@@ -232,6 +237,46 @@ class ReviewBoundTests(unittest.TestCase):
         self.consume(dict(data, route="GROUPED", reviewers=[model(OPUS), model(ASTRA)]))
         with self.assertRaises(gate.Rejected):
             check()
+
+    def test_retired_identity_stays_historical_and_supplementary_cannot_approve(self):
+        old = dict(packet("BUILDER_FIXED"), author=model("gpt-6.2-astra"))
+        self.consume(old)
+        self.assertEqual(self.api.posts[-1]["state"], "pending")
+        self.assertEqual(old["author"]["model"], "gpt-6.2-astra")
+        self.rejected(dict(packet("PREFLIGHT"), author=old["author"]))
+        self.rejected(dict(packet(), reviews=[approval("gpt-6.2-astra"), approval(NEON)]))
+        self.rejected(dict(packet("BUILDER_FIXED"), reviews=[approval(OPUS), approval(NEON)]))
+
+    def test_missing_or_contradictory_metadata_cannot_approve(self):
+        self.api.pr["body"] = json.dumps(packet())
+        self.api.pr["models"] = dict(MODELS, attacker="anthropic")
+        self.rejected(dict(packet(), reviews=[]))
+        self.rejected(dict(packet(), reviews=[approval("attacker"), approval(NEON)]))
+        self.api.pr["state"] = "closed"
+        self.rejected(packet())
+        self.api.pr["state"] = "open"
+        self.api.merge_base = HEAD
+        self.rejected(packet())
+        self.api.merge_base = BASE
+        self.event["action"] = "not-a-consumer"
+        self.rejected(packet())
+        with self.assertRaises(gate.Rejected):
+            json.loads('{"author":"a","author":"b"}', object_pairs_hook=gate.unique_fields)
+
+    def test_invalid_probe_or_unrelated_workflow_cannot_enable_an_audit(self):
+        plan = packet("PREFLIGHT")
+        self.consume(plan)
+        original = self.api.proof
+        for mutation in (dict(target_url="https://example.org/123"),
+                         dict(creator={"login": "somebody"}), dict(description="wrong"),
+                         dict(state="pending")):
+            self.api.proof = dict(original, **mutation)
+            with self.assertRaises(gate.Rejected):
+                gate.preflight(self.api, plan, MODELS)
+        self.api.proof = original
+        self.api.main = TIP
+        with self.assertRaises(gate.Rejected):
+            gate.preflight(self.api, plan, MODELS)
 
     def test_consumer_has_one_trusted_trigger_and_never_checks_out_a_pr(self):
         text = (ROOT / ".github/workflows/review-bound.yml").read_text()

@@ -15,7 +15,7 @@ class CiConfigTests(unittest.TestCase):
         self.assertTrue(path.is_file(), f"missing {path}")
         data = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(data.get("schemaVersion"), 1)
-        # This map identifies providers. Approval and effort checks live outside this repo.
+        # This map identifies providers. The trusted review consumer checks effort and eligibility separately.
         self.assertEqual(data["models"], {
             "claude-opus-5-5": "anthropic",
             "gpt-6.3-astra": "openai",

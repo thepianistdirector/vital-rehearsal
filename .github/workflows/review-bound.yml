@@ -1,0 +1,36 @@
+name: Review bound
+
+on:
+  repository_dispatch:
+    types: [review-bound]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: review-bound-${{ github.event.repository.id }}
+  cancel-in-progress: false
+
+jobs:
+  consume:
+    if: >-
+      github.event.sender.id == github.event.repository.owner.id &&
+      github.repository == 'thepianistdirector/vital-rehearsal' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/review_bound.py
+            /.github/review-models.json
+      - name: Check owner evidence using only the default branch
+        run: python3 -I tools/review_bound.py consume
+        env:
+          GH_TOKEN: ${{ github.token }}
