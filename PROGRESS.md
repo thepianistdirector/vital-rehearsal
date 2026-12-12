@@ -34,3 +34,7 @@ Current operational progress log. For the detailed historical release and scient
 1. **Wave 106 (Model cards delimit scientific use)**: `PARTIAL` applicability gating and unsupported transition rejection (`VR-W06-04`..`VR-W06-05`, quest `VR-Q06`), on top of the versioned cards from PR #15.
 2. **Wave 108 (Units and semantic quantities survive interfaces)**: Implement dependency-free reviewed unit conversion, reference-frame separation, and quantity-kind enforcement (`VR-W08-01`..`VR-W08-03`).
 3. **Wave 109 & Wave 107**: Standalone scheduler STRESS-DES metrics and safe intake quarantine checks.
+
+## Atlas draft · Source consistency
+
+The [disagreement exercise](docs/DISAGREEMENT.md) compares two prescribed expressions in the same encoding. Independent replication and interpretation remain open.

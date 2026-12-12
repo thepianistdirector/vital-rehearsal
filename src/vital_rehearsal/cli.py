@@ -20,6 +20,9 @@ def _terminated(_signal, _frame):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "atlas":
+        from .atlas import main as atlas_main
+        return atlas_main(argv[1:])
     if argv and argv[0] == "research":
         from .research import main as research_main
         return research_main(argv[1:])
