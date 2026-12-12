@@ -17,7 +17,7 @@ import time
 import uuid
 import zipfile
 from . import __version__
-from .contracts import canonical_json, read_json, read_regular, ContractError
+from .contracts import canonical_json, decode_json, read_json, read_regular, ContractError
 from .model_cards import card_for
 from .research_model import card, MODEL, source_hash
 
@@ -60,6 +60,10 @@ def validate(spec,sealed=True):
             if not isinstance(job,dict) or set(job)!={'id','arrival_s','service_s'}:raise ContractError('job fields invalid')
             if not isinstance(job['id'],str) or not job['id'].isascii() or not job['id'].replace('-','').replace('_','').isalnum() or len(job['id'])>64 or job['id'] in ids:raise ContractError('job id invalid or duplicate')
             ids.add(job['id']);number(job['arrival_s'],0,1e6);number(job['service_s'],0.001,10000)
+    # A compact draft may fit on input but expand beyond the reader's limit.
+    # Check the exact sealed representation before creating a file or an attempt.
+    study = spec if sealed else dict(obj, seal=sha(canonical_json(obj)))
+    decode_json(canonical_json(study))
     return obj
 
 def manifest(directory):
@@ -95,6 +99,23 @@ def schedule_rows(directory, spec):
     if not rows or len(rows) != len(spec['jobs']):
         raise ContractError('Incomplete schedule.')
     return rows
+
+
+def check_intervals(rows, spec):
+    """Verify each plotted interval against the sealed FCFS inputs before publication."""
+    free = [0.0] * spec['servers']
+    jobs = sorted(spec['jobs'], key=lambda job: (job['arrival_s'], job['id']))
+    for row, job in zip(rows, jobs, strict=True):
+        # At most 16 servers. The first minimum wins a tie.
+        server = free.index(min(free))
+        arrival = job['arrival_s']
+        start = max(free[server], arrival)
+        finish = start + job['service_s'] + spec['service_delay_s']
+        if (row['id'] != job['id'] or int(row['server']) != server
+                or float(row['arrival_s']) != arrival or float(row['start_s']) != start
+                or float(row['finish_s']) != finish or float(row['wait_s']) != start - arrival):
+            raise ContractError(f"Schedule differs from the study at {job['id']}.")
+        free[server] = finish
 
 
 def timeline(directory, spec, rows=None):
@@ -254,8 +275,7 @@ def run(spec,output):
                                 or reply['metrics'].get('jobs') != len(spec['jobs'])):
                             raise ContractError('Invalid queue worker reply.')
                         rows = schedule_rows(directory, spec)
-                        if {r['id'] for r in rows} != {job['id'] for job in spec['jobs']}:
-                            raise ContractError('Schedule job IDs differ from the study.')
+                        check_intervals(rows, spec)
                     result = reply
                 except (ContractError, ValueError, csv.Error, OSError) as exc:
                     result['error'] = f'Invalid worker output. {str(exc)[:200]}'
