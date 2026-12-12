@@ -62,3 +62,7 @@ A [selective replay](docs/REPLICATION.md) records differences and unsupported co
 ## Atlas draft · A competing calculation
 
 The [grid exercise](docs/CHALLENGE.md) estimates a slope directly from neighboring pressure samples. No source change, fitted parameter or external confirmation is involved.
+
+### Read the atlas offline
+
+An offline HTML view now follows a sample to both expressions, checks a proposed unit, and passes a selected local suggestion to packet review. A separate tab compares fictional schedules. The view carries the attribution and uses the same bounded operations as the [CLI](docs/EXPLORER.md). Interpretation and independent review remain open.
